@@ -3,13 +3,13 @@ layout: default
 title: "Scout Elite Privacy Policy"
 description: "How Scout Elite collects, uses, shares and protects your information, including the data we receive when you sign in with Google or Apple."
 permalink: /privacy/
-last_modified_at: 2026-11-13
+last_modified_at: 2026-11-28
 ---
 
 <section class="how-to-use" style="background: var(--primary-bg); padding: 64px 0;">
     <div class="container">
         <h1>Scout Elite Privacy Policy</h1>
-        <p><em>Last updated: November 13, 2026</em></p>
+        <p><em>Last updated: November 28, 2026</em></p>
         <p>
             This policy describes how Scout Elite ("we", "us") collects, uses, shares and protects information when you use our web
             application <strong>Scout Elite Xpress</strong> (xpress.scout-elite.com), our website (scout-elite.com) and our mobile app
@@ -22,7 +22,7 @@ last_modified_at: 2026-11-13
             <li><strong>Content you create:</strong> videos and clips you upload, reviews, reports, practice plans, playbooks, drills, rosters (player numbers and names), and the games you track and choose to publish or back up.</li>
             <li><strong>Team information:</strong> the teams you join and their members' names and emails, visible to the team.</li>
             <li><strong>Notifications:</strong> if you allow notifications in Scout Elite Live, a push token for your device, linked to your account.</li>
-            <li><strong>Usage information:</strong> which screens and features are used, with a random install ID, your account ID when signed in, the app version and the platform. We use Google Analytics to measure this, which uses cookies on our websites. In Scout Elite Live you can turn it off in Settings ("Share usage stats").</li>
+            <li><strong>Usage information:</strong> which screens and features are used, with a random install ID, your account ID when signed in, the app version and the platform. We use Google Analytics to measure this, which uses cookies on our websites. We also keep our own record of this usage information from Scout Elite Live for up to 13 months, to see how the app is used. In Scout Elite Live you can turn it off in Settings ("Share usage stats"), which stops both.</li>
             <li><strong>Diagnostics:</strong> crash reports and performance data (device model, operating system, app version), sent without your name, email or account ID.</li>
             <li><strong>Payments:</strong> when you buy a plan on scout-elite.com, our payment processor handles your card details. When you subscribe in Scout Elite Live, Apple or Google handles the payment. Either way we receive only your subscription's status and history (which plan, when it started and renews, and purchase IDs), never your card number.</li>
         </ul>
