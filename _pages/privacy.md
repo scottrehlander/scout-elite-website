@@ -3,13 +3,13 @@ layout: default
 title: "Scout Elite Privacy Policy"
 description: "How Scout Elite collects, uses, shares and protects your information, including the data we receive when you sign in with Google or Apple."
 permalink: /privacy/
-last_modified_at: 2026-11-28
+last_modified_at: 2026-11-30
 ---
 
 <section class="how-to-use" style="background: var(--primary-bg); padding: 64px 0;">
     <div class="container">
         <h1>Scout Elite Privacy Policy</h1>
-        <p><em>Last updated: November 28, 2026</em></p>
+        <p><em>Last updated: November 30, 2026</em></p>
         <p>
             This policy describes how Scout Elite ("we", "us") collects, uses, shares and protects information when you use our web
             application <strong>Scout Elite Xpress</strong> (xpress.scout-elite.com), our website (scout-elite.com) and our mobile app
@@ -39,6 +39,7 @@ last_modified_at: 2026-11-28
             <li>Create your Scout Elite account and sign you in.</li>
             <li>Show your name on your account and to teams you join.</li>
             <li>Contact you about your account at that email address.</li>
+            <li>Send you a few getting-started emails about Scout Elite at that email address. Every one has an unsubscribe link.</li>
             <li>Use your Google profile picture as your Scout Elite profile picture, only if you choose to.</li>
         </ul>
         <p>
@@ -68,6 +69,7 @@ last_modified_at: 2026-11-28
             <li>To provide the services: sign-in, syncing and backing up your games, showing your content and what others share with you, and sending notifications you've allowed.</li>
             <li>To understand usage and fix problems.</li>
             <li>To communicate with you about your account, shares and invitations, and updates.</li>
+            <li>To send you a few getting-started emails after you sign up, whichever way you signed in. Every one has an unsubscribe link, and unsubscribing does not affect your account.</li>
         </ul>
         <p>We do not sell your information, show ads, or track you across other companies' apps or websites.</p>
 
