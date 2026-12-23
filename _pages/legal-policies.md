@@ -40,6 +40,7 @@ permalink: /legal-policies/
             <li>Adult, abusive, or infringing content.</li>
             <li>Viruses, malware, or hacking attempts.</li>
         </ul>
+        <p>In Scout Elite Live you can report something shared with you, a reply or an AI game recap, and block the person who shared it. You can also email <a href="mailto:support@scout-elite.com">support@scout-elite.com</a>. We review every report, and we may remove content or suspend the account behind it.</p>
 
         <h3>Termination</h3>
         <p>We may suspend or terminate accounts at our discretion for violations or inactivity.</p>
