@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 const sharp = createRequire("/home/n8n/workp/scout-elite/package.json")("sharp");
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
-const logo = (await sharp(path.join(root, "img/brand/logo-and-wordmark_hq.png")).trim().resize(900).png({ palette: true }).toBuffer()).toString("base64");
+// The navy logo in pure black, for printing.
+const logo = (await sharp(path.join(root, "img/brand/logo-and-wordmark_hq.png")).trim().resize(900).flatten({ background: "#fff" }).greyscale().linear(1.3, -76).png().toBuffer()).toString("base64");
 const hw = (v) => (v === undefined || v === "" ? "" : `<i>${v}</i>`);
 const rows = (n, c, v = []) => Array.from({ length: n }, (_, i) => `<tr>${Array.from({ length: c }, (_, j) => `<td>${hw(v[i]?.[j])}</td>`).join("")}</tr>`).join("");
 const th = (...a) => `<tr>${a.map((x) => (Array.isArray(x) ? `<th style="width:${x[1]}">${x[0]}</th>` : `<th>${x}</th>`)).join("")}</tr>`;
