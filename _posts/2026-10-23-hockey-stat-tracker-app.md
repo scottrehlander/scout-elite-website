@@ -4,7 +4,7 @@ display_title: "Scout Elite Live 2.0: A Free Hockey Stat Tracker, Rebuilt for th
 title: "Free Hockey Stat Tracker App That Works Offline"
 description: "Scout Elite Live 2.0 is a free hockey stat tracker for iPhone, iPad and Android. It works with no signal, tracks custom stats, and opens plans at the rink."
 date: 2026-10-23
-last_modified_at: 2026-10-23
+last_modified_at: 2026-12-24
 categories: [features]
 tags: [hockey stat tracker app, hockey stats app, youth hockey stats, hockey game tracker, offline hockey stats, custom hockey stats, plus minus tracker, Scout Elite Live, hockey coaching app, hockey parent app]
 author: "Coach Scott"
@@ -84,6 +84,15 @@ Here's what changed, how I use it, and how it stacks up against the other ways c
 - **Teams and invitations** in the app, with your rosters and saved lines.
 - **iPhone, iPad and Android,** with Sign in with Apple, Google, an email code or a password.
 - **Your old games come with you** when you update.
+
+### {% if site.data.live_app.v21_released %}New in 2.1{% else %}Coming next: 2.1{% endif %}
+
+{% if site.data.live_app.v21_released %}Version 2.1 is out on the App Store and Google Play. It's a free update.{% else %}Version 2.1 is finished and in review with Apple and Google. If you download the app now, it arrives as a free update.{% endif %}
+
+- **A free AI recap of your game.** End the game and get a short write-up: who scored, how the lead changed and how it finished. You need a free Scout Elite account for this one.
+- **Player names.** Add names to your roster and the tiles show initials next to the numbers. The recap uses the names too.
+- **Clips from your phone.** Attach the videos you shot from the stands to the game. Uploading needs a Solo or Pro plan.
+- **A link to the game.** Send it to parents or your staff. Up to 40 people can open it, each with a free account.
 
 ### A hockey stat tracker built for cold hands and bad Wi-Fi
 

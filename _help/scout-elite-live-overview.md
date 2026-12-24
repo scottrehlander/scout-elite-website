@@ -6,7 +6,7 @@ permalink: /help/scout-elite-live-overview/
 category: scout-elite-live
 order: 1
 tier: free
-last_updated: 2026-10-22
+last_updated: 2026-12-24
 ---
 
 Scout Elite Live is the free Scout Elite app for iPhone, iPad and Android. Use it to track a hockey game as it happens, even with no signal at the rink, and to open everything from your Scout Elite account on your phone: video reviews, practice plans, playbooks, drills and reports.
@@ -45,6 +45,39 @@ Publishing backs a game up to your Scout Elite account and makes it available on
 - If nobody is signed in on the phone, the game publishes once someone signs in.
 
 Games from the previous version of Scout Elite Live come with you when you update the app.
+
+## {% if site.data.live_app.v21_released %}New in 2.1{% else %}Coming in 2.1{% endif %}
+
+{% if site.data.live_app.v21_released %}These need version 2.1 or later. Update the app if you don't see them.{% else %}Version 2.1 is in review with Apple and Google. These arrive as a free update once it's approved.{% endif %}
+
+### AI game recap
+
+When you end a game, Scout Elite writes a short recap: who scored, how the lead changed and how the game finished. It's free with a free account.
+
+- Sign in, then end the game. The recap starts by itself, and you get a notification when it's ready.
+- With no signal, it's written once you're back online.
+- The game needs to run at least 20 minutes and have a goal.
+- If something reads wrong, fix the event or the roster name and use **Rewrite recap**. You get three rewrites a game. **Remove recap** takes it away for everyone.
+
+### Player names
+
+Add names to a roster and the number tiles show initials, so you tap the right player. Stats and recaps use the names too.
+
+### Clips from your phone
+
+Open the game's **Video** tab, pick videos from your phone and they attach to the game. This needs a Solo or Pro plan. Full-game video uploads from a computer at [scout-elite.com](https://xpress.scout-elite.com).
+
+### Sharing a game with a link
+
+Tap **Share game**, then **Share a link**. Up to 40 people can open it, each with a free Scout Elite account, and you can turn the link off at any time. Sharing with a team or with specific people needs Pro.
+
+### Plans in the app
+
+You can get Solo or Pro in the app, through the App Store or Google Play. It's the same account and the same plan on scout-elite.com. The app shows the store's price before you buy, and you cancel in the store you bought it from.
+
+### Reporting and blocking
+
+Open the **⋯** menu on anything shared with you to report it or block the person. Unblock people in **Settings**, under Privacy.
 
 ## Your Scout Elite Account in the App
 

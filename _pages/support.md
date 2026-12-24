@@ -182,7 +182,7 @@ redirect_from:
             </div>
             <div class="faq-item">
                 <h3>Is there a mobile app?</h3>
-                <p>Yes! <a href="/scout-elite-live/">Scout Elite Live</a> is free for iPhone, iPad and Android. Track games live, even with no signal, then open your video reviews, practice plans, playbooks and reports right on your phone. Games you publish from the app also show on the web in <a target="_blank" href="https://xpress.scout-elite.com">Scout Elite</a>. See <a href="/help/scout-elite-live-overview/">Using Scout Elite Live</a>.</p>
+                <p>Yes! <a href="/scout-elite-live/">Scout Elite Live</a> is free for iPhone, iPad and Android. Track games live, even with no signal, then open your video reviews, practice plans, playbooks and reports right on your phone. Games you publish from the app also show on the web in <a target="_blank" href="https://xpress.scout-elite.com">Scout Elite</a>. {% if site.data.live_app.v21_released %}Version 2.1 adds a free AI recap of each game and clips from your phone.{% else %}Version 2.1, with a free AI recap of each game, is in review with Apple and Google.{% endif %} See <a href="/help/scout-elite-live-overview/">Using Scout Elite Live</a>.</p>
             </div>
             <div class="faq-item">
                 <h3>What kind of support do you offer?</h3>
