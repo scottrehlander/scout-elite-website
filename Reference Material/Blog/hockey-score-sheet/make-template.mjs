@@ -12,9 +12,9 @@ const th = (...a) => `<tr>${a.map((x) => (Array.isArray(x) ? `<th style="width:$
 const head = (a, b) => `<header><h1>Hockey <span>${a}</span></h1><div class="brand">${b} &nbsp; <b>scout-elite.com</b></div></header>`;
 const field = (l, v) => `<div class="field"><label>${l}</label>${hw(v)}</div>`;
 const dot = (f, n, st) => (f.numbered ? `<b class="dot" style="${st}">${n}</b>` : "");
-// One team's side: roster beside its goals and coaches, then its penalties and goalies. Same order as the official form.
+// One team's side: roster beside its goals and coaches, then its penalties and goalies. The visitor's side is mirrored, so rosters sit on the outside edges.
 const side = (t, f, k) => `<div class="side"><div class="team">${field(`${t} team`, f.teams?.[k])}${dot(f, 2 + k, "right:0;top:2px")}</div>
-<div class="top"><div><h2>Roster</h2><table class="r">${th(["No.", "26%"], "Player")}${rows(20, 2, f.rosters?.[k])}</table></div>
+<div class="top${k ? " flip" : ""}"><div><h2>Roster</h2><table class="r">${th(["No.", "26%"], "Player")}${rows(20, 2, f.rosters?.[k])}</table></div>
 <div class="rel"><h2>Goals</h2>${dot(f, 4, "right:0;top:-3px")}<table class="g">${th("Per", ["Time", "23%"], "Goal", "Ast", "Ast", "Type")}${rows(11, 6, f.goals?.[k])}</table>
 <h2>Coaches</h2>${[0, 1, 2].map((i) => field(i ? "Assistant" : "Head coach (sign)", f.coaches?.[k]?.[i])).join("")}</div></div>
 <div class="rel"><h2>Penalties</h2>${dot(f, 5, "right:0;top:-3px")}<table class="p">${th(["Per", "9%"], ["No.", "10%"], "Penalty", ["Min", "10%"], ["Start", "15%"], ["Back on ice", "19%"])}${rows(8, 6, f.pens?.[k])}</table></div>
@@ -36,7 +36,7 @@ const page2 = `<section class="page">${head("Shot Tally", "Count here, then copy
 <p class="hint"><b>Is it a shot on goal?</b> Yes if it scores, or if the goalie stops a puck that was going in. No if it was going wide, hit the post and stayed out, or was blocked by a skater. Saves = shots minus goals.</p></section>`;
 const css = `@page{size:11in 8.5in;margin:.35in .4in}*{box-sizing:border-box}body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#111;margin:0;font-size:8pt;background:#fff}.page{page-break-after:always;width:10.2in}.page:last-child{page-break-after:auto}
 header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid #111;padding-bottom:3px;margin-bottom:5px}h1{font-size:15pt;line-height:1.1;font-weight:900;font-style:italic;margin:0;text-transform:uppercase}h1 span,.brand b{color:#007acc}.brand{font-size:7.5pt;color:#555}
-h2{font-size:7.4pt;text-transform:uppercase;margin:6px 0 2px}.sheet{display:grid;grid-template-columns:1fr 1.75in 1fr;gap:12px}.top{display:grid;grid-template-columns:41% 1fr;gap:8px}.rel,.team{position:relative}
+h2{font-size:7.4pt;text-transform:uppercase;margin:6px 0 2px}.sheet{display:grid;grid-template-columns:1fr 1.75in 1fr;gap:12px}.top{display:grid;grid-template-columns:41% 1fr;gap:8px}.flip{grid-template-columns:1fr 41%}.flip>:first-child{order:2}.rel,.team{position:relative}
 .field{border-bottom:1px solid #999;padding-top:9px;position:relative;height:27px}.field label{position:absolute;top:0;font-size:6pt;font-weight:700;text-transform:uppercase;color:#555}.meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 table{width:100%;border-collapse:collapse;table-layout:fixed}th{font-size:6pt;text-transform:uppercase;color:#fff;background:#111;padding:2px 1px;white-space:nowrap}td{border:1px solid #aaa;height:20.8px;text-align:center;padding:0 2px;line-height:1;overflow:hidden;white-space:nowrap}.r td{height:17.6px}.r td:last-child{text-align:left}.k td{height:24px}.t td{height:.92in}.t .tot td{height:.36in}td.l{font-weight:800}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.two .p td{height:.3in}.tip{border:1px solid #bbb;border-radius:4px;padding:5px 6px;margin-top:8px;font-size:7pt;line-height:1.45}.hint{font-size:8.5pt;margin:12px 0 0;line-height:1.45}.fine{font-size:6.4pt;color:#555;margin:6px 0 0}

@@ -86,7 +86,7 @@ Here's the sheet after a made-up 3-2 game. The home team is on the left, the vis
 
 1. **Game details.** Date, start time, rink and level. Tick how you're writing clock times.
 2. **Home team.** Name, roster and coaches. Everything about the home team goes on this side.
-3. **Visiting team.** The same, on the other side.
+3. **Visiting team.** The same, mirrored on the other side.
 4. **Goals.** Period, time, scorer, assists and type.
 5. **Penalties.** Period, player, the call, the minutes, when it started and when the player came back.
 6. **Goalies.** Shots on that goalie each period, then goals and saves.
