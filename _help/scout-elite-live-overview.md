@@ -11,7 +11,7 @@ last_updated: 2026-12-24
 
 Scout Elite Live is the free Scout Elite app for iPhone, iPad and Android. Use it to track a hockey game as it happens, even with no signal at the rink, and to open everything from your Scout Elite account on your phone: video reviews, practice plans, playbooks, drills and reports.
 
-Download it from the [App Store](https://apps.apple.com/us/app/scout-elite-live/id6738608200) or [Google Play](https://play.google.com/store/apps/details?id=com.scout_elite.live).
+Download it from the [App Store]({% include store-link.html store="apple" campaign="help-overview" %}) or [Google Play]({% include store-link.html store="play" campaign="help-overview" %}).
 
 ## Getting Started
 

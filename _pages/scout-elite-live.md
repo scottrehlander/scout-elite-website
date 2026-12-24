@@ -14,10 +14,10 @@ last_modified_at: 2026-12-24
             <p class="hero-subtitle">Track every shift and every shot from the bench or the stands, even with no signal. Then open your video reviews, practice plans and playbooks right at the rink.</p>
             <div class="hero-cta">
                 <div style="display:flex; flex-direction:row; gap:18px; align-items:center; width:100%; max-width:480px; margin:0 auto;">
-                    <a href="https://play.google.com/store/apps/details?id=com.scout_elite.live" target="_blank" rel="noopener" style="flex:1;">
+                    <a href="{% include store-link.html store="play" campaign="app-page" %}" target="_blank" rel="noopener" style="flex:1;">
                         <img src="/img/google-play-badge.png" alt="Get it on Google Play" style="width:100%; max-width:220px; height:auto; display:block;" />
                     </a>
-                    <a href="https://apps.apple.com/us/app/scout-elite-live/id6738608200" target="_blank" rel="noopener" style="flex:1;">
+                    <a href="{% include store-link.html store="apple" campaign="app-page" %}" target="_blank" rel="noopener" style="flex:1;">
                         <img src="/img/app-store-badge-sm.png" alt="Download on the App Store" style="width:100%; max-width:220px; height:auto; display:block;" />
                     </a>
                 </div>
@@ -148,10 +148,10 @@ last_modified_at: 2026-12-24
         </div>
         <!-- App Store Badges Below Carousel -->
         <div style="display:flex; flex-direction:row; gap:18px; align-items:center; width:100%; max-width:480px; margin:2rem auto 0 auto; justify-content:center;">
-            <a href="https://play.google.com/store/apps/details?id=com.scout_elite.live" target="_blank" rel="noopener" style="flex:1;">
+            <a href="{% include store-link.html store="play" campaign="app-page" %}" target="_blank" rel="noopener" style="flex:1;">
                 <img src="/img/google-play-badge.png" alt="Get it on Google Play" style="width:100%; max-width:220px; height:auto; display:block;" />
             </a>
-            <a href="https://apps.apple.com/us/app/scout-elite-live/id6738608200" target="_blank" rel="noopener" style="flex:1;">
+            <a href="{% include store-link.html store="apple" campaign="app-page" %}" target="_blank" rel="noopener" style="flex:1;">
                 <img src="/img/app-store-badge-sm.png" alt="Download on the App Store" style="width:100%; max-width:220px; height:auto; display:block;" />
             </a>
         </div>

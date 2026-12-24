@@ -1,0 +1,161 @@
+---
+layout: post
+display_title: "How to Keep Score in Hockey: A Volunteer's Guide With a Free Printable Score Sheet"
+title: "How to Keep Score in Hockey: Free Score Sheet PDF"
+description: "Handed the scoresheet at a youth hockey game? How to record goals, assists, penalties and shots on goal, with a free printable score sheet and shot tally."
+date: 2026-12-24
+last_modified_at: 2026-12-24
+categories: [coaching]
+tags: [how to keep score in hockey, hockey score sheet, hockey score sheet pdf, printable hockey score sheet, hockey scorekeeping, hockey scorekeeping app, hockey scoring app, shots on goal, hockey shot counter, youth hockey scorekeeper]
+author: "Coach Scott"
+excerpt: "What to write down, what counts as a shot on goal, and the mistakes that cause arguments later. Plus a two-page score sheet and shot tally to print."
+image:
+  path: /img/blog/how-to-keep-score-in-hockey.jpg
+  alt: "A hockey score sheet filled in by hand with goals, assists and penalties for a 12U game"
+permalink: /blog/how-to-keep-score-in-hockey/
+---
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What counts as a shot on goal in hockey?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A shot that goes in or that the goalie has to stop. A shot that goes wide, hits the post or crossbar and stays out, or is blocked by a skater is not a shot on goal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many assists can there be on a hockey goal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Up to two, and sometimes none. The referee reports the scorer and the assists, and the scorekeeper writes down those numbers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you write time remaining or time elapsed on a hockey scoresheet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the league. USA Hockey's Off-Ice Officiating Manual gives time elapsed as the general rule and says time remaining is also acceptable. Ask before the game and use one method throughout."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use an app instead of the official scoresheet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if your league says so. Some leagues run their official scoresheet on a tablet. A team app like Scout Elite Live is for your own stats and does not replace the league's scoresheet."
+      }
+    }
+  ]
+}
+</script>
+
+Somebody has to do it, and today it's you. You're in the box between the benches with a clipboard, the puck drops in four minutes, and nobody has explained the columns.
+
+It's an easier job than it looks. You're writing down three things: goals, penalties and shots. This guide covers each one, and there's a free sheet to print.
+
+<div style="margin: 1.75em 0; text-align: center;">
+  <a href="/downloads/hockey-score-sheet.pdf" class="btn btn-primary" style="font-size:1.15em;padding:0.7em 2em;" download>Download the free score sheet (PDF) &darr;</a>
+  <p style="margin:0.6em 0 0;color:var(--text-secondary);font-size:0.9em;">Two pages, US Letter: a score sheet and a shot tally. No email needed.</p>
+</div>
+
+**One thing first:** if your league hands you its own scoresheet or a tablet, that's the official record, so use it. This sheet is for scrimmages, tournaments that run out of forms, and keeping your team's own copy.
+
+## Before the Puck Drops
+
+- **Fill in the top.** Teams, date, rink and level.
+- **Check the rosters.** Jersey numbers on the sheet should match the numbers on the ice. A wrong number now is a wrong goal scorer later.
+- **Ask how your league records time.** USA Hockey's Off-Ice Officiating Manual says the general rule is time *elapsed*: a goal with 10:00 left in a 15-minute period goes down as 5:00. It also says time *remaining* is acceptable, and some leagues want exactly that.[^1] Pick the league's way and stick to it all game.
+- **Split the work.** If there are two of you, one takes goals and penalties, the other counts shots. The two happen at the same time more often than you'd think.
+
+## How to Record a Goal
+
+Wait for the referee. They skate over and report the numbers, and those are the numbers you write, even if you saw it differently. The manual is clear that credit for goals and assists doesn't change without the on-ice officials' approval.[^1]
+
+For each goal, write:
+
+1. **Period**
+2. **Time**
+3. **Goal:** the scorer's jersey number
+4. **Assists:** up to two numbers, sometimes none[^2]
+5. **Type:** EV (even strength), PP (power play), SH (short-handed) or PS (penalty shot)
+
+So "Goal, number 7, from 19 and 22" on a power play, 9:40 into the second, becomes:
+
+| Per | Time | Goal # | Assist # | Assist # | Type |
+|---|---|---|---|---|---|
+| 2 | 9:40 | 7 | 19 | 22 | PP |
+
+**Didn't catch the numbers?** Ask right away. Referees would rather repeat it now than sort it out after the game.
+
+## How to Record a Penalty
+
+The referee reports these too. Write the team, the period, the player's number, the penalty, the minutes, and the time it started. Then add the time the player comes back on the ice.
+
+That last column matters. A minor penalty can end early when the other team scores on the power play, so the return time isn't always the start time plus two minutes.
+
+## What Counts as a Shot on Goal
+
+This is where two honest people end up five shots apart. The simplest test I've seen comes from a league's scorekeeper training: if the goalie weren't there, would the puck have gone in?[^2]
+
+| What happened | Shot on goal? |
+|---|---|
+| Goal | Yes |
+| The goalie saves a puck that was going in | Yes |
+| Shot goes wide or over the net | No |
+| Off the post or crossbar and out | No |
+| Blocked by a skater before it reaches the goalie | No |
+
+The post and blocked-shot rows come from the NCAA's statistics rules, which spell out the edge cases.[^3] They're college rules, but they're a sensible tiebreaker for a youth game if your league doesn't have its own.
+
+**Saves are subtraction.** Shots on goal minus goals equals saves. If the Hawks put 12 shots on net and scored 2, your goalie made 10 saves. The NCAA rules use the same sum as a check: a team's shots must equal its goals plus the other goalie's saves.[^3]
+
+Total up at the end of each period, while you still remember it.
+
+![Page 2 of the free printable: a hockey shot tally by period for both teams, with columns for shots, goals and saves](/img/blog/hockey-score-sheet-page-2.jpg){: style="max-width:640px; width:100%; display:block; margin:1.5em auto; border:1px solid var(--border-color); border-radius:6px;" }
+
+## The Mistakes That Cause Arguments Later
+
+- **Mixing up the clock.** Half the goals in time elapsed and half in time remaining.
+- **Putting shots on the wrong team.** Decide before the game: are you counting shots *by* a team or shots *against* a goalie? The printable counts shots by each team.
+- **Forgetting the goalie change.** Write down the time. Otherwise nobody can work out either goalie's saves.
+- **Not checking the total.** Before anyone signs, make sure the goals you listed add up to the score on the board.
+
+![Page 1 of the free printable hockey score sheet, with goals, assists, penalties and score by period](/img/blog/hockey-score-sheet-page-1.jpg){: style="max-width:640px; width:100%; display:block; margin:1.5em auto; border:1px solid var(--border-color); border-radius:6px;" }
+
+## Paper or a Hockey Scorekeeping App?
+
+For the official record, use whatever your league uses. Some leagues have moved it to a tablet, and then that's the scoresheet.
+
+For your own team's numbers, an app saves you the adding up. Ours, [Scout Elite Live](/blog/hockey-stat-tracker-app/), is free on iPhone, iPad and Android. You tap goals, shots and penalties for both teams as they happen, and the totals by period are ready when the game ends. It works with no signal, and you don't need an account to track a game. It doesn't replace your league's scoresheet.
+
+Paper wins if your phone is at 12 percent. Keep a copy of the sheet in the team bag either way.
+
+<div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:center; margin:1.5em 0;">
+  <a href="{% include store-link.html store="apple" campaign="scorekeeping-post" %}" target="_blank" rel="noopener"><img src="/img/app-store-badge-sm.png" alt="Download Scout Elite Live on the App Store" style="height:56px; width:auto;" /></a>
+  <a href="{% include store-link.html store="play" campaign="scorekeeping-post" %}" target="_blank" rel="noopener"><img src="/img/google-play-badge.png" alt="Get Scout Elite Live on Google Play" style="height:56px; width:auto;" /></a>
+</div>
+
+## Frequently Asked Questions
+
+**What counts as a shot on goal in hockey?**
+A shot that goes in or that the goalie has to stop. Wide, off the post and out, or blocked by a skater doesn't count.
+
+**How many assists can there be on a goal?**
+Up to two, and sometimes none. The referee reports them.
+
+**Do you write time remaining or time elapsed?**
+It depends on the league. USA Hockey's manual gives time elapsed as the general rule and accepts time remaining. Ask before the game.
+
+**Can I use an app instead of the official scoresheet?**
+Only if your league says so. A team app like Scout Elite Live is for your own stats.
+
+[^1]: USA Hockey, [Off-Ice Officiating Manual](https://cdn1.sportngin.com/attachments/document/0107/5683/Off-Ice_Officiating_Manual_1_.pdf), updated August 2011, "Official Scorer." It's an older edition, so go with your league's instructions where they differ.
+[^2]: CSHL, [Scoresheet Training, USA Version](https://cdn1.sportngin.com/attachments/document/fa2b-3017679/CSHL_Scoresheet_Training_USA_Version_August_2023_v2_8-22-23_jas.pdf), August 2023.
+[^3]: NCAA, [Ice Hockey Statistics Manual](https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/Stats_Manuals/IceHockey.pdf), sections on shots on goal and goaltender saves.

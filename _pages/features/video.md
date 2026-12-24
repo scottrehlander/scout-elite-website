@@ -238,7 +238,7 @@ last_modified_at: 2026-05-28
                 <div style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--accent-primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem;">1</div>
                 <div>
                     <h3 style="color: var(--text-primary); margin-bottom: 0.4rem;">Upload your game video</h3>
-                    <p style="color: var(--text-secondary); line-height: 1.55;">Add game footage from your device to your Video Library. You can also ask parents or assistants to upload and share their footage directly with you &mdash; it all lands in the same place.</p>
+                    <p style="color: var(--text-secondary); line-height: 1.55;">Add game footage from your device to your Video Library, or paste a YouTube link into a Clip Project. {% if site.data.live_app.v21_released %}Short clips upload straight from your phone with Scout Elite Live.{% endif %} You can also ask parents or assistants to upload and share their footage directly with you &mdash; it all lands in the same place.</p>
                 </div>
             </div>
             <div style="display: flex; gap: 1.25rem; align-items: flex-start;">
@@ -259,7 +259,7 @@ last_modified_at: 2026-05-28
                 <div style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--accent-primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem;">4</div>
                 <div>
                     <h3 style="color: var(--text-primary); margin-bottom: 0.4rem;">Build a Review and share it</h3>
-                    <p style="color: var(--text-secondary); line-height: 1.55;">Pull your best clips into a Review, order them the way you want to present them, and share the link. Players and parents get a clean, read-only view &mdash; no app required. The review stays up as long as you want it to.</p>
+                    <p style="color: var(--text-secondary); line-height: 1.55;">Pull your best clips into a Review, order them the way you want to present them, and share it with your team. Players and parents get a clean, read-only view in any browser, with a free account. The review stays up as long as you want it to.</p>
                 </div>
             </div>
         </div>

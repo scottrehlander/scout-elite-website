@@ -6,7 +6,7 @@ permalink: /help/subscription-plans/
 category: billing
 order: 1
 tier: free
-last_updated: 2026-04-06
+last_updated: 2026-12-24
 ---
 
 Scout Elite offers three subscription tiers designed to grow with your needs. Every user starts with full access to browse the app — paid features are unlocked as you upgrade.
@@ -23,8 +23,11 @@ Scout Elite offers three subscription tiers designed to grow with your needs. Ev
 | Telestration (draw on video) | — | ✅ | ✅ |
 | Create Reviews | — | ✅ | ✅ |
 | Scout Elite Live (personal) | ✅ | ✅ | ✅ |
-| Tag libraries | — | ✅ | ✅ |
-| Share videos, clips & reviews | — | — | ✅ |
+{% if site.data.live_app.v21_released %}| AI recap of each tracked game | ✅ | ✅ | ✅ |
+{% endif %}| Tag libraries | — | ✅ | ✅ |
+| Share a tracked game by link | ✅ | ✅ | ✅ |
+| Share a short clip by link | — | ✅ | ✅ |
+| Share with people & teams | — | — | ✅ |
 | Create & manage teams | — | — | ✅ |
 | AI clip detection | — | — | ✅ |
 
@@ -48,9 +51,13 @@ This means you can explore everything before committing to a plan.
 4. Complete checkout via Stripe (our secure payment processor)
 5. Your subscription activates immediately
 
-## Cancellation
+{% if site.data.live_app.v21_released %}## Buying in the App
 
-You can cancel anytime from **Account** → **Subscription**. Your access continues until the end of the current billing period. After that, you'll revert to the Starter (free) tier but keep all your data.
+You can also get Solo or Pro in Scout Elite Live, through the App Store or Google Play. It's the same plan and works on scout-elite.com too. App store prices are a little higher than the prices here, so the website is the cheaper place to subscribe.
+
+{% endif %}## Cancellation
+
+You can cancel anytime from **Account** → **Subscription**. {% if site.data.live_app.v21_released %}If you bought your plan in the app, cancel it in the App Store or Google Play instead. {% endif %}Your access continues until the end of the current billing period. After that, you'll revert to the Starter (free) tier but keep all your data.
 
 <div class="kb-related">
   <h3>Related Articles</h3>

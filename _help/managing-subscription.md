@@ -6,7 +6,7 @@ permalink: /help/managing-subscription/
 category: billing
 order: 2
 tier: free
-last_updated: 2026-04-06
+last_updated: 2026-12-24
 ---
 
 Your subscription controls which features you can access in Scout Elite. You can manage everything from your Account settings.
@@ -52,7 +52,16 @@ Your access continues until the end of the current billing period. After that:
 - **Your data is preserved** — all videos, clips, reviews, and tags remain in your account
 - You can re-subscribe at any time to regain access to paid features
 
-## Promo Codes
+{% if site.data.live_app.v21_released %}## Plans Bought in the App
+
+If you got Solo or Pro in Scout Elite Live, Apple or Google bills you, so changes and cancellations happen there:
+
+- **iPhone or iPad:** Settings → your name → **Subscriptions** → Scout Elite Live
+- **Android:** Google Play → your profile picture → **Payments & subscriptions** → **Subscriptions**
+
+Deleting the app or your Scout Elite account doesn't cancel a store subscription. Cancel it in the store first.
+
+{% endif %}## Promo Codes
 
 If you have a promo code:
 

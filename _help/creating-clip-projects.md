@@ -6,7 +6,7 @@ permalink: /help/creating-clip-projects/
 category: clip-projects
 order: 1
 tier: solo
-last_updated: 2026-04-06
+last_updated: 2026-12-24
 ---
 
 A Clip Project is your workspace for breaking down game footage into meaningful clips. It's where you identify key moments, annotate them, and prepare content for team review.
@@ -39,7 +39,13 @@ A single Clip Project can contain multiple videos. This is useful when you have 
 
 To add more videos after creation:
 1. Open the Clip Project
-2. Use the video management panel to add videos from your Video Library
+2. Open the **Add Video** menu and pick videos from your Video Library
+
+### Adding a YouTube video
+
+Is the game already on YouTube? You don't have to download it. Choose **From YouTube...** in the Add Video menu (or while creating the project) and paste the link. You can clip and tag it like any other video.
+
+The video has to be public or unlisted, and its owner has to allow it to play on other sites. Drawing on the video, downloading clips and AI clip detection don't work on YouTube videos.
 
 ## Navigating Between Videos
 

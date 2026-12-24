@@ -1,17 +1,17 @@
 ---
 layout: kb-article
 title: "Sharing Videos, Clips & Reviews"
-description: "Learn how to share videos, Clip Projects, and Reviews with individuals or teams in Scout Elite. Requires Pro subscription."
+description: "Share videos, Clip Projects and Reviews with people or teams on Pro, or send a link to a tracked game on any plan."
 permalink: /help/sharing-content/
 category: sharing-teams
 order: 1
 tier: pro
-last_updated: 2026-04-06
+last_updated: 2026-12-24
 ---
 
 Sharing is how you get your analysis in front of your team. You can share any content — videos, Clip Projects, or Reviews — with individual users or entire teams.
 
-> **This feature requires a Pro subscription.** [Learn about our plans](/help/subscription-plans/).
+> **Sharing with people and teams requires a Pro subscription.** You can also share a tracked game by link on any plan, and a short clip by link on Solo or Pro. [Learn about our plans](/help/subscription-plans/).
 
 ## What You Can Share
 
@@ -42,10 +42,25 @@ If you've [created a team](/help/managing-teams/), you can share content with al
 
 Every current member of that team will see the shared item. If new members join the team later, they'll also get access.
 
+## Sharing with a Link
+
+You can send a link for two things:
+
+- **A game you tracked** with Scout Elite Live, on any plan, including the free one.
+- **A short clip** you uploaded, up to 90 seconds, on Solo or Pro.
+
+1. Open the game or clip and click **Share**
+2. Under **Share with a link**, copy the link and send it
+
+Whoever opens it signs in with a free Scout Elite account, and the game or clip is added to their account to view. Up to 40 people can open each link. You can turn it off at any time, which removes the access of everyone who got it that way.
+
+Reviews, playbooks, plans and reports don't have links. Share those with people or teams.
+
 ## Who Can View Shared Content?
 
 - **Individual shares** — only the person you shared with
 - **Team shares** — all members of the selected team
+- **Links** — up to 40 people, each with a free account
 - **Free users can view** — recipients don't need a paid plan to access shared content. This is great for parents and players who receive content from a coach with a Pro subscription.
 
 > **Tip:** This is a powerful coaching pattern — one Pro user (the coach) can share content with an entire team of free users. Only the coach needs to pay.

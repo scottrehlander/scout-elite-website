@@ -1,0 +1,4 @@
+{%- comment -%} The URL of Scout Elite Live in a store, tagged with the page it was clicked on. Params: store (apple | play), campaign (letters, digits, dashes). {%- endcomment -%}
+{%- if include.store == 'apple' -%}https://apps.apple.com/us/app/scout-elite-live/id6738608200{% if site.data.live_app.apple_provider_token != "" %}?pt={{ site.data.live_app.apple_provider_token }}&amp;ct={{ include.campaign }}&amp;mt=8{% endif %}
+{%- else -%}https://play.google.com/store/apps/details?id=com.scout_elite.live&amp;referrer=utm_source%3Dscout-elite.com%26utm_medium%3Dwebsite%26utm_campaign%3D{{ include.campaign }}
+{%- endif -%}

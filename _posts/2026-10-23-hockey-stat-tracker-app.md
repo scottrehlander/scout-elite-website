@@ -71,8 +71,8 @@ The old app was a game tracker. The new one is still a game tracker, a faster on
 Here's what changed, how I use it, and how it stacks up against the other ways coaches and parents track youth hockey games.
 
 <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:center; margin:1.5em 0;">
-  <a href="https://apps.apple.com/us/app/scout-elite-live/id6738608200" target="_blank" rel="noopener"><img src="/img/app-store-badge-sm.png" alt="Download Scout Elite Live on the App Store" style="height:56px; width:auto;" /></a>
-  <a href="https://play.google.com/store/apps/details?id=com.scout_elite.live" target="_blank" rel="noopener"><img src="/img/google-play-badge.png" alt="Get Scout Elite Live on Google Play" style="height:56px; width:auto;" /></a>
+  <a href="{% include store-link.html store="apple" campaign="stat-tracker-post" %}" target="_blank" rel="noopener"><img src="/img/app-store-badge-sm.png" alt="Download Scout Elite Live on the App Store" style="height:56px; width:auto;" /></a>
+  <a href="{% include store-link.html store="play" campaign="stat-tracker-post" %}" target="_blank" rel="noopener"><img src="/img/google-play-badge.png" alt="Get Scout Elite Live on Google Play" style="height:56px; width:auto;" /></a>
 </div>
 
 ### What's new in Scout Elite Live 2.0
@@ -152,7 +152,7 @@ Publish the game and it's on scout-elite.com too, with charts of events over gam
 - **Clips without scrubbing.** Every event you tracked has a time, so you can import a game's events into a clip project and get clips at the moments they happened. (Video upload and clip projects are on the Solo plan.)
 - **AI game reports with the stats already in.** Pick the Live game as a source when you create a game report, describe the game in a few sentences, and the AI drafts the report with the numbers included. It learns your team over the season, so the reports get sharper as you go.
 
-A good split for a youth team: a parent or assistant tracks the game in the app and shares it (sharing is part of the Pro plan), and the coach has the stats, the clips and a draft report waiting without having touched a clipboard.
+A good split for a youth team: a parent or assistant tracks the game in the app and sends the coach a link to the game, and the coach has the stats waiting without having touched a clipboard.
 
 ### Your whole Scout Elite account, at the rink
 
@@ -186,7 +186,7 @@ A few honest notes on that table:
 - **Already paying for Hudl? Compare before you renew.** A human-tagged breakdown gets you numbers after you upload film, not on the bench, and it's an add-on to a team plan that Hudl quotes per team. Scout Elite covers live tracking, clips, AI game reports, practice plans and playbooks in one place, from free up to $12.99 a month. The side-by-side is in [Scout Elite vs HUDL](/hudl-alternative/).
 - **Team-management apps** are great at schedules, availability and messaging, and live scoring is a nice extra for families following along. They aren't built to help you develop players from what happened in the game.
 - **Single-purpose stat apps** vary a lot, and some are good trackers. Where they stop is the end of the game: the numbers sit in the app, disconnected from your video, your reports and your practice plans.
-- **Paper still works.** If a notebook and a pencil get you to an honest picture of the game, use them. The point is the picture, not the tool.
+- **Paper still works.** If a notebook and a pencil get you to an honest picture of the game, use them. (Here's a [free printable score sheet](/blog/how-to-keep-score-in-hockey/).) The point is the picture, not the tool.
 
 Where Scout Elite Live is different is what happens after you track: the same game feeds your clips, your game report and next week's practice, and all of it is in your pocket at the next game.
 
@@ -208,15 +208,15 @@ iPhone, iPad and Android phones and tablets.
 No. Games from the previous version come with you when you update.
 
 **Can a parent track and share with the coach?**
-Anyone can track a game for free, and a free account backs it up. Sharing a published game with the coach or the team from scout-elite.com is part of the Pro plan.
+Anyone can track a game for free, and a free account backs it up. Publish the game and you can send the coach a link to it from scout-elite.com, on any plan. Sharing with a whole team at once is part of the Pro plan.
 
 ### Try it this weekend
 
 Download Scout Elite Live, tap *Try an example game* to get a feel for it, then track your next one. Pick one custom stat while you're at it: the thing you most want your team to do more of. Count it for three weekends and see what happens when the kids see the number.
 
 <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:center; margin:1.5em 0;">
-  <a href="https://apps.apple.com/us/app/scout-elite-live/id6738608200" target="_blank" rel="noopener"><img src="/img/app-store-badge-sm.png" alt="Download Scout Elite Live on the App Store" style="height:56px; width:auto;" /></a>
-  <a href="https://play.google.com/store/apps/details?id=com.scout_elite.live" target="_blank" rel="noopener"><img src="/img/google-play-badge.png" alt="Get Scout Elite Live on Google Play" style="height:56px; width:auto;" /></a>
+  <a href="{% include store-link.html store="apple" campaign="stat-tracker-post" %}" target="_blank" rel="noopener"><img src="/img/app-store-badge-sm.png" alt="Download Scout Elite Live on the App Store" style="height:56px; width:auto;" /></a>
+  <a href="{% include store-link.html store="play" campaign="stat-tracker-post" %}" target="_blank" rel="noopener"><img src="/img/google-play-badge.png" alt="Get Scout Elite Live on Google Play" style="height:56px; width:auto;" /></a>
 </div>
 
 Want the clips, AI reports and practice plans that your tracked games feed into? Start on the web, no signup needed to look around.

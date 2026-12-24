@@ -6,7 +6,7 @@ permalink: /help/uploading-videos/
 category: video-library
 order: 1
 tier: solo
-last_updated: 2026-04-06
+last_updated: 2026-12-24
 ---
 
 Uploading video is the first step in your Scout Elite workflow. Once your footage is in the Video Library, you can organize it, create clips, and share it with your team.
@@ -24,6 +24,12 @@ Scout Elite supports large file uploads (multiple GB) by streaming directly to o
 
 > **Tip:** For the best experience, upload MP4 files. Most game recording systems and screen recorders output MP4 by default.
 
+> **Already on YouTube?** You can add a YouTube video to a Clip Project by its link instead of uploading it. See [Creating a Clip Project](/help/creating-clip-projects/).
+{% if site.data.live_app.v21_released %}
+## Uploading from Your Phone
+
+Short clips upload straight from [Scout Elite Live](/help/scout-elite-live-overview/): open the game's **Video** tab and pick them from your phone. Upload full games from a computer.
+{% endif %}
 ## After Upload
 
 Once an upload completes:

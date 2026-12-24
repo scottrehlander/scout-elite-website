@@ -6,7 +6,7 @@ permalink: /help/game-reports/
 category: scout-elite-live
 order: 2
 tier: free
-last_updated: 2026-04-06
+last_updated: 2026-12-24
 ---
 
 After a game has been tracked with Scout Elite Live, Scout Elite gives you rich reports and analytics to understand what happened and why.
@@ -15,13 +15,14 @@ After a game has been tracked with Scout Elite Live, Scout Elite gives you rich 
 
 1. Navigate to **Scout Elite Live** in the sidebar
 2. Click on a published game
-3. You'll see three tabs: **Report**, **Analytics**, and **Log**
+3. You'll see four tabs: **Report**, **Analytics**, **Log**, and **Video**
 
 ## Report Tab
 
 The Report tab gives you a quick summary of the game:
 
-- **Team Statistics** — a side-by-side comparison of key stats (shots, goals, penalties, faceoffs, etc.)
+{% if site.data.live_app.v21_released %}- **AI Recap** — a short write-up of the game, for games finished in Scout Elite Live 2.1 or later
+{% endif %}- **Team Statistics** — a side-by-side comparison of key stats (shots, goals, penalties, faceoffs, etc.)
 - **Scoring Log** — chronological list of goals with details
 - **Player Statistics** — individual stat breakdowns for each player tracked
 
@@ -45,6 +46,10 @@ The Log tab shows every event recorded during the game in a filterable table:
 - **Filter by event type, team, or player**
 - **Edit events inline** — fix timestamps, correct player assignments, or add notes
 - **Use as a reference** when creating clips — knowing the exact game time of key events speeds up your clipping workflow
+
+## Video Tab
+
+The Video tab holds the clip projects and reviews linked to this game, so the film and the stats stay together.
 
 ## Analysis Hub
 

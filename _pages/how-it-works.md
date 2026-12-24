@@ -376,7 +376,7 @@ image: /img/how-it-works/review-clips-jr-falcons.jpg
 
             <div class="story-step">
                 <div class="story-step__day">The breakdown</div>
-                <p class="story-step__body">Build the athlete's <strong>Review</strong> from anywhere: frame by frame, <strong>telestration arrows</strong> over the exact edge work you mean, your notes on every clip. Share the link and they watch it with their parents that night. They see it instead of just hearing it.</p>
+                <p class="story-step__body">Build the athlete's <strong>Review</strong> from anywhere: frame by frame, <strong>telestration arrows</strong> over the exact edge work you mean, your notes on every clip. Share it and they watch it with their parents that night. They see it instead of just hearing it.</p>
             </div>
             <div class="story-step">
                 <div class="story-step__day">Session day</div>
@@ -404,7 +404,7 @@ image: /img/how-it-works/review-clips-jr-falcons.jpg
 
             <div class="story-step">
                 <div class="story-step__day">Game day</div>
-                <p class="story-step__body">You come home with a handful of new clips, and you know how it goes: the moment you want to show someone, you can never find them. Upload them instead and they're organized by game and tagged by skill, so the clip you want to send their coach is a search, not a scroll. Want to track moments live? The free <strong><a href="/scout-elite-live/">Scout Elite Live</a></strong> app helps track the moments you'll want to remember.</p>
+                <p class="story-step__body">You come home with a handful of new clips, and you know how it goes: the moment you want to show someone, you can never find them. Upload them instead and they're organized by game and tagged by skill, so the clip you want to send their coach is a search, not a scroll. {% if site.data.live_app.v21_released %}Short ones upload right from your phone. {% endif %}Want to track moments live? The free <strong><a href="/scout-elite-live/">Scout Elite Live</a></strong> app helps track the moments you'll want to remember.</p>
             </div>
             <div class="story-step">
                 <div class="story-step__day">File it away</div>
@@ -425,7 +425,7 @@ image: /img/how-it-works/review-clips-jr-falcons.jpg
             </div>
             <div class="story-step">
                 <div class="story-step__day">Tryout season</div>
-                <p class="story-step__body">All those saved clips become a <strong>highlight reel</strong> you can compile and share with anyone. A season of evidence, three minutes long.</p>
+                <p class="story-step__body">All those saved clips become a <strong>highlight reel</strong> you can compile, and share with family and coaches on the Pro plan. A season of evidence, three minutes long.</p>
             </div>
 
             <div class="persona-story__kicker">None of this depends on your coach using Scout Elite. Viewing everything a coach does share is free, forever, and a free account includes your first three AI reports. The full creation toolkit starts at $4.99 a month.</div>

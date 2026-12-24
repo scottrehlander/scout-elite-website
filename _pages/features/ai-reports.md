@@ -157,7 +157,7 @@ last_modified_at: 2026-07-08
                 <a target="_blank" href="https://xpress.scout-elite.com/try?utm_source=scout-elite&utm_medium=website&utm_campaign={{ page.slug }}&utm_content=feature-ai-hero" class="btn btn-primary" data-try-placement="feature-ai-hero">Try It Free &rarr; No Signup</a>
                 <a href="/#pricing" class="btn btn-secondary">See Pricing</a>
             </div>
-            <p style="margin-top:1rem; font-size:0.9rem; color: var(--text-secondary);">Available on the Solo plan ($4.99/mo) with a 14-day free trial.</p>
+            <p style="margin-top:1rem; font-size:0.9rem; color: var(--text-secondary);">Your first 3 reports are free. Unlimited on Solo ($4.99/mo) with a 14-day free trial.</p>
         </div>
         <div class="hero-visual">
             <div class="chat-mock">
