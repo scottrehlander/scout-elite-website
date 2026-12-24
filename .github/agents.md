@@ -327,8 +327,8 @@ Builds a criss-cross grid in the browser from `_data/hockey_glossary.json`, seed
 - `arcade_complete` params: `mode`, `puzzle`, `seconds`, `words`, `revealed` (0 = solved without help).
 
 ### Five Hole
-_Built 2026-12-24._ One five-letter hockey word a day, six guesses, standard Wordle rules. Puzzle #1 is 2026-12-24; the word is picked by local calendar date, so everyone gets the same one.
-- Words live in `scripts/games/five-hole-words.js`: 203 hockey answers and a public domain dictionary (ENABLE) for checking guesses. **Add new answers at the end only.** Inserting, removing or reordering changes which word past and current days had.
+_Built 2026-12-24._ One five-letter word a day, six guesses, standard Wordle rules. Puzzle #1 is 2026-12-24; the word is picked by local calendar date, so everyone gets the same one.
+- Words live in `scripts/games/five-hole-words.js`: about 2,500 answers and a public domain dictionary (ENABLE) for checking guesses. **Every answer must be a dictionary word** (Scott, 2026-12-24: no slang like TENDY or CELLY). Roughly the first 1,600 are hockey or a short step from it and ordinary words follow, so the copy says "plenty of hockey words", never "always". **Add new answers at the end only.** Inserting, removing or reordering changes which word past and current days had.
 - Scoring gives exact matches first, then misplaced letters left to right, never more than the answer contains. **Run `node "Reference Material/five-hole-check.js"` after any change** to the rules or the words; it checks known doubles, 200,000 random pairs, hard mode and two years of dates.
 - A guess is saved before its reveal animation, so closing the tab cannot undo it. Practice words never touch the stats or streak.
 - `arcade_complete` params: `mode`, `puzzle`, `won`, `guesses`, `hard`.

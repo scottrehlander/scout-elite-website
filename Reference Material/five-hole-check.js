@@ -14,6 +14,8 @@ var F = require(path.join(dir, 'five-hole.js'));
 var guesses = W.guesses.match(/.{5}/g);
 assert.strictEqual(guesses.join(''), W.guesses, 'guess list is not a multiple of 5 letters');
 W.answers.concat(guesses).forEach(function (w) { assert(/^[a-z]{5}$/.test(w), 'bad word: ' + w); });
+var dict = new Set(guesses);
+W.answers.forEach(function (w) { assert(dict.has(w), 'answer is not a dictionary word: ' + w); });
 assert.strictEqual(new Set(W.answers).size, W.answers.length, 'an answer is listed twice');
 
 // ---- known colorings, doubles included (Y right spot, o wrong spot)
@@ -62,4 +64,4 @@ for (var d = 0; d < 730; d++) {
 assert.strictEqual(F.answerFor(1, W.answers), W.answers[0]);
 assert.strictEqual(F.answerFor(W.answers.length + 1, W.answers), W.answers[0]);
 
-console.log('Five Hole OK: ' + W.answers.length + ' answers, ' + new Set(guesses.concat(W.answers)).size + ' legal guesses');
+console.log('Five Hole OK: ' + W.answers.length + ' answers, ' + dict.size + ' legal guesses');

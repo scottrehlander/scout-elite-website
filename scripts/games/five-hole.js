@@ -1,4 +1,4 @@
-/* Five Hole: one five-letter hockey word a day, six guesses, standard rules.
+/* Five Hole: one five-letter word a day, hockey-heavy, six guesses, standard rules.
 
    Everyone gets the same word, picked by the local date (puzzle #1 is
    2026-12-24). Any real five-letter word is a legal guess; the words live in
@@ -71,7 +71,6 @@
   // ---- words and saved progress
   var ANSWERS = root.FIVE_HOLE_WORDS.answers;
   var legal = {};
-  ANSWERS.forEach(function (w) { legal[w] = true; });
   for (var gi = 0; gi < root.FIVE_HOLE_WORDS.guesses.length; gi += LEN) {
     legal[root.FIVE_HOLE_WORDS.guesses.substr(gi, LEN)] = true;
   }
@@ -239,7 +238,7 @@
   function showHelp() {
     var tooLate = g.rows.length && !g.hard && !done();
     openPanel('<h2>How to play</h2>' +
-      '<p>Find the hockey word in six guesses. Any real five-letter word is a legal guess.</p>' +
+      '<p>Find the word in six guesses. Expect plenty of hockey, but any real five-letter word is a legal guess.</p>' +
       example('GLIDE', 0, 'hit') + '<p><b>G</b> is in the right spot.</p>' +
       example('RIVAL', 2, 'near') + '<p><b>V</b> is in the word, wrong spot.</p>' +
       example('BENCH', 3, 'miss') + '<p><b>C</b> is not in the word.</p>' +
