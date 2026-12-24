@@ -1,0 +1,37 @@
+---
+layout: arcade-game
+title: "Snack Bar | Scout Elite Arcade"
+description: "Prototype arcade game: serve the line before the next period starts."
+permalink: /arcade/snack-bar/
+sitemap: false
+noindex: true
+arcade: true
+game: snack-bar
+---
+
+  <div class="game-hud">
+    <span>Served <strong id="score">0</strong></span>
+    <span>Walkouts left <strong id="lives">3</strong></span>
+    <span>Best <strong id="best">0</strong></span>
+  </div>
+
+  <div class="game-stage">
+    <canvas id="game"></canvas>
+    <div class="game-overlay" id="overlay">
+      <h2 id="overlay-title">Snack Bar</h2>
+      <strong class="game-overlay__big" id="overlay-big" hidden></strong>
+      <p id="overlay-msg">Tap snacks to load your tray, then tap the customer who ordered them.</p>
+      <button class="game-btn" id="overlay-btn" type="button">Open the window</button>
+    </div>
+  </div>
+
+  <details class="game-how">
+    <summary>How to play</summary>
+    <p>Every bubble is an order. Load exactly those snacks, in any order, and tap that customer. The bar under the order is their patience. Three walkouts and the window closes.</p>
+    <p>Wrong snack? Tap the tray to put the last one back.</p>
+    <p>Phone: tap. Keyboard: 1 to 4 for snacks, Q W E R for customers, backspace to put one back.</p>
+  </details>
+
+<script src="/scripts/games/arcade.js"></script>
+<script src="/scripts/games/kit.js"></script>
+<script src="/scripts/games/snack-bar.js"></script>

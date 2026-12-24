@@ -1,0 +1,36 @@
+---
+layout: arcade-game
+title: "Puck Stack | Scout Elite Arcade"
+description: "Prototype arcade game: drop pucks on the tower and see how high it goes."
+permalink: /arcade/puck-stack/
+sitemap: false
+noindex: true
+arcade: true
+game: puck-stack
+---
+
+  <div class="game-hud">
+    <span>Height <strong id="score">0</strong></span>
+    <span>Best <strong id="best">0</strong></span>
+  </div>
+
+  <div class="game-stage">
+    <canvas id="game"></canvas>
+    <div class="game-overlay" id="overlay">
+      <h2 id="overlay-title">Puck Stack</h2>
+      <strong class="game-overlay__big" id="overlay-big" hidden></strong>
+      <p id="overlay-msg">Tap to drop the puck. Whatever hangs over the edge gets cut off.</p>
+      <button class="game-btn" id="overlay-btn" type="button">Stack</button>
+    </div>
+  </div>
+
+  <details class="game-how">
+    <summary>How to play</summary>
+    <p>Line each puck up with the one below it. Anything hanging over is gone, so the tower gets skinnier. Miss completely and it is over.</p>
+    <p>Dead center costs you nothing, and three in a row starts growing the puck back.</p>
+    <p>Phone: tap anywhere on the board. Keyboard: space.</p>
+  </details>
+
+<script src="/scripts/games/arcade.js"></script>
+<script src="/scripts/games/kit.js"></script>
+<script src="/scripts/games/puck-stack.js"></script>

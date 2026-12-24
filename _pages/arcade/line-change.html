@@ -1,0 +1,47 @@
+---
+layout: arcade-game
+title: "Line Change | Scout Elite Arcade"
+description: "Prototype arcade puzzle: sort sixteen words into four lines. New every day."
+permalink: /arcade/line-change/
+sitemap: false
+noindex: true
+arcade: true
+game: line-change
+---
+
+  <div class="game-hud">
+    <span>Puzzle <strong id="number">#1</strong></span>
+    <span>Mistakes left <strong id="left">4</strong></span>
+  </div>
+
+  <div class="game-stage lc-stage">
+    <canvas data-ice aria-hidden="true"></canvas>
+    <div class="lc-board" id="board"></div>
+  </div>
+  <p class="game-help lc-say" id="say" role="status"></p>
+  <div id="playing">
+    <div class="game-btn-row">
+      <button class="game-btn game-btn--ghost" id="mix" type="button">Shuffle</button>
+      <button class="game-btn game-btn--ghost" id="clear" type="button">Clear</button>
+      <button class="game-btn" id="submit" type="button">Send it out</button>
+    </div>
+  </div>
+  <div id="finished" hidden>
+    <p class="game-help lc-say" id="result"></p>
+    <div class="game-btn-row">
+      <button class="game-btn" id="share" type="button">Copy result</button>
+      <button class="game-btn game-btn--ghost" id="extra" type="button">Play an extra</button>
+    </div>
+  </div>
+
+  <details class="game-how">
+    <summary>How to play</summary>
+    <p>Sixteen words, four lines of four. The words in a line have something in common. Pick four and send them out.</p>
+    <p>Some words look like they fit in two places. There is only one way to use all sixteen. Four mistakes and the shift is over.</p>
+    <p>Everybody gets the same puzzle each day.</p>
+  </details>
+
+<script src="/scripts/games/arcade.js"></script>
+<script src="/scripts/games/kit.js"></script>
+<script src="/scripts/games/line-change-puzzles.js"></script>
+<script src="/scripts/games/line-change.js"></script>

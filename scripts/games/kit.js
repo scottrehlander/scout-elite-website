@@ -8,7 +8,9 @@
 
    Kit.ice(c, w, h [, scroll, scratches])   the sheet
    Kit.hline / dot / circle / sideboards     rink markings
-   Kit.puck / skater / goalie / goalieFront / net / block / zamboni   props
+   Kit.puck / skater / goalie / net / block / zamboni   props from above
+   Kit.player / goalieFront / fan   people from the side or the front
+   Kit.car / mascot / snack     parking lot, bear, concession stand
    Kit.ring(c, x, y, r, level)   1 = white, slick; 2 = yellow, go now
    Kit.tile(...)                 a letter tile (menu art)
    Kit.shout(c, text, x, y, size, alpha [, color, maxW])
@@ -219,6 +221,162 @@ window.Kit = (function () {
     line(c, x - 9, y - 45, x + 9, y - 45, P.steel, 1.5);
   }
 
+  /* A player from the side, standing on the ice at (x, y), about 110 tall.
+     opts: team, face 1 (right) or -1, lean in radians (forward is positive),
+     s scale, stick [dx, dy] = where the blade is, measured from the skates */
+  function player(c, x, y, opts) {
+    var o = opts || {}, s = o.s || 1, st = o.stick || [40, -3];
+    var main = o.team === 'red' ? P.red : P.blue, low = o.team === 'red' ? P.redLo : P.blueLo;
+    ellipse(c, x, y + 2 * s, 27 * s, 5 * s, P.shade);
+    c.save();
+    c.translate(x, y);
+    c.scale(s * (o.face || 1), s);
+    c.rotate(o.lean || 0);
+    line(c, -5, -42, -13, -10, low, 12);
+    line(c, 6, -42, 13, -10, main, 12);
+    box(c, -24, -11, 20, 8, 3, P.ink);
+    box(c, 5, -11, 20, 8, 3, P.ink);
+    line(c, -23, -1, -5, -1, P.steel, 2.5);
+    line(c, 6, -1, 24, -1, P.steel, 2.5);
+    box(c, -15, -58, 30, 24, 7, P.ink);
+    box(c, -16, -90, 32, 40, 11, main);
+    c.fillStyle = P.white; c.fillRect(-16, -62, 32, 4);
+    c.fillStyle = low; c.fillRect(-16, -58, 32, 8);
+    circ(c, 4, -101, 12, P.white, P.ink, 2);
+    box(c, 5, -103, 11, 11, 4, '#e9b48c');
+    line(c, 15, -104, 15, -94, P.ink, 1.6);
+    line(c, 10, -99, 16, -99, P.ink, 1.6);
+    // the stick runs from the top hand through the bottom one to the blade
+    line(c, 6, -66, st[0], st[1], P.wood, 4);
+    line(c, st[0], st[1], st[0] + 11, st[1] - 1, P.ink, 5);
+    line(c, -2, -82, 7, -66, low, 11);
+    circ(c, 8, -65, 6, P.ink);
+    c.restore();
+  }
+
+  /* Head and shoulders of somebody in the stands or at the counter. (x, y) is
+     the chin. opts: shirt, hair, skin, hat (a color), mood 0 cross to 1 happy */
+  function fan(c, x, y, s, opts) {
+    var o = opts || {}, skin = o.skin || '#e9b48c', mood = o.mood === undefined ? 1 : o.mood;
+    c.save();
+    c.translate(x, y);
+    c.scale(s, s);
+    box(c, -30, 4, 60, 56, 18, o.shirt || P.blue);
+    c.fillStyle = P.white; c.fillRect(-30, 30, 60, 5);
+    box(c, -7, -4, 14, 14, 5, skin);
+    if (o.hair) circ(c, 0, -18, 21, o.hair);
+    circ(c, 0, -15, 18, skin);
+    if (o.hat) {
+      c.beginPath(); c.arc(0, -19, 20, Math.PI, 0); c.closePath();
+      c.fillStyle = o.hat; c.fill();
+      box(c, -21, -23, 42, 8, 4, P.white);
+      circ(c, 0, -40, 5, P.white);
+    } else if (o.hair) {
+      c.beginPath(); c.arc(0, -19, 18.5, Math.PI, 0); c.closePath();
+      c.fillStyle = o.hair; c.fill();
+    }
+    circ(c, -6, -13, 2.2, P.ink);
+    circ(c, 6, -13, 2.2, P.ink);
+    var bend = (mood - 0.5) * 9;
+    c.beginPath();
+    c.moveTo(-6, -5 - bend * 0.3);
+    c.quadraticCurveTo(0, -5 + bend, 6, -5 - bend * 0.3);
+    c.strokeStyle = P.ink; c.lineWidth = 2; c.lineCap = 'round'; c.stroke();
+    if (mood < 0.35) {
+      line(c, -10, -20, -3, -17.5, P.ink, 2);
+      line(c, 10, -20, 3, -17.5, P.ink, 2);
+    }
+    c.restore();
+  }
+
+  // a car from above, filling a w x h box; it faces right, or down when taller than wide
+  function car(c, x, y, w, h, color) {
+    c.save();
+    c.translate(x + w / 2, y + h / 2);
+    if (h > w) c.rotate(Math.PI / 2);
+    var l = Math.max(w, h), t = Math.min(w, h), a = -l / 2, b = -t / 2;
+    box(c, a + 4, b + 6, l, t, 9, 'rgba(0,0,0,.35)');
+    [a + l * 0.14, a + l * 0.68].forEach(function (wx) {
+      box(c, wx, b - 2, l * 0.17, 5, 2, P.ink);
+      box(c, wx, -b - 3, l * 0.17, 5, 2, P.ink);
+    });
+    box(c, a, b, l, t, 10, color);
+    box(c, a + l * 0.1, b + 5, l * 0.72, t - 10, 7, 'rgba(12,20,28,.78)');
+    box(c, a + l * 0.22, b + 6, l * 0.42, t - 12, 5, color);
+    box(c, a + l * 0.25, b + 8, l * 0.36, t - 16, 4, 'rgba(255,255,255,.18)');
+    [b + 5, -b - 11].forEach(function (ly) {
+      box(c, -a - 5, ly, 4, 6, 2, '#fff3c4');
+      box(c, a + 1, ly, 4, 6, 2, '#ff5a5a');
+    });
+    c.restore();
+  }
+
+  // the team bear from above, facing up the screen
+  function mascot(c, x, y, s) {
+    var fur = '#8a5a2b', dark = '#5e3b1a';
+    c.save();
+    c.translate(x, y);
+    c.scale(s || 1, s || 1);
+    ellipse(c, 3, 7, 18, 12, P.shade);
+    ellipse(c, 0, 4, 18, 11, P.blue);
+    c.fillStyle = P.white; c.fillRect(-14, 9, 28, 2.5);
+    circ(c, -16, -1, 5, fur); circ(c, 16, -1, 5, fur);
+    circ(c, -9, -10, 5, dark); circ(c, 9, -10, 5, dark);
+    circ(c, 0, -3, 12, fur);
+    ellipse(c, 0, -12, 6, 4.5, '#d9b48a');
+    circ(c, 0, -15, 2.2, P.ink);
+    circ(c, 0, 1, 4, P.yellow);
+    c.restore();
+  }
+
+  // snack bar items, about 40 tall, centered on (x, y)
+  function snack(c, kind, x, y, s) {
+    var i;
+    c.save();
+    c.translate(x, y);
+    c.scale(s || 1, s || 1);
+    if (kind === 'cocoa') {
+      c.beginPath(); c.arc(14, 4, 8, -1.4, 1.4); c.strokeStyle = P.blue; c.lineWidth = 5; c.stroke();
+      box(c, -15, -10, 30, 29, 6, P.blue);
+      c.fillStyle = P.white; c.fillRect(-15, 1, 30, 6);
+      ellipse(c, 0, -10, 15, 5, '#5b3417');
+      box(c, -8, -14, 8, 6, 2, P.white); box(c, 2, -12, 7, 6, 2, P.white);
+    } else if (kind === 'fries') {
+      for (i = 0; i < 6; i++) box(c, -14 + i * 5, -20 + (i * 7) % 9, 4.4, 26, 1, i % 2 ? '#f5b82e' : P.yellow);
+      c.beginPath(); c.moveTo(-17, -4); c.lineTo(17, -4); c.lineTo(12, 20); c.lineTo(-12, 20); c.closePath();
+      c.fillStyle = P.red; c.fill();
+      circ(c, 0, 7, 5, P.white);
+    } else if (kind === 'popcorn') {
+      [[-10, -10], [0, -15], [10, -10], [-5, -6], [6, -6]].forEach(function (p) { circ(c, p[0], p[1], 7, '#fff3c4', '#e8c874', 1); });
+      c.beginPath(); c.moveTo(-17, -5); c.lineTo(17, -5); c.lineTo(12, 20); c.lineTo(-12, 20); c.closePath();
+      c.fillStyle = P.white; c.fill();
+      c.save(); c.clip(); c.fillStyle = P.blue;
+      for (i = -14; i < 16; i += 12) c.fillRect(i, -5, 6, 25);
+      c.restore();
+    } else {
+      box(c, -19, -5, 38, 16, 5, P.ink);
+      ellipse(c, 0, -5, 19, 8, '#2b343d');
+      ellipse(c, 0, -5, 11, 4.4, P.steel);
+    }
+    c.restore();
+  }
+
+  /* Little words that pop up over the action and drift away.
+     var pops = Kit.pops(); pops.add('+2', x, y); each frame pops.draw(c, dt, W) */
+  function pops() {
+    var list = [];
+    return {
+      add: function (text, x, y, color, size) { list.push({ text: text, x: x, y: y, color: color || P.yellow, size: size || 24, t: 0 }); },
+      clear: function () { list = []; },
+      draw: function (c, dt, stageW) {
+        list = list.filter(function (p) { return (p.t += dt) < 0.9; });
+        list.forEach(function (p) {
+          shout(c, p.text, p.x, p.y - p.t * 34, p.size, Math.min(1, (0.9 - p.t) * 3), p.color, stageW);
+        });
+      }
+    };
+  }
+
   /* Mouth along y, mesh running down the screen from it (flip the canvas for
      a net at the top). lane 0..1 lights the middle, where a bar down lives. */
   function net(c, x, y, w, d, lane) {
@@ -361,7 +519,8 @@ window.Kit = (function () {
   return {
     P: P, font: font, circ: circ, box: box, line: line, ice: ice, hline: hline,
     dot: dot, circle: circle, sideboards: sideboards, puck: puck, skater: skater,
-    goalie: goalie, goalieFront: goalieFront, net: net, block: block, zamboni: zamboni, ring: ring,
+    goalie: goalie, goalieFront: goalieFront,
+    player: player, fan: fan, car: car, mascot: mascot, snack: snack, pops: pops, net: net, block: block, zamboni: zamboni, ring: ring,
     tile: tile, shout: shout
   };
 })();

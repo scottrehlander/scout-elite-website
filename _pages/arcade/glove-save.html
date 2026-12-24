@@ -1,0 +1,37 @@
+---
+layout: arcade-game
+title: "Glove Save | Scout Elite Arcade"
+description: "Prototype arcade game: glove every puck headed for the net."
+permalink: /arcade/glove-save/
+sitemap: false
+noindex: true
+arcade: true
+game: glove-save
+---
+
+  <div class="game-hud">
+    <span>Score <strong id="score">0</strong></span>
+    <span>Goals left <strong id="lives">3</strong></span>
+    <span>Best <strong id="best">0</strong></span>
+  </div>
+
+  <div class="game-stage">
+    <canvas id="game"></canvas>
+    <div class="game-overlay" id="overlay">
+      <h2 id="overlay-title">Glove Save</h2>
+      <strong class="game-overlay__big" id="overlay-big" hidden></strong>
+      <p id="overlay-msg">You are in net. Drag your glove over every puck with a yellow ring. Leave the ones with a red X.</p>
+      <button class="game-btn" id="overlay-btn" type="button">Get in net</button>
+    </div>
+  </div>
+
+  <details class="game-how">
+    <summary>How to play</summary>
+    <p>Yellow ring: it is going in, so get your glove on it. Red X: it is going wide, so keep your glove away or you will tip it in. Three goals and you are pulled.</p>
+    <p>Catch several in one sweep and each one is worth more than the last.</p>
+    <p>Phone: drag your finger, the glove floats just above it. Computer: move the mouse, no clicking needed.</p>
+  </details>
+
+<script src="/scripts/games/arcade.js"></script>
+<script src="/scripts/games/kit.js"></script>
+<script src="/scripts/games/glove-save.js"></script>

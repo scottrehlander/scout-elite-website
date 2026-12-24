@@ -1,0 +1,39 @@
+---
+layout: arcade-game
+title: "Pack the Trunk | Scout Elite Arcade"
+description: "Prototype arcade puzzle: a new trunk to pack every day."
+permalink: /arcade/pack-the-trunk/
+sitemap: false
+noindex: true
+arcade: true
+game: pack-the-trunk
+---
+
+  <div class="game-hud">
+    <span>Time <strong id="time">0:00</strong></span>
+    <span>Packed <strong id="packed">0/0</strong></span>
+    <span>Today's best <strong id="best">-:--</strong></span>
+  </div>
+
+  <div class="game-stage">
+    <canvas id="game"></canvas>
+    <div class="game-overlay" id="overlay">
+      <h2 id="overlay-title">Pack the Trunk</h2>
+      <strong class="game-overlay__big" id="overlay-big" hidden></strong>
+      <p id="overlay-msg">Drag everything into the trunk. It all fits. We promise.</p>
+      <button class="game-btn" id="overlay-btn" type="button">Start packing</button>
+    </div>
+  </div>
+  <div class="game-btn-row">
+    <button class="game-btn game-btn--ghost" id="empty" type="button">Take it all out</button>
+  </div>
+
+  <details class="game-how">
+    <summary>How to play</summary>
+    <p>Everything on the driveway goes in the trunk, and there is always a way. Nothing turns, so what you see is how it goes in. Drag something out again if you change your mind.</p>
+    <p>Everybody gets the same trunk each day. When you finish, you can pack as many extras as you like.</p>
+  </details>
+
+<script src="/scripts/games/arcade.js"></script>
+<script src="/scripts/games/kit.js"></script>
+<script src="/scripts/games/pack-the-trunk.js"></script>

@@ -1,0 +1,43 @@
+---
+layout: arcade-game
+title: "Make the Call | Scout Elite Arcade"
+description: "Prototype arcade game: see the play once, then make the call."
+permalink: /arcade/make-the-call/
+sitemap: false
+noindex: true
+arcade: true
+game: make-the-call
+---
+
+  <div class="game-hud">
+    <span>Right calls <strong id="score">0</strong></span>
+    <span>Misses left <strong id="lives">3</strong></span>
+    <span>Best <strong id="best">0</strong></span>
+  </div>
+
+  <div class="game-stage">
+    <canvas id="game"></canvas>
+    <div class="game-overlay" id="overlay">
+      <h2 id="overlay-title">Make the Call</h2>
+      <strong class="game-overlay__big" id="overlay-big" hidden></strong>
+      <p id="overlay-msg">You get one look at the play. Was it a penalty?</p>
+      <button class="game-btn" id="overlay-btn" type="button">Drop the puck</button>
+    </div>
+  </div>
+  <div class="call-pad">
+    <button class="game-btn game-btn--ghost" type="button" data-call="trip">Trip</button>
+    <button class="game-btn game-btn--ghost" type="button" data-call="hook">Hook</button>
+    <button class="game-btn game-btn--ghost" type="button" data-call="high">High stick</button>
+    <button class="game-btn game-btn--ghost" type="button" data-call="clean">Clean</button>
+  </div>
+
+  <details class="game-how">
+    <summary>How to play</summary>
+    <p>Watch the stick. At the skates is a trip. Around the waist is a hook. Up at the head is a high stick. Shoulder to shoulder, or a stick on the puck, is clean.</p>
+    <p>The looks get shorter as you go. Three misses and you are back in the video room.</p>
+    <p>Phone: tap the call. Keyboard: 1 to 4.</p>
+  </details>
+
+<script src="/scripts/games/arcade.js"></script>
+<script src="/scripts/games/kit.js"></script>
+<script src="/scripts/games/make-the-call.js"></script>

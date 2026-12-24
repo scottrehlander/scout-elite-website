@@ -1,0 +1,36 @@
+---
+layout: arcade-game
+title: "Cross the Ice | Scout Elite Arcade"
+description: "Prototype arcade game: hop the team bear up a busy rink."
+permalink: /arcade/cross-the-ice/
+sitemap: false
+noindex: true
+arcade: true
+game: cross-the-ice
+---
+
+  <div class="game-hud">
+    <span>Rows <strong id="score">0</strong></span>
+    <span>Best <strong id="best">0</strong></span>
+  </div>
+
+  <div class="game-stage">
+    <canvas id="game"></canvas>
+    <div class="game-overlay" id="overlay">
+      <h2 id="overlay-title">Cross the Ice</h2>
+      <strong class="game-overlay__big" id="overlay-big" hidden></strong>
+      <p id="overlay-msg">Tap to hop forward. Swipe to go sideways. Painted lines are safe, open ice has traffic.</p>
+      <button class="game-btn" id="overlay-btn" type="button">Start hopping</button>
+    </div>
+  </div>
+
+  <details class="game-how">
+    <summary>How to play</summary>
+    <p>The team bear is lost on the ice. Hop up the rink as far as you can without getting bowled over by skaters, pucks or the Zamboni.</p>
+    <p>Blue and red lines are safe to stand on. Do not wait too long, the ice crew sweeps up from behind.</p>
+    <p>Phone: tap to hop forward, swipe any way to hop that way. Keyboard: arrow keys or WASD.</p>
+  </details>
+
+<script src="/scripts/games/arcade.js"></script>
+<script src="/scripts/games/kit.js"></script>
+<script src="/scripts/games/cross-the-ice.js"></script>

@@ -45,6 +45,54 @@
   who: One more try
   desc: Keep the puck up and drop it dead center before the clock dies.
 
+- slug: glove-save
+  name: Glove Save
+  status: prototype
+  who: Goalies
+  desc: Glove the ones going in. Leave the ones going wide.
+
+- slug: cross-the-ice
+  name: Cross the Ice
+  status: prototype
+  who: Little brothers and sisters
+  desc: Hop the team bear through traffic.
+
+- slug: line-change
+  name: Line Change
+  status: prototype
+  who: Hockey brains
+  desc: Sixteen words, four lines. New puzzle daily.
+
+- slug: snack-bar
+  name: Snack Bar
+  status: prototype
+  who: Hockey parents
+  desc: Serve the line before it walks out.
+
+- slug: pack-the-trunk
+  name: Pack the Trunk
+  status: prototype
+  who: Whoever drives
+  desc: It all fits. New trunk daily.
+
+- slug: rink-lot
+  name: Rink Lot
+  status: prototype
+  who: Team managers
+  desc: Get the van out of a jammed parking lot.
+
+- slug: make-the-call
+  name: Make the Call
+  status: prototype
+  who: Refs
+  desc: One look at the play. Was it a penalty?
+
+- slug: puck-stack
+  name: Puck Stack
+  status: prototype
+  who: The whole bench
+  desc: One tap. How high can you go?
+
 - slug: grind-line
   name: Grind Line
   status: prototype

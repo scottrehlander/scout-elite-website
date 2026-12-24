@@ -1,0 +1,44 @@
+---
+layout: arcade-game
+title: "Rink Lot | Scout Elite Arcade"
+description: "Prototype arcade puzzle: get the team van out of a jammed parking lot."
+permalink: /arcade/rink-lot/
+sitemap: false
+noindex: true
+arcade: true
+game: rink-lot
+---
+
+  <div class="game-hud">
+    <span>Level <strong id="level">1</strong></span>
+    <span>Moves <strong id="moves">0</strong></span>
+    <span>Fewest possible <strong id="par">0</strong></span>
+  </div>
+
+  <div class="game-stage">
+    <canvas id="game"></canvas>
+    <div class="game-overlay" id="overlay" hidden>
+      <h2 id="overlay-title">Rink Lot</h2>
+      <strong class="game-overlay__big" id="overlay-big" hidden></strong>
+      <p id="overlay-msg"></p>
+      <button class="game-btn" id="overlay-btn" type="button">Next level</button>
+    </div>
+  </div>
+  <div class="game-btn-row">
+    <button class="game-btn game-btn--ghost" id="prev" type="button">Previous</button>
+    <button class="game-btn game-btn--ghost" id="again" type="button">Start over</button>
+    <button class="game-btn game-btn--ghost" id="next" type="button">Next</button>
+  </div>
+  <p class="game-help" id="done"></p>
+
+  <details class="game-how">
+    <summary>How to play</summary>
+    <p>Practice ended and the lot is jammed. Slide the cars forward and back until the blue team van can drive out on the right. Cars never turn.</p>
+    <p>Sliding a car any distance counts as one move.</p>
+    <p>Phone: drag the cars. Keyboard: space picks the next car, arrow keys slide it.</p>
+  </details>
+
+<script src="/scripts/games/arcade.js"></script>
+<script src="/scripts/games/kit.js"></script>
+<script src="/scripts/games/rink-lot-levels.js"></script>
+<script src="/scripts/games/rink-lot.js"></script>

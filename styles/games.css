@@ -615,3 +615,52 @@
     font-size: var(--font-size-sm); color: var(--text-primary);
     min-height: 1.4em; font-weight: 600;
 }
+
+/* ---- Make the Call ----------------------------------------------- */
+.call-pad { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.call-pad .game-btn { min-height: 62px; font-size: 18px; }
+.call-pad .is-answer { background: #ffc72c; color: #14181c; }
+
+/* ---- Line Change ------------------------------------------------- */
+.lc-stage { padding: 7px; touch-action: manipulation; }
+.lc-board { container-type: inline-size; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 76px; gap: 6px; }
+.lc-word {
+    padding: 2px;
+    border: 0;
+    border-radius: 8px;
+    background: #fff;
+    color: #14181c;
+    font: 800 15px/1.15 var(--font-family);
+    /* the tile's width over the word's: --w comes from line-change.js */
+    font-size: min(17px, calc((25cqw - 11px) / var(--w)));
+    box-shadow: 0 2px 0 rgba(20, 40, 60, 0.28);
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.lc-word[aria-pressed="true"] { background: #0b5cc4; color: #fff; }
+.arcade-page main .lc-word:focus-visible { outline-color: #14181c; }
+.lc-line {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    color: #14181c;
+    font-size: 13px;
+    line-height: 1.25;
+    text-align: center;
+}
+.lc-line strong { font-family: var(--font-heading); font-size: 16px; font-weight: 800; }
+.lc-line--0 { background: #ffc72c; }
+.lc-line--1 { background: #0b5cc4; color: #fff; }
+.lc-line--2 { background: #fff; }
+.lc-line--3 { background: #c02a39; color: #fff; }
+.lc-say { min-height: 34px; text-align: center; }
+.arcade-page main .game-btn:disabled { opacity: 0.45; cursor: default; }
+.lc-say + div .game-btn-row, .lc-say + .game-btn-row { margin-top: 6px; }
+.lc-board.is-wrong .lc-word[aria-pressed="true"] { animation: lc-no 0.4s; }
+@keyframes lc-no { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .lc-board.is-wrong .lc-word { animation: none !important; } }

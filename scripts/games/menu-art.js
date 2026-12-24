@@ -122,6 +122,108 @@
       Kit.shout(c, 'Bar down', 184, 82, 27, 1, P.yellow, 320);
     },
 
+    'glove-save': function (c) {
+      Kit.ice(c, 320, 200);
+      Kit.hline(c, 34, 320, P.blue, 9);
+      Kit.player(c, 236, 74, { team: 'red', face: -1, s: 0.55 });
+      [[P.redLo, 15], [P.red, 10]].forEach(function (coat) {
+        c.strokeStyle = coat[0];
+        c.lineWidth = coat[1];
+        c.lineJoin = 'round';
+        c.strokeRect(34, 56, 252, 200);
+      });
+      Kit.ring(c, 214, 126, 25, 2);
+      Kit.puck(c, 214, 126, 15);
+      Kit.box(c, 82, 146, 44, 34, 9, P.blueLo);
+      Kit.circ(c, 104, 128, 36, P.blue, P.ink, 4);
+      Kit.circ(c, 107, 124, 23, '#0a3f70');
+      [-11, 0, 11].forEach(function (d) { Kit.line(c, 107 + d, 104, 107 + d, 141, 'rgba(255,255,255,.55)', 2.5); });
+      Kit.box(c, 58, 108, 20, 38, 9, P.blue);
+    },
+
+    'cross-the-ice': function (c) {
+      Kit.ice(c, 320, 200);
+      Kit.hline(c, 28, 320, P.red, 34);
+      Kit.hline(c, 172, 320, P.blue, 40);
+      Kit.skater(c, 60, 124, { team: 'red', ang: 1.57, s: 1.15 });
+      Kit.skater(c, 268, 124, { team: 'red', ang: 1.57, s: 1.15 });
+      Kit.zamboni(c, 236, 74, Math.PI, 1.7);
+      Kit.mascot(c, 160, 124, 1.7);
+    },
+
+    'line-change': function (c) {
+      Kit.ice(c, 320, 200);
+      [['SLAP', 'WRIST', 'SNAP'], ['ICING', 'BLUE', 'DEKE'], ['RED', 'GOAL', 'PUCK']].forEach(function (row, y) {
+        row.forEach(function (w, x) {
+          var on = y === 0;
+          Kit.box(c, 17 + x * 98, 24 + y * 54, 90, 46, 8, P.shade);
+          Kit.box(c, 15 + x * 98, 20 + y * 54, 90, 46, 8, on ? P.yellow : P.white);
+          c.fillStyle = P.ink;
+          c.font = Kit.font(800, 19);
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText(w, 60 + x * 98, 44 + y * 54);
+        });
+      });
+    },
+
+    'snack-bar': function (c) {
+      c.fillStyle = '#5d7485';
+      c.fillRect(0, 0, 320, 200);
+      Kit.fan(c, 60, 112, 1.35, { hat: P.red, hair: '#3b2a1e', shirt: P.blue });
+      Kit.fan(c, 160, 112, 1.35, { hair: '#c79a4b', shirt: P.red, skin: '#f0c8a4', mood: 0.1 });
+      Kit.fan(c, 260, 112, 1.35, { hair: '#20242a', shirt: '#1f8a4c', skin: '#8a5a3a' });
+      c.fillStyle = '#c79556'; c.fillRect(0, 142, 320, 58);
+      c.fillStyle = '#d9ab6e'; c.fillRect(0, 142, 320, 7);
+      ['cocoa', 'fries', 'popcorn', 'puck'].forEach(function (s, i) { Kit.snack(c, s, 46 + i * 76, 156, 1.35); });
+    },
+
+    'pack-the-trunk': function (c) {
+      c.fillStyle = '#8b969e'; c.fillRect(0, 0, 320, 200);
+      Kit.box(c, 20, -40, 280, 222, 28, P.blue);
+      Kit.box(c, 24, 122, 22, 40, 7, '#e03a46'); Kit.box(c, 274, 122, 22, 40, 7, '#e03a46');
+      Kit.box(c, 54, 14, 212, 142, 12, P.ink);
+      Kit.box(c, 62, 22, 118, 76, 9, P.blueLo);
+      c.fillStyle = P.white; c.fillRect(82, 22, 8, 76); c.fillRect(152, 22, 8, 76);
+      Kit.circ(c, 121, 60, 19, P.yellow, P.ink, 3); Kit.puck(c, 121, 60, 8);
+      Kit.box(c, 186, 22, 72, 76, 9, P.red); Kit.box(c, 192, 28, 60, 36, 6, P.white);
+      Kit.box(c, 62, 104, 196, 44, 9, '#b98a4a');
+      [116, 126, 136].forEach(function (y) { Kit.line(c, 76, y, 226, y, '#e8c890', 5); Kit.line(c, 226, y, 244, y - 5, P.ink, 7); });
+    },
+
+    'rink-lot': function (c) {
+      c.fillStyle = '#4a545c'; c.fillRect(0, 0, 320, 200);
+      [0, 64, 128, 192, 256].forEach(function (x) { Kit.line(c, x + 32, 0, x + 32, 58, 'rgba(255,255,255,.4)', 3); Kit.line(c, x + 32, 142, x + 32, 200, 'rgba(255,255,255,.4)', 3); });
+      Kit.car(c, 40, -34, 48, 92, '#c02a39'); Kit.car(c, 104, -30, 48, 92, '#d7dde1');
+      Kit.car(c, 200, 38, 50, 122, '#e08b2c'); Kit.car(c, 40, 146, 48, 92, '#1f8a4c');
+      Kit.car(c, 104, 142, 48, 92, '#8d98a1'); Kit.car(c, 264, -30, 48, 92, '#5b6874');
+      Kit.car(c, 40, 74, 118, 54, P.blue);
+      Kit.box(c, 72, 84, 48, 34, 4, P.white); Kit.puck(c, 96, 100, 9);
+    },
+
+    'make-the-call': function (c) {
+      c.fillStyle = '#8ea7b7'; c.fillRect(0, 0, 320, 60);
+      c.fillStyle = P.white; c.fillRect(0, 60, 320, 60);
+      c.fillStyle = P.blue; c.fillRect(0, 60, 320, 7);
+      c.fillStyle = P.yellow; c.fillRect(0, 110, 320, 10);
+      c.save(); c.translate(0, 120); Kit.ice(c, 320, 80, 0, 12); c.restore();
+      Kit.player(c, 206, 172, { team: 'blue', s: 1.25, lean: 0.5 });
+      Kit.player(c, 104, 176, { team: 'red', s: 1.25, lean: 0.1, stick: [70, -5] });
+    },
+
+    'puck-stack': function (c) {
+      c.fillStyle = '#8ea7b7'; c.fillRect(0, 0, 320, 200);
+      [40, 160, 280].forEach(function (x) { Kit.line(c, x, 0, x, 130, 'rgba(255,255,255,.4)', 4); });
+      c.fillStyle = P.white; c.fillRect(0, 128, 320, 50);
+      c.fillStyle = P.blue; c.fillRect(0, 128, 320, 7);
+      c.fillStyle = P.yellow; c.fillRect(0, 170, 320, 10);
+      [[160, 128], [164, 120], [158, 114], [162, 108], [160, 100], [214, 100]].forEach(function (p, i) {
+        var y = 172 - i * 28 - (i === 5 ? 6 : 0);
+        Kit.box(c, p[0] - p[1] / 2, y, p[1], 26, 7, P.ink);
+        Kit.box(c, p[0] - p[1] / 2 + 3, y + 2, p[1] - 6, 4, 2, '#5d6a76');
+      });
+    },
+
     'grind-line': function (c) {
       Kit.ice(c, 320, 200);
       Kit.hline(c, 30, 320, P.blue, 10);

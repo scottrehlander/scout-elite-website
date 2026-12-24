@@ -16,6 +16,12 @@
                             where pt = { nx, ny } normalized 0..1
                             within el. Prevents scroll on el.
    Arcade.onKey(keys, fn)   keydown helper for desktop extras.
+   Arcade.onDrag(canvas, w, h, handlers)   drags in board coordinates.
+   Arcade.rounds({slug, start})   start screen, end screen, best score and
+                            analytics for a score-chasing game. Call it before
+                            the game's own onKey. Use this in new games.
+   Arcade.dayNumber(y,m,d)  1 on that date, 2 the day after, and so on.
+   Arcade.clockText(sec)    75 becomes 1:15.
    Arcade.best(key)         numeric best score from localStorage.
    Arcade.saveBest(key, s)  stores if s > current best; returns true
                             when a new best was set.
@@ -138,6 +144,93 @@ window.Arcade = (function () {
     });
   }
 
+  /* The life of a score-chasing game, so they all start and end alike: the
+     overlay, the Restart button, Enter or space to go again, the saved best
+     and the analytics. Returns { playing, over(result) }. */
+  function rounds(opts) {
+    function $(id) { return document.getElementById(id); }
+    var overlay = $('overlay'), again = $('restart'), endedAt = 0;
+    var round = { playing: false, over: over };
+
+    function showBest() { if ($('best')) $('best').textContent = best(opts.slug); }
+    function start() {
+      round.playing = true;
+      overlay.hidden = true;
+      endScore(null);
+      opts.start();
+    }
+    // result: { score, title, msg, button, params }
+    function over(result) {
+      if (!round.playing) return;
+      round.playing = false;
+      endedAt = Date.now();
+      var newBest = saveBest(opts.slug, result.score);
+      showBest();
+      endScore(result.score);
+      $('overlay-title').textContent = result.title;
+      $('overlay-msg').textContent = result.msg + (newBest ? ' New best.' : ' Best is ' + best(opts.slug) + '.');
+      $('overlay-btn').textContent = result.button || 'Play again';
+      overlay.hidden = false;
+      vibrate(60);
+      var params = { score: result.score };
+      Object.keys(result.params || {}).forEach(function (k) { params[k] = result.params[k]; });
+      trackDone(opts.slug, params);
+    }
+
+    showBest();
+    $('overlay-btn').addEventListener('click', function () { this.blur(); start(); });
+    if (again) again.addEventListener('click', function () { this.blur(); start(); });
+    document.addEventListener('keydown', function (e) {
+      if (round.playing || (e.key !== 'Enter' && e.key !== ' ')) return;
+      if (e.target.closest && e.target.closest('button, a, summary, input')) return;
+      e.preventDefault();
+      e.stopImmediatePropagation(); // this press starts the game, nothing else
+      if (Date.now() - endedAt > 500) start();
+    });
+    return round;
+  }
+
+  /* Drags in board coordinates: h.down(p), h.move(p), h.up(p), all optional.
+     p = { x, y, touch }. A mouse also reports moves with no button held when
+     h.hover is true. */
+  function onDrag(canvas, w, h, on) {
+    var active = null;
+    function point(e) {
+      var r = canvas.getBoundingClientRect();
+      return { x: (e.clientX - r.left) / r.width * w, y: (e.clientY - r.top) / r.height * h, touch: e.pointerType === 'touch' };
+    }
+    canvas.addEventListener('pointerdown', function (e) {
+      if (active !== null || e.button > 0) return;
+      e.preventDefault();
+      active = e.pointerId;
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* already gone */ }
+      if (on.down) on.down(point(e));
+    });
+    canvas.addEventListener('pointermove', function (e) {
+      if (e.pointerId === active || (active === null && on.hover && e.pointerType === 'mouse')) {
+        if (on.move) on.move(point(e));
+      }
+    });
+    ['pointerup', 'pointercancel'].forEach(function (name) {
+      canvas.addEventListener(name, function (e) {
+        if (e.pointerId !== active) return;
+        active = null;
+        if (on.up) on.up(point(e));
+      });
+    });
+  }
+
+  // whole calendar days since a date, for numbering daily puzzles (first day = 1)
+  function dayNumber(y, m, d) {
+    var now = new Date();
+    return Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(y, m - 1, d)) / 864e5) + 1;
+  }
+
+  function clockText(seconds) {
+    var s = Math.floor(seconds);
+    return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2);
+  }
+
   function onKey(keys, fn) {
     document.addEventListener('keydown', function (e) {
       // Enter and space on a focused button or link belong to that button
@@ -229,6 +322,10 @@ window.Arcade = (function () {
     loop: loop,
     onTap: onTap,
     onKey: onKey,
+    onDrag: onDrag,
+    rounds: rounds,
+    dayNumber: dayNumber,
+    clockText: clockText,
     best: best,
     saveBest: saveBest,
     store: store,
