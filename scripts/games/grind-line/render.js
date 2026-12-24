@@ -17,11 +17,11 @@ window.GrindLineRender = (function () {
   var THEIR_GOAL = 26, THEIR_BLUE = 128, CENTRE = 168, OUR_BLUE = 208, OUR_GOAL = 310;
   var RL = 2, RR = 94;
 
-  var C = {
-    ice:'#0c0d10', line:'rgba(255,255,255,.10)', blue:'#2f6fb5', red:'#8d3038',
-    us:'#0d84d8', usDim:'#0a4a78', them:'#d63b47', themDim:'#7d2830',
-    puck:'#e9e9ee', good:'#28a745', warn:'#ffc107', bad:'#d63b47'
-  };
+  // Colors come from the shared kit. The layout check loads this file in node
+  // without it, and only needs the numbers.
+  var P = window.Kit ? window.Kit.P : {};
+  var C = { us:P.blue, them:P.red, good:'#2fae62', warn:P.yellow, bad:'#ff6b78' };
+  var SK = 0.27;   // kit props are drawn at pixel size; this fits them to the world
 
   /* ------------------------------------------------------------ layouts
    * Where everyone stands for each beat, plus the spot each option sends the
@@ -154,11 +154,12 @@ window.GrindLineRender = (function () {
     window.addEventListener('resize', fit);
   }
   function fit() {
-    /* Arcade convention (see Arcade.setupCanvas): the canvas sizes off parent
-     * WIDTH and the page scrolls. Every other arcade game sits below the fold
-     * on a phone; clamping to the viewport here just made this one tiny. */
+    /* Like Arcade.setupCanvas: as wide as the frame, but never so tall that
+     * the board runs off the bottom of the screen. */
     var parentW = cv.parentNode.clientWidth || 320;
-    var w = Math.max(240, Math.min(parentW, 420));
+    var top = cv.parentNode.getBoundingClientRect().top + (window.scrollY || 0);
+    var room = (window.innerHeight - top - 12) * (VW / VH);
+    var w = Math.min(parentW, 420, Math.max(room, 270));
     var h = w * (VH/VW);
     dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     cv.style.width = w+'px'; cv.style.height = h+'px';
@@ -264,7 +265,7 @@ window.GrindLineRender = (function () {
   function drawDrop(dt){ if (!drop) return; drop.t += dt;
     if (drop.t > 420) { drop = null; return; }
     var u = drop.t / 420;
-    ctx.save(); ctx.globalAlpha = (1 - u) * .8; ctx.strokeStyle = '#e8edf4'; ctx.lineWidth = .8;
+    ctx.save(); ctx.globalAlpha = (1 - u) * .8; ctx.strokeStyle = P.blue; ctx.lineWidth = .8;
     ctx.beginPath(); ctx.arc(puck[0], puck[1], 3 + 9 * (1 - u), 0, 6.283); ctx.stroke(); ctx.restore(); }
   function floater(txt, x, y, col){ floats.push({ txt:txt, x:x, y:y, col:col, t:0 }); }
 
@@ -297,7 +298,7 @@ window.GrindLineRender = (function () {
     } else if (e.type === 'HIT') {
       flash = { x:puck[0], y:puck[1], t:0, max:(e.power||1)*15 };
       hitstop = (e.power||1)*100; shakeX = 7*(e.power||1); shakeY = 4*(e.power||1); thud(e.power||1);
-      addFx(puck[0], puck[1], Math.round(13*(e.power||1)), .115, '#ffffff', 360, .62);
+      addFx(puck[0], puck[1], Math.round(13*(e.power||1)), .115, P.steel, 360, .62);
       if (puck[0] < 22) board = { y:puck[1], t:0 };
       banner(e.clean ? 'BIG HIT' : 'PENALTY', e.clean ? 'clean, into the wall' : 'that one costs you',
              e.clean ? C.warn : C.bad);
@@ -325,30 +326,41 @@ window.GrindLineRender = (function () {
     ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
     ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
     ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath(); }
+  /* World units make for 3px fonts, which browsers space badly. Set the letters
+   * ten times bigger and scale them back down. */
+  function big(fn){ var f=ctx.font; ctx.font=f.replace(/([\d.]+)px/,function(m,n){ return n*10+'px'; });
+    var v=fn(); ctx.font=f; return v; }
+  function text(t,x,y){ ctx.save(); ctx.translate(x,y); ctx.scale(.1,.1);
+    big(function(){ ctx.fillText(t,0,0); }); ctx.restore(); }
+  function textW(t){ return big(function(){ return ctx.measureText(t).width/10; }); }
   function rink(){ rr(RL,WT,RR-RL,WB-WT,14); }
+  // run kit drawing at world position (x, y), scaled down to world units
+  function prop(x,y,s,fn){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s); fn(); ctx.restore(); }
   function drawRink(){
-    ctx.fillStyle=C.ice; rink(); ctx.fill();
+    ctx.fillStyle=P.ink; ctx.fillRect(-12,-12,VW+24,WB+40);
     ctx.save(); rink(); ctx.clip();
-    ctx.globalAlpha=.55; ctx.lineWidth=1.7; ctx.strokeStyle=C.blue;
-    [THEIR_BLUE,OUR_BLUE].forEach(function(y){ ctx.beginPath(); ctx.moveTo(RL,y); ctx.lineTo(RR,y); ctx.stroke(); });
-    ctx.strokeStyle=C.red; ctx.beginPath(); ctx.moveTo(RL,CENTRE); ctx.lineTo(RR,CENTRE); ctx.stroke();
-    ctx.lineWidth=1.0;
-    [THEIR_GOAL,OUR_GOAL].forEach(function(y){ ctx.beginPath(); ctx.moveTo(RL,y); ctx.lineTo(RR,y); ctx.stroke(); });
-    ctx.globalAlpha=1; ctx.strokeStyle=C.line; ctx.lineWidth=.7;
-    var s=[[23,58],[73,58],[23,278],[73,278]], i;
-    for(i=0;i<s.length;i++){ ctx.beginPath(); ctx.arc(s[i][0],s[i][1],12,0,6.283); ctx.stroke();
-      ctx.fillStyle=C.line; ctx.beginPath(); ctx.arc(s[i][0],s[i][1],1,0,6.283); ctx.fill(); }
-    [[23,160],[73,160],[23,176],[73,176]].forEach(function(p){
-      ctx.fillStyle=C.line; ctx.beginPath(); ctx.arc(p[0],p[1],1.1,0,6.283); ctx.fill(); });
-    ctx.beginPath(); ctx.arc(48,CENTRE,12,0,6.283); ctx.stroke();
-    ctx.strokeStyle='rgba(47,111,181,.45)'; ctx.lineWidth=.8;
-    ctx.beginPath(); ctx.arc(48,THEIR_GOAL,8,0,Math.PI); ctx.stroke();
-    ctx.beginPath(); ctx.arc(48,OUR_GOAL,8,Math.PI,0); ctx.stroke();
-    ctx.strokeStyle='rgba(214,59,71,.85)'; ctx.lineWidth=1.2;
-    ctx.beginPath(); ctx.rect(43.5,THEIR_GOAL-5.5,9,5.5); ctx.stroke();
-    ctx.beginPath(); ctx.rect(43.5,OUR_GOAL,9,5.5); ctx.stroke();
+    prop(0,0,SK,function(){
+      var u=1/SK, w=VW*u;
+      Kit.ice(ctx,w,(WB+4)*u,0,110);
+      [THEIR_BLUE,OUR_BLUE].forEach(function(y){ Kit.hline(ctx,y*u,w,P.blue,9); });
+      Kit.hline(ctx,CENTRE*u,w,P.red,8);
+      [THEIR_GOAL,OUR_GOAL].forEach(function(y){ Kit.hline(ctx,y*u,w,P.red,4); });
+      [[23,58],[73,58],[23,278],[73,278]].forEach(function(p){ Kit.circle(ctx,p[0]*u,p[1]*u,12*u); });
+      [[23,160],[73,160],[23,176],[73,176]].forEach(function(p){ Kit.dot(ctx,p[0]*u,p[1]*u); });
+      Kit.circ(ctx,48*u,CENTRE*u,12*u,null,'rgba(0,90,160,.55)',3);
+      ctx.globalAlpha=.3; ctx.fillStyle=P.blue;
+      ctx.beginPath(); ctx.arc(48*u,THEIR_GOAL*u,8*u,0,Math.PI); ctx.fill();
+      ctx.beginPath(); ctx.arc(48*u,OUR_GOAL*u,8*u,Math.PI,0); ctx.fill();
+    });
     ctx.restore();
-    ctx.strokeStyle='rgba(255,255,255,.17)'; ctx.lineWidth=1.1; rink(); ctx.stroke();
+    // boards: dark cap, white dasher, yellow kickplate
+    [[P.yellow,3.6],[P.white,2.6],[P.ink,1]].forEach(function(coat){
+      ctx.strokeStyle=coat[0]; ctx.lineWidth=coat[1]; rink(); ctx.stroke(); });
+    prop(48,THEIR_GOAL,.18,function(){ ctx.scale(1,-1); Kit.net(ctx,0,0,58,32); });
+    prop(48,OUR_GOAL,.18,function(){ Kit.net(ctx,0,0,58,32); });
+    prop(48,THEIR_GOAL+3,.2,function(){ Kit.goalie(ctx,0,0,1); });
+    // ours wears blue and looks up the ice
+    prop(48,OUR_GOAL-3,.2,function(){ ctx.rotate(Math.PI); Kit.goalie(ctx,0,0,1,'blue'); });
   }
   function blob(cx,cy,rx,ry,a,rgb){
     ctx.save(); ctx.translate(cx,cy); ctx.scale(rx/ry,1);
@@ -362,33 +374,52 @@ window.GrindLineRender = (function () {
   /* Shade the ice held by whoever does NOT have the puck. That is the read. */
   function drawCover(mul, weHaveIt){
     if (!layout || !layout.cover) return;
-    var rgb = weHaveIt ? '214,59,71' : '13,132,216', k;
+    var rgb = weHaveIt ? '210,47,63' : '0,122,204', k;
     ctx.save(); rink(); ctx.clip();
     for (k in layout.cover){ var c=layout.cover[k], p=pos[k]; if(!p) continue;
       blob(p[0]+c.ox, p[1]+c.oy, c.rx, c.ry, .5*mul, rgb); }
     ctx.restore();
   }
-  function plate(x,y,w,h,r,a){ ctx.fillStyle='rgba(6,7,10,'+(a||.82)+')'; rr(x-w/2,y-h/2,w,h,r||1.6); ctx.fill(); }
-  function drawPlayer(p,col,dim,lab){
-    ctx.fillStyle=dim; ctx.beginPath(); ctx.arc(p[0],p[1]+.8,4.2,0,6.283); ctx.fill();
-    ctx.fillStyle=col; ctx.beginPath(); ctx.arc(p[0],p[1],4.0,0,6.283); ctx.fill();
-    ctx.fillStyle='rgba(255,255,255,.95)'; ctx.font='700 3.2px Inter,sans-serif';
-    ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(lab,p[0],p[1]+.2);
+  function plate(x,y,w,h,r,a){ ctx.fillStyle='rgba(20,26,32,'+(a||.88)+')'; rr(x-w/2,y-h/2,w,h,r||1.6); ctx.fill(); }
+  /* Everybody turns to face the puck, and turns smoothly: whoever is on top of
+   * it looks up ice instead, or he would spin as it slides past his skates. */
+  var face = {};
+  function drawPlayer(key,p,us,lab,dt){
+    var dx=puck[0]-p[0], dy=puck[1]-p[1];
+    var want = Math.hypot(dx,dy)<9 ? (us?0:Math.PI) : Math.atan2(dy,dx)+Math.PI/2;
+    var cur = key in face ? face[key] : want, diff=want-cur;
+    diff = Math.atan2(Math.sin(diff),Math.cos(diff));
+    face[key] = cur + diff*Math.min(1,dt/180);
+    prop(p[0],p[1],1,function(){ Kit.skater(ctx,0,0,{ team:us?'blue':'red', ang:face[key], s:SK }); });
+    // the position goes on the helmet, always upright
+    Kit.circ(ctx,p[0],p[1],3,P.white,us?P.blueLo:P.redLo,.7);
+    ctx.fillStyle=P.ink; ctx.font='800 2.9px Montserrat,sans-serif';
+    ctx.textAlign='center'; ctx.textBaseline='middle'; text(lab,p[0],p[1]+.2);
   }
-  function drawOpts(t){
+  /* The engine keeps the puck on top of its carrier. Slide it out to the stick
+   * blade, by less the further away a player is, so passes stay smooth. */
+  function drawPuck(){
+    var x=puck[0], y=puck[1], k, w;
+    for (k in pos) { if (!layout || !(k in face) || !(k in layout.us || k in layout.them)) continue;
+      w = Math.max(0, 1-Math.hypot(pos[k][0]-puck[0],pos[k][1]-puck[1])/9)*7.6;
+      x += Math.sin(face[k])*w; y -= Math.cos(face[k])*w; }
+    Kit.puck(ctx,x,y,1.9);
+  }
+  function drawOpts(t, lines){
     if (!showOpts || !layout) return;
     var pu=.5+.5*Math.sin(t/260), i;
     for(i=0;i<optList.length;i++){
       var o=optList[i], spot=layout.opts[o.id], lab=layout.labels[o.id];
       if(!spot) continue;
-      ctx.save(); ctx.globalAlpha=.22+.12*pu; ctx.strokeStyle='#cfd6e0'; ctx.lineWidth=.8;
+      if(lines){
+      ctx.save(); ctx.globalAlpha=.45+.2*pu; ctx.strokeStyle=P.ink; ctx.lineWidth=.8;
       ctx.setLineDash([2.4,2.4]); ctx.beginPath();
       ctx.moveTo(puck[0],puck[1]); ctx.lineTo(spot[0],spot[1]); ctx.stroke(); ctx.restore();
-      ctx.save(); ctx.globalAlpha=.75; ctx.strokeStyle='#e8edf4'; ctx.lineWidth=1.2;
-      ctx.beginPath(); ctx.arc(spot[0],spot[1],7.4+pu,0,6.283); ctx.stroke(); ctx.restore();
-      ctx.font='800 3.5px Inter,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-      plate(lab[0],lab[1],ctx.measureText(o.label).width+5,5.8,1.6,.86);
-      ctx.fillStyle='rgba(255,255,255,.93)'; ctx.fillText(o.label,lab[0],lab[1]);
+      continue; }
+      prop(spot[0],spot[1],SK,function(){ Kit.ring(ctx,0,0,(7.2+pu)/SK,2); });
+      ctx.font='800 3.5px Montserrat,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      plate(lab[0],lab[1],textW(o.label)+5,5.8,1.6,.86);
+      ctx.fillStyle='rgba(255,255,255,.93)'; text(o.label,lab[0],lab[1]);
     }
   }
   function bar(x,y,w,h,v,col){
@@ -400,30 +431,27 @@ window.GrindLineRender = (function () {
   /* Viewport-pinned: bars and banners must not scroll away with the ice. */
   function drawHud(dt){
     var top = cam + 4, bot = cam + VH - 8;
-    /* Backing strips: without them a blue line under the bars reads as a full
+    /* Backing plates: without them a blue line under the bars reads as a full
      * wear bar, which is exactly the wrong thing to misread. */
-    var g1 = ctx.createLinearGradient(0, cam, 0, cam + 14);
-    g1.addColorStop(0, 'rgba(8,9,12,.92)'); g1.addColorStop(1, 'rgba(8,9,12,0)');
-    ctx.fillStyle = g1; ctx.fillRect(0, cam, VW, 14);
-    var g2 = ctx.createLinearGradient(0, cam + VH, 0, cam + VH - 14);
-    g2.addColorStop(0, 'rgba(8,9,12,.92)'); g2.addColorStop(1, 'rgba(8,9,12,0)');
-    ctx.fillStyle = g2; ctx.fillRect(0, cam + VH - 14, VW, 14);
-    ctx.font='700 3px Inter,sans-serif'; ctx.textBaseline='middle';
+    plate(28, top+4, 50, 9.4, 2, .92);
+    plate(84.5, top+4, 21, 8, 2, .92);
+    plate(28, bot-2.7, 50, 9.4, 2, .92);
+    ctx.font='700 3px Montserrat,sans-serif'; ctx.textBaseline='middle';
     ctx.textAlign='left';
-    ctx.fillStyle='rgba(214,59,71,.9)'; ctx.fillText('THEM', 5, top+2.4);
+    ctx.fillStyle='#ff8f99'; text('THEM', 5, top+2.4);
     bar(17, top+1, 30, 2.6, wear.themF, wearCol(wear.themF));
     bar(17, top+4.4, 30, 2.6, wear.themD, wearCol(wear.themD));
-    ctx.fillStyle='rgba(179,179,179,.7)'; ctx.font='600 2.4px Inter,sans-serif';
-    ctx.fillText('F', 48.5, top+2.3); ctx.fillText('D', 48.5, top+5.7);
-    ctx.textAlign='right'; ctx.font='800 4.4px Inter,sans-serif'; ctx.fillStyle='#fff';
-    ctx.fillText(score.us + ' - ' + score.them, 92, top+4);
+    ctx.fillStyle='rgba(255,255,255,.75)'; ctx.font='600 2.4px Montserrat,sans-serif';
+    text('F', 48.5, top+2.3); text('D', 48.5, top+5.7);
+    ctx.textAlign='center'; ctx.font='800 4.4px Montserrat,sans-serif'; ctx.fillStyle='#fff';
+    text(score.us + ' - ' + score.them, 84.5, top+4.2);
 
-    ctx.textAlign='left'; ctx.font='700 3px Inter,sans-serif';
-    ctx.fillStyle='rgba(13,132,216,.95)'; ctx.fillText('YOU', 5, bot-2.4);
+    ctx.textAlign='left'; ctx.font='700 3px Montserrat,sans-serif';
+    ctx.fillStyle='#7cc3f5'; text('YOU', 5, bot-2.4);
     bar(17, bot-5.6, 30, 2.6, wear.usF, wearCol(wear.usF));
     bar(17, bot-2.2, 30, 2.6, wear.usD, wearCol(wear.usD));
-    ctx.fillStyle='rgba(179,179,179,.7)'; ctx.font='600 2.4px Inter,sans-serif';
-    ctx.fillText('F', 48.5, bot-4.3); ctx.fillText('D', 48.5, bot-.9);
+    ctx.fillStyle='rgba(255,255,255,.75)'; ctx.font='600 2.4px Montserrat,sans-serif';
+    text('F', 48.5, bot-4.3); text('D', 48.5, bot-.9);
   }
   function drawStamp(dt){
     if(!stamp) return; stamp.t+=dt;
@@ -431,22 +459,22 @@ window.GrindLineRender = (function () {
     var a=clamp(stamp.t/90,0,1)*clamp(2.6-stamp.t/1200,0,1);
     if(a<=0){ stamp=null; return; }
     ctx.save(); ctx.globalAlpha=a; ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.font='900 7px Inter,sans-serif';
-    var y=cam+28, tw=ctx.measureText(stamp.txt).width*sc;
+    ctx.font='800 7px Montserrat,sans-serif';
+    var y=cam+28, tw=textW(stamp.txt)*sc;
     plate(48,y,Math.max(tw,50)+11,15,2.5,.88);
     ctx.save(); ctx.translate(48,y-2.4); ctx.scale(sc,sc);
-    ctx.fillStyle=stamp.col; ctx.fillText(stamp.txt,0,0); ctx.restore();
-    ctx.fillStyle='rgba(255,255,255,.78)'; ctx.font='600 3px Inter,sans-serif';
-    ctx.fillText(stamp.sub,48,y+4.2); ctx.restore();
+    ctx.fillStyle=stamp.col; text(stamp.txt,0,0); ctx.restore();
+    ctx.fillStyle='rgba(255,255,255,.78)'; ctx.font='600 3px Montserrat,sans-serif';
+    text(stamp.sub,48,y+4.2); ctx.restore();
   }
   function drawFloats(dt){
     for(var i=floats.length-1;i>=0;i--){ var f=floats[i]; f.t+=dt;
       if(f.t>1200){ floats.splice(i,1); continue; }
       ctx.save(); ctx.globalAlpha=clamp(1-f.t/1200,0,1)*clamp(f.t/120,0,1);
-      ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.font='800 3.8px Inter,sans-serif';
+      ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.font='800 3.8px Montserrat,sans-serif';
       var y=f.y-(f.t/1200)*10;
-      plate(f.x,y,ctx.measureText(f.txt).width+4,5.4,1.6,.72);
-      ctx.fillStyle=f.col; ctx.fillText(f.txt,f.x,y); ctx.restore(); }
+      plate(f.x,y,textW(f.txt)+4,5.4,1.6,.72);
+      ctx.fillStyle=f.col; text(f.txt,f.x,y); ctx.restore(); }
   }
   function drawFx(dt){
     for(var i=fx.length-1;i>=0;i--){ var f=fx[i]; f.l-=dt;
@@ -458,13 +486,13 @@ window.GrindLineRender = (function () {
   }
   function drawFlash(dt){ if(!flash) return; flash.t+=dt;
     if(flash.t>200){ flash=null; return; } var u=flash.t/200;
-    ctx.save(); ctx.globalAlpha=(1-u)*(1-u); ctx.strokeStyle='#fff'; ctx.lineWidth=3.4*(1-u)+.3;
+    ctx.save(); ctx.globalAlpha=(1-u)*(1-u); ctx.strokeStyle=P.blueLo; ctx.lineWidth=3.4*(1-u)+.3;
     ctx.beginPath(); ctx.arc(flash.x,flash.y,2+flash.max*easeOut(u),0,6.283); ctx.stroke();
     ctx.strokeStyle=C.warn; ctx.lineWidth=1.6*(1-u);
     ctx.beginPath(); ctx.arc(flash.x,flash.y,1+flash.max*.55*easeOut(u),0,6.283); ctx.stroke(); ctx.restore(); }
   function drawBoard(dt){ if(!board) return; board.t+=dt;
     if(board.t>420){ board=null; return; } var u=board.t/420;
-    ctx.save(); ctx.globalAlpha=(1-u)*.7; ctx.strokeStyle='#fff'; ctx.lineWidth=.5+1.5*(1-u);
+    ctx.save(); ctx.globalAlpha=(1-u)*.7; ctx.strokeStyle=P.blueLo; ctx.lineWidth=.5+1.5*(1-u);
     ctx.beginPath(); ctx.arc(RL,board.y,5+u*9,-1.15,1.15); ctx.stroke(); ctx.restore(); }
 
   /* -------------------------------------------------------------- tick */
@@ -540,16 +568,16 @@ window.GrindLineRender = (function () {
     ctx.translate(0,-cam);
     drawRink();
     drawCover(tl && tl.kind==='events' ? .45 : 1, weHaveIt);
-    drawOpts(performance.now ? performance.now() : Date.now());
+    var now = performance.now ? performance.now() : Date.now();
+    drawOpts(now, true);
     drawBoard(dt);
     var k;
     if (layout) {
-      for (k in layout.them) if (pos[k]) drawPlayer(pos[k], C.them, C.themDim, k.charAt(0)==='X'?'D':k);
-      for (k in layout.us) if (pos[k]) drawPlayer(pos[k], C.us, C.usDim, (k==='D1'||k==='D2')?'D':k);
+      for (k in layout.them) if (pos[k]) drawPlayer(k, pos[k], false, k.charAt(0)==='X'?'D':k, dt);
+      for (k in layout.us) if (pos[k]) drawPlayer(k, pos[k], true, (k==='D1'||k==='D2')?'D':k, dt);
     }
-    ctx.fillStyle='#000'; ctx.beginPath(); ctx.arc(puck[0],puck[1],2.1,0,6.283); ctx.fill();
-    ctx.fillStyle=C.puck; ctx.beginPath(); ctx.arc(puck[0],puck[1],1.5,0,6.283); ctx.fill();
-    drawFlash(dt); drawFx(dt); drawDrop(dt); drawDim(); drawFloats(dt); drawHud(dt); drawStamp(dt);
+    drawPuck();
+    drawFlash(dt); drawFx(dt); drawDrop(dt); drawDim(); drawFloats(dt); drawHud(dt); drawOpts(now, false); drawStamp(dt);
     ctx.restore();
   }
 

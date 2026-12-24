@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var C = Arcade.colors;
+  var P = Kit.P;
   var W = 360, H = 520;
   var canvas = document.getElementById('game');
   var ctx = Arcade.setupCanvas(canvas, W, H, 480);
@@ -70,10 +70,11 @@
     state = 'over';
     var newBest = Arcade.saveBest(BEST_KEY, score);
     bestEl.textContent = Arcade.best(BEST_KEY);
+    Arcade.endScore(score);
     overlayTitle.textContent = 'Cleared the zone';
     overlayMsg.textContent = newBest
-      ? 'New best: ' + score + ' pucks kept in.'
-      : score + ' kept in. Best is ' + Arcade.best(BEST_KEY) + '.';
+      ? 'Pucks kept in. New best.'
+      : 'Pucks kept in. Best is ' + Arcade.best(BEST_KEY) + '.';
     overlayBtn.textContent = 'Pinch again';
     overlay.hidden = false;
     Arcade.vibrate(60);
@@ -154,90 +155,48 @@
   }
 
   function drawRink() {
-    // ice
-    ctx.fillStyle = C.surface;
-    ctx.fillRect(0, 0, W, H);
+    Kit.ice(ctx, W, H);
+    Kit.circle(ctx, 95, 150, 52);
+    Kit.circle(ctx, W - 95, 150, 52);
+    Kit.dot(ctx, 95, 500);
+    Kit.dot(ctx, W - 95, 500);
+    Kit.hline(ctx, BLUE_Y, W, P.blue, 12);
+    Kit.sideboards(ctx, W, H);
 
-    // faint faceoff circles for flavor
-    ctx.strokeStyle = C.line;
-    ctx.lineWidth = 2;
-    ctx.globalAlpha = 0.6;
-    ctx.beginPath(); ctx.arc(95, 150, 52, 0, Math.PI * 2); ctx.stroke();
-    ctx.beginPath(); ctx.arc(W - 95, 150, 52, 0, Math.PI * 2); ctx.stroke();
-    ctx.globalAlpha = 1;
-
-    // pinch windows on each board
-    ctx.fillStyle = C.accent;
-    ctx.globalAlpha = 0.16;
-    ctx.fillRect(BOARD_W, WIN_TOP, 26, WIN_BOT - WIN_TOP);
-    ctx.fillRect(W - BOARD_W - 26, WIN_TOP, 26, WIN_BOT - WIN_TOP);
-    ctx.globalAlpha = 1;
-
-    // blue line
-    ctx.fillStyle = C.accent;
-    ctx.globalAlpha = 0.85;
-    ctx.fillRect(0, BLUE_Y - 4, W, 8);
-    ctx.globalAlpha = 1;
-
-    // boards
-    ctx.fillStyle = C.bg;
-    ctx.fillRect(0, 0, BOARD_W, H);
-    ctx.fillRect(W - BOARD_W, 0, BOARD_W, H);
+    // the pinch window on each wall: yellow is where the puck has to be
+    [BOARD_W, W - BOARD_W - 28].forEach(function (x) {
+      ctx.globalAlpha = 0.45;
+      ctx.fillStyle = P.yellow;
+      ctx.fillRect(x, WIN_TOP, 28, WIN_BOT - WIN_TOP);
+      ctx.globalAlpha = 1;
+      Kit.line(ctx, x + 1, WIN_TOP, x + 27, WIN_TOP, P.ink, 2);
+      Kit.line(ctx, x + 1, WIN_BOT, x + 27, WIN_BOT, P.ink, 2);
+    });
   }
 
   function drawDman(lane) {
     var d = dmen[String(lane)];
     var lunge = d.lungeT > 0 ? (d.lungeT / 0.22) : 0;
-    var x = dmanX(lane) + lane * lunge * 16;
-    var y = BLUE_Y;
-    var whiffed = d.cooldown > 0;
-
-    // stick toward the board
-    ctx.strokeStyle = whiffed ? C.dim : C.text;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.lineTo(x + lane * (18 + lunge * 10), y + 10);
-    ctx.stroke();
-
-    // body
-    ctx.fillStyle = whiffed ? C.dim : C.accentHover;
-    ctx.beginPath();
-    ctx.arc(x, y, 11, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = C.bgDeep;
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    ctx.save();
+    ctx.translate(dmanX(lane) + lane * lunge * 12 - lane * 8, BLUE_Y);
+    ctx.scale(lane, 1); // the left one is a mirror of the right one
+    if (d.cooldown > 0) ctx.globalAlpha = 0.5; // whiffed, out of position
+    Kit.skater(ctx, 0, 0, { ang: 0.8 + lunge * 0.35, s: 1.05 });
+    ctx.restore();
   }
 
   function drawPuck(p) {
     var x = laneX(p.lane);
-    // motion trail
-    ctx.strokeStyle = p.kept ? C.success : C.text;
-    ctx.globalAlpha = 0.35;
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(x, p.y - Math.sign(p.vy) * 26);
-    ctx.lineTo(x, p.y);
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-
-    ctx.fillStyle = p.kept ? C.success : C.text;
-    ctx.beginPath();
-    ctx.arc(x, p.y, 7, 0, Math.PI * 2);
-    ctx.fill();
+    Kit.line(ctx, x, p.y - Math.sign(p.vy) * 28, x, p.y, p.kept ? 'rgba(0,122,204,.5)' : 'rgba(20,26,32,.25)', 5);
+    Kit.puck(ctx, x, p.y, 7.5);
   }
 
   function draw() {
     drawRink();
     pulses.forEach(function (pl) {
       var k = pl.t / 0.45;
-      ctx.strokeStyle = C.success;
       ctx.globalAlpha = 1 - k;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(pl.x, pl.y, 10 + k * 26, 0, Math.PI * 2);
-      ctx.stroke();
+      Kit.ring(ctx, pl.x, pl.y, 10 + k * 26, 2);
       ctx.globalAlpha = 1;
     });
     drawDman(-1);

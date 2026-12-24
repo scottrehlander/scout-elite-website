@@ -18,7 +18,8 @@ game: coaches-challenge
     <canvas id="game"></canvas>
     <div class="game-overlay" id="overlay">
       <h2 id="overlay-title">Coach's Challenge</h2>
-      <p id="overlay-msg">Every entry is close. Watch it live, then go frame by frame. Judge the teammate with the ring.</p>
+      <strong class="game-overlay__big" id="overlay-big" hidden></strong>
+      <p id="overlay-msg">Every entry is close. Watch it live, then go frame by frame. Judge the teammate in the yellow ring, by the middle of the ring.</p>
       <button class="game-btn" id="overlay-btn" type="button">Start review</button>
     </div>
   </div>
@@ -145,4 +146,5 @@ game: coaches-challenge
 </style>
 
 <script src="/scripts/games/arcade.js"></script>
+<script src="/scripts/games/kit.js"></script>
 <script src="/scripts/games/coaches-challenge.js"></script>

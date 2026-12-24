@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  var C = Arcade.colors;
+  var P = Kit.P;
   var W = 360, H = 300;
   var canvas = document.getElementById('game');
   var ctx = Arcade.setupCanvas(canvas, W, H, 480);
@@ -205,8 +205,9 @@
       round.margin + ' ' + frameWord(round.margin) + '.';
     var newBest = Arcade.saveBest(BEST_KEY, streak);
     bestEl.textContent = Arcade.best(BEST_KEY);
+    Arcade.endScore(streak);
     overlayTitle.textContent = 'Wrong call';
-    overlayMsg.textContent = truth + ' Streak: ' + streak + '.' +
+    overlayMsg.textContent = truth + ' That ends the streak.' +
       (newBest ? ' New best.' : ' Best is ' + Arcade.best(BEST_KEY) + '.');
     overlayBtn.textContent = 'Run it back';
     overlay.hidden = false;
@@ -262,74 +263,51 @@
   }
 
   function drawRink(flashLine) {
-    ctx.fillStyle = C.surface;
-    ctx.fillRect(0, 0, W, H);
+    Kit.ice(ctx, W, H);
 
-    // faint faceoff circle and dot for flavor
-    ctx.strokeStyle = C.line;
-    ctx.lineWidth = 2;
-    ctx.globalAlpha = 0.6;
-    ctx.beginPath(); ctx.arc(84, 150, 44, 0, Math.PI * 2); ctx.stroke();
-    ctx.beginPath(); ctx.arc(84, 150, 4, 0, Math.PI * 2); ctx.stroke();
-    ctx.globalAlpha = 1;
+    // attack goes left to right: neutral zone dots, then the end-zone circles
+    Kit.dot(ctx, 126, 76);
+    Kit.dot(ctx, 126, H - 76);
+    Kit.circle(ctx, 278, 76, 44);
+    Kit.circle(ctx, 278, H - 76, 44);
 
-    // the blue line
-    ctx.fillStyle = C.accent;
-    ctx.globalAlpha = flashLine ? 0.45 + 0.55 * Math.abs(Math.sin(verdictT * 9)) : 0.85;
+    // the blue line, exactly as wide as the call allows
+    ctx.fillStyle = P.blue;
+    ctx.globalAlpha = flashLine ? 0.45 + 0.55 * Math.abs(Math.sin(verdictT * 9)) : 0.9;
     ctx.fillRect(LINE_X - 3, 0, 6, H);
     ctx.globalAlpha = 1;
 
-    // board edges
-    ctx.fillStyle = C.bg;
-    ctx.fillRect(0, 0, W, BOARD);
-    ctx.fillRect(0, H - BOARD, W, BOARD);
+    // boards along both sides
+    [0, 1].forEach(function (far) {
+      ctx.save();
+      if (far) { ctx.translate(0, H); ctx.scale(1, -1); }
+      ctx.fillStyle = P.shade; ctx.fillRect(0, BOARD, W, far ? 2 : 6);
+      ctx.fillStyle = P.ink; ctx.fillRect(0, 0, W, 4);
+      ctx.fillStyle = P.white; ctx.fillRect(0, 4, W, 3);
+      ctx.fillStyle = P.yellow; ctx.fillRect(0, 7, W, 2);
+      ctx.restore();
+    });
   }
 
-  function drawSkater(p, fill, r) {
-    ctx.fillStyle = fill;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = C.bgDeep;
-    ctx.lineWidth = 2;
-    ctx.stroke();
+  // which way somebody is skating at this point of the replay
+  function headingAt(arr, ph) {
+    var f = Math.max(1, Math.min(FRAMES - 2, Math.floor(ph)));
+    return Math.atan2(arr[f + 1].y - arr[f - 1].y, arr[f + 1].x - arr[f - 1].x);
   }
 
   function drawVerdict(m) {
     // marker showing the gap between the teammate and the line
-    ctx.strokeStyle = C.warning;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(m.x, m.y);
-    ctx.lineTo(LINE_X, m.y);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(m.x, m.y - 7); ctx.lineTo(m.x, m.y + 7);
-    ctx.moveTo(LINE_X, m.y - 7); ctx.lineTo(LINE_X, m.y + 7);
-    ctx.stroke();
+    [[P.ink, 6], [P.yellow, 3]].forEach(function (coat) {
+      Kit.line(ctx, m.x, m.y, LINE_X, m.y, coat[0], coat[1]);
+      Kit.line(ctx, m.x, m.y - 8, m.x, m.y + 8, coat[0], coat[1]);
+      Kit.line(ctx, LINE_X, m.y - 8, LINE_X, m.y + 8, coat[0], coat[1]);
+    });
 
     if (state !== 'verdict') return;
 
     var label = (round.offside ? 'Offside by ' : 'Onside by ') +
       round.margin + ' ' + frameWord(round.margin) + '.';
-    ctx.font = '600 15px Inter, system-ui, sans-serif';
-    var bw = ctx.measureText(label).width + 28;
-    var bh = 32;
-    var bx = (W - bw) / 2;
-    var by = 16;
-    ctx.fillStyle = C.bgDeep;
-    ctx.globalAlpha = 0.9;
-    ctx.fillRect(bx, by, bw, bh);
-    ctx.globalAlpha = 1;
-    ctx.strokeStyle = C.success;
-    ctx.lineWidth = 2;
-    ctx.strokeRect(bx, by, bw, bh);
-    ctx.fillStyle = C.text;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(label, W / 2, by + bh / 2 + 1);
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'alphabetic';
+    Kit.shout(ctx, label, W / 2, 42, 22, 1, P.yellow, W);
   }
 
   function drawScene() {
@@ -337,28 +315,25 @@
     if (!round) return;
 
     var d = lerpPos(round.dman, playhead);
-    var c = lerpPos(round.carrier, playhead);
     var m = lerpPos(round.mate, playhead);
     var p = lerpPos(round.puck, playhead);
 
-    drawSkater(d, C.dim, 10);      // backing-up defender, noise
-    drawSkater(c, C.accent, 11);   // puck carrier
-    drawSkater(m, C.accentHover, 11); // the trailing teammate you judge
+    // backing-up defender, noise
+    Kit.skater(ctx, d.x, d.y, { team: 'red', ang: -Math.PI / 2, s: 0.8 });
 
-    // subtle pulsing ring marks the guy the call is about
-    ctx.strokeStyle = C.accentHover;
-    ctx.globalAlpha = 0.35 + 0.25 * Math.sin(clock * 4);
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(m.x, m.y, 17 + 2 * Math.sin(clock * 4), 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.globalAlpha = 1;
+    // The carrier is drawn far enough behind his puck to have it on his blade.
+    // The puck itself, and the teammate, are drawn exactly where they are judged.
+    var ch = headingAt(round.puck, playhead);
+    Kit.skater(ctx, p.x - Math.cos(ch) * 23, p.y - Math.sin(ch) * 23, { ang: ch + Math.PI / 2, s: 0.8 });
+    Kit.skater(ctx, m.x, m.y, { ang: headingAt(round.mate, playhead) + Math.PI / 2, s: 0.8 });
 
-    // the puck, drawn from its own precomputed frames
-    ctx.fillStyle = C.text;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
-    ctx.fill();
+    // the ring marks the one the call is about; its ticks mark his exact spot
+    var rr = 21 + 1.5 * Math.sin(clock * 4);
+    Kit.ring(ctx, m.x, m.y, rr, 2);
+    Kit.line(ctx, m.x, m.y - rr - 5, m.x, m.y - rr + 3, P.ink, 3);
+    Kit.line(ctx, m.x, m.y + rr - 3, m.x, m.y + rr + 5, P.ink, 3);
+
+    Kit.puck(ctx, p.x, p.y, 5.5);
 
     if (state === 'verdict' || state === 'over') drawVerdict(m);
   }

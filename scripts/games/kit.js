@@ -8,7 +8,7 @@
 
    Kit.ice(c, w, h [, scroll, scratches])   the sheet
    Kit.hline / dot / circle / sideboards     rink markings
-   Kit.puck / skater / goalie / net / block / zamboni   props
+   Kit.puck / skater / goalie / goalieFront / net / block / zamboni   props
    Kit.ring(c, x, y, r, level)   1 = white, slick; 2 = yellow, go now
    Kit.tile(...)                 a letter tile (menu art)
    Kit.shout(c, text, x, y, size, alpha [, color, maxW])
@@ -170,21 +170,53 @@ window.Kit = (function () {
     c.restore();
   }
 
-  function goalie(c, x, y, s) {
+  function goalie(c, x, y, s, team) {
+    var main = team === 'blue' ? P.blue : P.red, low = team === 'blue' ? P.blueLo : P.redLo;
     c.save();
     c.translate(x, y);
     c.scale(s || 1, s || 1);
     ellipse(c, 4, 7, 27, 13, P.shade);
     box(c, -23, 2, 19, 13, 4, P.white);
     box(c, 4, 2, 19, 13, 4, P.white);
-    c.fillStyle = P.red; c.fillRect(-23, 7, 19, 3); c.fillRect(4, 7, 19, 3);
+    c.fillStyle = main; c.fillRect(-23, 7, 19, 3); c.fillRect(4, 7, 19, 3);
     line(c, -20, 16, 12, 18, P.wood, 4);
-    ellipse(c, 0, 0, 22, 12, P.red);
-    box(c, -29, -4, 12, 14, 3, P.redLo);
-    circ(c, 24, 3, 8, P.redLo);
+    ellipse(c, 0, 0, 22, 12, main);
+    box(c, -29, -4, 12, 14, 3, low);
+    circ(c, 24, 3, 8, low);
     circ(c, 0, 0, 8.5, P.white);
     line(c, -5, 5, 5, 5, P.ink, 2);
     c.restore();
+  }
+
+  /* The goalie face on, for games that look at the net from the ice. (x, y) is
+     the middle of his chest; his skates stay planted at iceY. */
+  function goalieFront(c, x, y, iceY) {
+    var top = y + 22, legs = iceY - top;
+    ellipse(c, x + 4, iceY, 50, 7, P.shade);
+    line(c, x + 36, y + 2, x + 20, iceY - 5, P.wood, 5);
+    line(c, x + 20, iceY - 4, x - 14, iceY - 4, P.ink, 6);
+    [-1, 1].forEach(function (s) {
+      var px = x + (s < 0 ? -30 : 6);
+      box(c, px, top, 24, legs, 7, P.white);
+      c.fillStyle = P.red;
+      c.fillRect(px, top + legs * 0.3, 24, 6);
+      c.fillRect(px, top + legs * 0.62, 24, 6);
+      c.fillStyle = '#c9d6df';
+      c.fillRect(px + (s < 0 ? 20 : 0), top + 5, 4, legs - 10);
+    });
+    line(c, x - 22, y - 22, x - 40, y - 2, P.red, 17);
+    line(c, x + 22, y - 22, x + 38, y - 4, P.red, 17);
+    box(c, x - 29, y - 36, 58, 66, 15, P.red);
+    c.fillStyle = P.redLo; c.fillRect(x - 29, y + 12, 58, 11);
+    c.fillStyle = P.white; c.fillRect(x - 29, y + 12, 58, 3);
+    circ(c, x - 44, y - 2, 15, P.redLo, P.ink, 2.5);
+    circ(c, x - 46, y - 4, 7, '#6e1420');
+    box(c, x + 31, y - 20, 20, 30, 4, P.white);
+    c.fillStyle = P.red; c.fillRect(x + 31, y - 9, 20, 6);
+    circ(c, x, y - 48, 17, P.white, P.ink, 2.5);
+    box(c, x - 10, y - 53, 20, 16, 5, P.ink);
+    [-5, 0, 5].forEach(function (d) { line(c, x + d, y - 52, x + d, y - 38, P.steel, 1.5); });
+    line(c, x - 9, y - 45, x + 9, y - 45, P.steel, 1.5);
   }
 
   /* Mouth along y, mesh running down the screen from it (flip the canvas for
@@ -329,7 +361,7 @@ window.Kit = (function () {
   return {
     P: P, font: font, circ: circ, box: box, line: line, ice: ice, hline: hline,
     dot: dot, circle: circle, sideboards: sideboards, puck: puck, skater: skater,
-    goalie: goalie, net: net, block: block, zamboni: zamboni, ring: ring,
+    goalie: goalie, goalieFront: goalieFront, net: net, block: block, zamboni: zamboni, ring: ring,
     tile: tile, shout: shout
   };
 })();

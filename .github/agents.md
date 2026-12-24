@@ -301,7 +301,7 @@ Ten hockey games behind one look and one set of shared parts. **Unlisted, not se
 3. A scene in `menu-art.js`.
 4. Test as below, then add a section here with the rules worth preserving.
 
-The five current prototypes still have their original dark graphics. Redraw a prototype with the kit when it gets promoted.
+Prototypes use the kit too (all five were redrawn 2026-12-24), so a game looks the same before and after it gets promoted.
 
 ### Never break
 - **Addresses, saved-score keys and analytics names are permanent**, even when a game is renamed (Spinorama still lives at `/arcade/breakaway/` and saves as `breakaway-score`).

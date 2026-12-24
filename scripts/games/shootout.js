@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var C = Arcade.colors;
+  var P = Kit.P;
   var W = 360, H = 430;
   var canvas = document.getElementById('game');
   var ctx = Arcade.setupCanvas(canvas, W, H, 480);
@@ -31,7 +31,7 @@
 
   // ---- release meter ----
   var METER_X = 44, METER_W = 272, METER_Y = 368, METER_H = 16;
-  var GREEN_HALF = 0.12;        // green window = 24% of the bar
+  var WINDOW_HALF = 0.12;        // release window = 24% of the bar
   var BASE_FREQ = 1.2;          // cursor Hz at the start of a run
   var FREQ_STEP = 0.08;         // added every SPEEDUP_EVERY shots
   var SPEEDUP_EVERY = 3;
@@ -168,10 +168,11 @@
     state = 'over';
     var newBest = Arcade.saveBest(BEST_KEY, score);
     bestEl.textContent = Arcade.best(BEST_KEY);
+    Arcade.endScore(score);
     overlayTitle.textContent = 'He shut the door';
     overlayMsg.textContent = newBest
-      ? 'New best: ' + score + (score === 1 ? ' goal.' : ' goals.')
-      : score + (score === 1 ? ' goal.' : ' goals.') + ' Best is ' + Arcade.best(BEST_KEY) + '.';
+      ? (score === 1 ? 'Goal.' : 'Goals.') + ' New best.'
+      : (score === 1 ? 'Goal.' : 'Goals.') + ' Best is ' + Arcade.best(BEST_KEY) + '.';
     overlayBook.textContent = bookLine();
     overlayBook.hidden = false;
     overlayBtn.textContent = 'Shoot again';
@@ -183,7 +184,7 @@
   function shoot(zone) {
     if (state !== 'live') return;
     Arcade.trackPlay('shootout');
-    var clean = Math.abs(cursorPos - 0.5) <= GREEN_HALF;
+    var clean = Math.abs(cursorPos - 0.5) <= WINDOW_HALF;
     shotZone = zone;
     coverZone = pickCoverZone(); // his read comes from the book as it stood
     sessionShots++;
@@ -265,31 +266,32 @@
 
   // ---- drawing ----
 
-  function roundRectPath(x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-  }
-
   function drawBackdrop() {
-    ctx.fillStyle = C.bgDeep;
-    ctx.fillRect(0, 0, W, GOAL_Y);
-    ctx.fillStyle = C.surface;
-    ctx.fillRect(0, GOAL_Y, W, H - GOAL_Y);
-    ctx.fillStyle = C.danger;
-    ctx.globalAlpha = 0.55;
-    ctx.fillRect(0, GOAL_Y, W, 5);
-    ctx.globalAlpha = 1;
+    // glass, then the end boards, then the ice coming toward you
+    var g = ctx.createLinearGradient(0, 0, 0, 226);
+    g.addColorStop(0, '#3d5465');
+    g.addColorStop(1, '#8ea7b7');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, 226);
+    [0, 120, 240, 360].forEach(function (x) { Kit.line(ctx, x, 0, x, 226, 'rgba(255,255,255,.35)', 3); });
+    ctx.fillStyle = P.white;
+    ctx.fillRect(0, 226, W, GOAL_Y - 226);
+    ctx.fillStyle = P.blue;
+    ctx.fillRect(0, 226, W, 9);
+    ctx.fillStyle = P.yellow;
+    ctx.fillRect(0, GOAL_Y - 14, W, 14);
+    ctx.save();
+    ctx.translate(0, GOAL_Y);
+    Kit.ice(ctx, W, H - GOAL_Y, 0, 12);
+    ctx.restore();
+    Kit.hline(ctx, GOAL_Y + 3, W, P.red, 6);
   }
 
   function drawMesh() {
-    ctx.strokeStyle = C.text;
-    ctx.globalAlpha = 0.07;
-    ctx.lineWidth = 1;
+    ctx.fillStyle = 'rgba(52,72,86,.78)';
+    ctx.fillRect(NET_X0, NET_Y0, NET_X1 - NET_X0, NET_Y1 - NET_Y0);
+    ctx.strokeStyle = 'rgba(255,255,255,.5)';
+    ctx.lineWidth = 1.4;
     ctx.beginPath();
     var x, y;
     for (x = NET_X0 + 14; x < NET_X1; x += 18) {
@@ -301,7 +303,6 @@
       ctx.lineTo(NET_X1, y);
     }
     ctx.stroke();
-    ctx.globalAlpha = 1;
   }
 
   function drawGoalie() {
@@ -315,60 +316,20 @@
     } else if (state === 'windup' || state === 'live') {
       ox = Math.sin(swayT * 2.2) * 3;
     }
-    var x = GOALIE_X + ox;
-
-    // leg pads
-    ctx.fillStyle = C.dim;
-    roundRectPath(x - 26, 238 + oy, 18, 78, 7);
-    ctx.fill();
-    roundRectPath(x + 8, 238 + oy, 18, 78, 7);
-    ctx.fill();
-
-    // torso
-    ctx.fillStyle = C.bg;
-    ctx.strokeStyle = C.line;
-    ctx.lineWidth = 2;
-    roundRectPath(x - 26, 162 + oy, 52, 88, 12);
-    ctx.fill();
-    ctx.stroke();
-
-    // mask
-    ctx.beginPath();
-    ctx.arc(x, 148 + oy, 14, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    // glove, shooter's left
-    ctx.fillStyle = C.dim;
-    ctx.beginPath();
-    ctx.arc(x - 38, 208 + oy, 12, 0, Math.PI * 2);
-    ctx.fill();
-
-    // blocker, shooter's right
-    roundRectPath(x + 27, 196 + oy, 15, 24, 4);
-    ctx.fill();
-
-    // stick down to the ice
-    ctx.strokeStyle = C.dim;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(x + 34, 220 + oy);
-    ctx.lineTo(x + 44, GOAL_Y - 2);
-    ctx.stroke();
+    Kit.goalieFront(ctx, GOALIE_X + ox, 205 + oy, GOAL_Y);
   }
 
   function drawFrame() {
-    var frameW = POST_R + POST_W - POST_L;
-    ctx.fillStyle = '#f2f2f2';
-    ctx.fillRect(POST_L, BAR_Y, POST_W, GOAL_Y - BAR_Y);
-    ctx.fillRect(POST_R, BAR_Y, POST_W, GOAL_Y - BAR_Y);
-    ctx.fillRect(POST_L, BAR_Y, frameW, BAR_H);
-    ctx.fillStyle = C.danger;
-    ctx.globalAlpha = 0.85;
-    ctx.fillRect(POST_L + 3, BAR_Y + BAR_H, 3, GOAL_Y - BAR_Y - BAR_H);
-    ctx.fillRect(POST_R + 4, BAR_Y + BAR_H, 3, GOAL_Y - BAR_Y - BAR_H);
-    ctx.fillRect(POST_L, BAR_Y + 3, frameW, 3);
-    ctx.globalAlpha = 1;
+    var l = POST_L + POST_W / 2, r = POST_R + POST_W / 2, t = BAR_Y + BAR_H / 2;
+    ctx.lineJoin = ctx.lineCap = 'round';
+    [[P.redLo, POST_W + 1, 0], [P.red, POST_W - 3, 0], ['#f07a85', 2, -2]].forEach(function (coat) {
+      ctx.strokeStyle = coat[0];
+      ctx.lineWidth = coat[1];
+      ctx.beginPath();
+      ctx.moveTo(l + coat[2], GOAL_Y); ctx.lineTo(l + coat[2], t + coat[2]);
+      ctx.lineTo(r + coat[2], t + coat[2]); ctx.lineTo(r + coat[2], GOAL_Y);
+      ctx.stroke();
+    });
   }
 
   function drawZones() {
@@ -376,32 +337,19 @@
     for (var i = 0; i < 5; i++) {
       var z = ZONES[i];
       var isGuess = state === 'result' && i === coverZone;
-      ctx.strokeStyle = isGuess ? C.accentHover : (live ? C.accentHover : C.dim);
-      ctx.globalAlpha = isGuess ? 0.85 : (live ? 0.7 : 0.28);
-      ctx.lineWidth = isGuess ? 3 : 2;
-      ctx.beginPath();
-      ctx.arc(z.cx, z.cy, 20, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.fillStyle = ctx.strokeStyle;
-      ctx.globalAlpha = live ? 0.35 : 0.15;
-      ctx.beginPath();
-      ctx.arc(z.cx, z.cy, 5, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.globalAlpha = isGuess || live ? 1 : 0.3;
+      if (isGuess) { // the spot he took away
+        Kit.circ(ctx, z.cx, z.cy, 20, null, P.ink, 7);
+        Kit.circ(ctx, z.cx, z.cy, 20, null, P.red, 4.5);
+      } else {
+        Kit.ring(ctx, z.cx, z.cy, 20, live ? 2 : 1);
+        Kit.circ(ctx, z.cx, z.cy, 4, live ? P.yellow : P.white, P.ink, 1.5);
+      }
       ctx.globalAlpha = 1;
     }
   }
 
-  function puckAt(x, y) {
-    ctx.fillStyle = '#141414';
-    ctx.strokeStyle = C.text;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(x, y, 7, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.globalAlpha = 0.7;
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-  }
+  function puckAt(x, y) { Kit.puck(ctx, x, y, 8); }
 
   function drawPuck() {
     if (state === 'windup' || state === 'live') {
@@ -419,8 +367,8 @@
 
     if (k < 1) {
       // motion trail
-      ctx.strokeStyle = C.text;
-      ctx.globalAlpha = 0.3;
+      ctx.strokeStyle = P.ink;
+      ctx.globalAlpha = 0.35;
       ctx.lineWidth = 4;
       ctx.beginPath();
       ctx.moveTo(RELEASE_X + (z.cx - RELEASE_X) * e * 0.7, RELEASE_Y + (z.cy - RELEASE_Y) * e * 0.7);
@@ -429,12 +377,8 @@
       ctx.globalAlpha = 1;
     } else if (outcome === 'goal') {
       var g = Math.min((stateT - flight) / 0.4, 1);
-      ctx.strokeStyle = C.success;
       ctx.globalAlpha = 1 - g;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(z.cx, z.cy, 12 + g * 26, 0, Math.PI * 2);
-      ctx.stroke();
+      Kit.ring(ctx, z.cx, z.cy, 12 + g * 26, 2);
       ctx.globalAlpha = 1;
     } else {
       // saved: puck falls off him to the ice
@@ -447,51 +391,29 @@
   }
 
   function drawMessage() {
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    if (state === 'windup') {
-      ctx.font = '600 15px Inter, sans-serif';
-      ctx.fillStyle = C.dim;
-      ctx.fillText('Skater in alone...', 180, 34);
-    } else if (state === 'live') {
-      ctx.font = '600 15px Inter, sans-serif';
-      ctx.fillStyle = C.accentHover;
-      ctx.fillText('Pick your spot.', 180, 34);
-    } else if (state === 'result' && stateT >= flightTime()) {
-      if (outcome === 'goal') {
-        ctx.font = '800 40px Inter, sans-serif';
-        ctx.fillStyle = C.success;
-        ctx.fillText('GOAL', 180, 36);
-      } else {
-        ctx.font = '600 15px Inter, sans-serif';
-        ctx.fillStyle = C.warning;
-        ctx.fillText(verdict, 180, 34);
-      }
+    if (state === 'windup') Kit.shout(ctx, 'Skater in alone...', W / 2, 40, 19, 1, P.white, W);
+    else if (state === 'live') Kit.shout(ctx, 'Pick your spot', W / 2, 40, 21, 1, P.yellow, W);
+    else if (state === 'result' && stateT >= flightTime()) {
+      if (outcome === 'goal') Kit.shout(ctx, 'GOAL', W / 2, 48, 42, 1, P.yellow, W);
+      else Kit.shout(ctx, verdict, W / 2, 40, 19, 1, P.white, W);
     }
   }
 
   function drawMeter() {
     var live = state === 'live';
-    ctx.fillStyle = C.bg;
-    roundRectPath(METER_X, METER_Y, METER_W, METER_H, 8);
-    ctx.fill();
-    ctx.strokeStyle = C.line;
-    ctx.lineWidth = 1;
-    roundRectPath(METER_X, METER_Y, METER_W, METER_H, 8);
-    ctx.stroke();
+    Kit.box(ctx, METER_X - 3, METER_Y - 3, METER_W + 6, METER_H + 6, 11, P.ink);
 
-    // green release window
-    var gx = METER_X + (0.5 - GREEN_HALF) * METER_W;
-    ctx.fillStyle = C.success;
-    ctx.globalAlpha = live ? 0.8 : 0.25;
-    ctx.fillRect(gx, METER_Y + 2, GREEN_HALF * 2 * METER_W, METER_H - 4);
+    // the release window
+    var gx = METER_X + (0.5 - WINDOW_HALF) * METER_W;
+    ctx.fillStyle = P.yellow;
+    ctx.globalAlpha = live ? 1 : 0.35;
+    ctx.fillRect(gx, METER_Y, WINDOW_HALF * 2 * METER_W, METER_H);
     ctx.globalAlpha = 1;
 
     // cursor: sweeping while live, frozen where you released during the result
     if (live || state === 'result') {
-      var cx = METER_X + cursorPos * METER_W;
-      ctx.fillStyle = live ? C.text : C.dim;
-      ctx.fillRect(cx - 2, METER_Y - 4, 4, METER_H + 8);
+      Kit.box(ctx, METER_X + cursorPos * METER_W - 5, METER_Y - 7, 10, METER_H + 14, 4, P.ink);
+      Kit.box(ctx, METER_X + cursorPos * METER_W - 3, METER_Y - 5, 6, METER_H + 10, 3, live ? P.white : P.steel);
     }
   }
 

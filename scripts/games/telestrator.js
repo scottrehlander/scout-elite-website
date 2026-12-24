@@ -3,7 +3,8 @@
 (function () {
   'use strict';
 
-  var C = Arcade.colors;
+  var P = Kit.P;
+  var LANE = '#1f8a4c', SHUT = '#c2600c'; // the shot line: open, or somebody is in it
   var W = 360, H = 480;
   var canvas = document.getElementById('game');
   var ctx = Arcade.setupCanvas(canvas, W, H, 480);
@@ -379,8 +380,8 @@
     lastAttempt = { route: route.slice(), x: skater.x, y: skater.y, kind: 'poke' };
     resultTitle = 'Turnover.';
     resultSub = 'Poke check. Redraw around the X.';
-    effects.push({ x: skater.x, y: skater.y, t: 0, dur: 0.5, r0: 10, r1: 42, color: C.danger });
-    flash = { t: 0, dur: 0.25, color: C.danger };
+    effects.push({ x: skater.x, y: skater.y, t: 0, dur: 0.5, r0: 10, r1: 42, color: P.red });
+    flash = { t: 0, dur: 0.25, color: P.red };
     Arcade.vibrate(60);
     showButtons(false, true, false);
   }
@@ -394,7 +395,7 @@
       ? 'The goalie read it the whole way.'
       : 'Right into a shin pad.';
     var p = shotPuckPos();
-    effects.push({ x: p.x, y: p.y, t: 0, dur: 0.5, r0: 6, r1: 30, color: C.warning });
+    effects.push({ x: p.x, y: p.y, t: 0, dur: 0.5, r0: 6, r1: 30, color: P.yellow });
     showButtons(false, true, false);
   }
 
@@ -411,9 +412,9 @@
     updateHud();
     resultTitle = 'Goal!';
     resultSub = starString(stars) + '  Ink used: ' + Math.round(inkUsed) + ' of ' + level.ink + '.';
-    effects.push({ x: shot.bx, y: shot.by, t: 0, dur: 0.7, r0: 8, r1: 64, color: C.success });
-    effects.push({ x: shot.bx, y: shot.by, t: -0.12, dur: 0.7, r0: 4, r1: 44, color: C.success });
-    flash = { t: 0, dur: 0.3, color: C.success };
+    effects.push({ x: shot.bx, y: shot.by, t: 0, dur: 0.7, r0: 8, r1: 64, color: P.yellow });
+    effects.push({ x: shot.bx, y: shot.by, t: -0.12, dur: 0.7, r0: 4, r1: 44, color: P.yellow });
+    flash = { t: 0, dur: 0.3, color: P.yellow };
     Arcade.vibrate(80);
     btnNext.textContent = levelIx === LEVELS.length - 1 ? 'Finish clinic' : 'Next level';
     showButtons(false, false, true);
@@ -421,8 +422,9 @@
 
   function showComplete() {
     state = 'complete';
+    Arcade.endScore(sum(earned));
     overlayTitle.textContent = 'Clinic complete.';
-    overlayMsg.textContent = 'This run: ' + sum(earned) + ' of 15 stars. Your best: '
+    overlayMsg.textContent = 'Stars out of 15. Your best: '
       + sum(bestStars) + ' of 15. The whiteboard never lies.';
     overlayBtn.textContent = 'Run it back';
     overlay.hidden = false;
@@ -541,77 +543,41 @@
     ctx.closePath();
   }
 
-  function roundRect(x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + r, y, r);
-    ctx.closePath();
-  }
-
   function drawRink() {
-    ctx.fillStyle = C.bg;
+    ctx.fillStyle = P.ink;
     ctx.fillRect(0, 0, W, H);
-    rinkPath();
-    ctx.fillStyle = C.surface;
-    ctx.fill();
-
     ctx.save();
     rinkPath();
     ctx.clip();
-
-    // goal line
-    ctx.fillStyle = C.danger;
-    ctx.globalAlpha = 0.65;
-    ctx.fillRect(M, GOAL_Y - 1.5, W - 2 * M, 3);
-    ctx.globalAlpha = 1;
-
-    // crease
-    ctx.fillStyle = C.accent;
-    ctx.globalAlpha = 0.14;
+    Kit.ice(ctx, W, H);
+    Kit.circle(ctx, 104, 128, 44);
+    Kit.circle(ctx, W - 104, 128, 44);
+    Kit.hline(ctx, 306, W, P.blue, 10);
+    Kit.dot(ctx, 104, 334);
+    Kit.dot(ctx, W - 104, 334);
+    Kit.hline(ctx, GOAL_Y, W, P.red, 4);
+    ctx.globalAlpha = 0.3;
+    ctx.fillStyle = P.blue;
     ctx.beginPath();
-    ctx.arc(NET_CX, GOAL_Y, CREASE_R, 0, Math.PI, false);
-    ctx.closePath();
+    ctx.arc(NET_CX, GOAL_Y, CREASE_R, 0, Math.PI);
     ctx.fill();
-    ctx.globalAlpha = 0.5;
-    ctx.strokeStyle = C.danger;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(NET_CX, GOAL_Y, CREASE_R, 0, Math.PI, false);
-    ctx.stroke();
     ctx.globalAlpha = 1;
-
-    // faceoff circles and dots
-    ctx.strokeStyle = C.line;
-    ctx.globalAlpha = 0.7;
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(110, 112, 34, 0, Math.PI * 2); ctx.stroke();
-    ctx.beginPath(); ctx.arc(250, 112, 34, 0, Math.PI * 2); ctx.stroke();
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = C.danger;
-    ctx.globalAlpha = 0.55;
-    ctx.beginPath(); ctx.arc(110, 112, 5, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(250, 112, 5, 0, Math.PI * 2); ctx.fill();
-    ctx.globalAlpha = 1;
-
-    // net
-    ctx.fillStyle = C.bgDeep;
-    ctx.fillRect(POST_L, GOAL_Y - NET_DEPTH, NET_W, NET_DEPTH);
-    ctx.strokeStyle = C.text;
-    ctx.globalAlpha = 0.75;
-    ctx.lineWidth = 2;
-    ctx.strokeRect(POST_L, GOAL_Y - NET_DEPTH, NET_W, NET_DEPTH);
-    ctx.globalAlpha = 1;
-
     ctx.restore();
 
-    // boards
-    rinkPath();
-    ctx.strokeStyle = C.line;
-    ctx.lineWidth = 3;
-    ctx.stroke();
+    // boards: dark cap, white dasher, yellow kickplate
+    [[P.yellow, 9], [P.white, 6], [P.ink, 2]].forEach(function (coat) {
+      rinkPath();
+      ctx.strokeStyle = coat[0];
+      ctx.lineWidth = coat[1];
+      ctx.stroke();
+    });
+
+    // the net faces down the ice at you
+    ctx.save();
+    ctx.translate(NET_CX, GOAL_Y);
+    ctx.scale(1, -1);
+    Kit.net(ctx, 0, 0, NET_W, 21);
+    ctx.restore();
   }
 
   /* The attempt that just failed, left on the ice while you draw the next one:
@@ -621,8 +587,8 @@
     if (!lastAttempt || (state !== 'draw' && state !== 'ready')) return;
     var r = lastAttempt.route;
     ctx.save();
-    ctx.globalAlpha = 0.3;
-    ctx.strokeStyle = C.dim;
+    ctx.globalAlpha = 0.5;
+    ctx.strokeStyle = P.steel;
     ctx.lineWidth = 2;
     ctx.setLineDash([3, 5]);
     ctx.beginPath();
@@ -630,8 +596,8 @@
     for (var i = 1; i < r.length; i++) ctx.lineTo(r[i].x, r[i].y);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.globalAlpha = 0.55;
-    ctx.strokeStyle = C.danger;
+    ctx.globalAlpha = 0.6;
+    ctx.strokeStyle = P.red;
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.moveTo(lastAttempt.x - 6, lastAttempt.y - 6); ctx.lineTo(lastAttempt.x + 6, lastAttempt.y + 6);
@@ -646,8 +612,8 @@
     ctx.save();
 
     // pursuit paths, faint
-    ctx.globalAlpha = 0.22;
-    ctx.strokeStyle = C.dim;
+    ctx.globalAlpha = 0.4;
+    ctx.strokeStyle = P.redLo;
     ctx.lineWidth = 1.5;
     for (var t = 0; t < preview.trails.length; t++) {
       var tr = preview.trails[t];
@@ -662,13 +628,12 @@
     ctx.setLineDash([3, 3]);
     ctx.lineWidth = 2;
     ctx.globalAlpha = 0.75;
-    ctx.strokeStyle = preview.poke ? C.danger : C.dim;
+    ctx.strokeStyle = P.redLo;
     for (var d = 0; d < preview.defs.length; d++) {
       ctx.beginPath();
-      ctx.arc(preview.defs[d].x, preview.defs[d].y, 11, 0, Math.PI * 2);
+      ctx.arc(preview.defs[d].x, preview.defs[d].y, 14, 0, Math.PI * 2);
       ctx.stroke();
     }
-    ctx.strokeStyle = C.dim;
     ctx.beginPath();
     ctx.rect(preview.goalie - GOALIE_W / 2, GOALIE_Y - GOALIE_H / 2, GOALIE_W, GOALIE_H);
     ctx.stroke();
@@ -677,8 +642,8 @@
     if (preview.poke) {
       // he gets you here
       ctx.globalAlpha = 1;
-      ctx.strokeStyle = C.danger;
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = P.red;
+      ctx.lineWidth = 4;
       ctx.beginPath();
       ctx.arc(preview.poke.x, preview.poke.y, 13, 0, Math.PI * 2);
       ctx.stroke();
@@ -688,10 +653,10 @@
       ctx.stroke();
     } else {
       // the shot this line sets up
-      ctx.globalAlpha = 0.8;
-      ctx.setLineDash([5, 5]);
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = preview.blocked ? C.warning : C.success;
+      ctx.globalAlpha = 1;
+      ctx.setLineDash([7, 5]);
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = preview.blocked ? SHUT : LANE;
       ctx.beginPath();
       ctx.moveTo(preview.shot.ax, preview.shot.ay);
       ctx.lineTo(preview.shot.bx, preview.shot.by);
@@ -703,81 +668,46 @@
 
   function drawRoute() {
     if (route.length < 2) return;
+    // telestrator ink: yellow, with a dark edge so it holds up on the ice
+    var end = route[route.length - 1];
     ctx.save();
-    ctx.strokeStyle = C.accent;
-    ctx.lineWidth = 3;
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
-    ctx.setLineDash([7, 6]);
-    ctx.beginPath();
-    ctx.moveTo(route[0].x, route[0].y);
-    for (var i = 1; i < route.length; i++) ctx.lineTo(route[i].x, route[i].y);
-    ctx.stroke();
+    [[P.ink, 7.5], [P.yellow, 4.5]].forEach(function (coat) {
+      ctx.strokeStyle = coat[0];
+      ctx.lineWidth = coat[1];
+      ctx.beginPath();
+      ctx.moveTo(route[0].x, route[0].y);
+      for (var i = 1; i < route.length; i++) ctx.lineTo(route[i].x, route[i].y);
+      // X marks the shot
+      ctx.moveTo(end.x - 7, end.y - 7); ctx.lineTo(end.x + 7, end.y + 7);
+      ctx.moveTo(end.x + 7, end.y - 7); ctx.lineTo(end.x - 7, end.y + 7);
+      ctx.stroke();
+    });
     ctx.restore();
-
-    // X marks the shot
-    var end = route[route.length - 1];
-    ctx.strokeStyle = C.accentHover;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(end.x - 5, end.y - 5); ctx.lineTo(end.x + 5, end.y + 5);
-    ctx.moveTo(end.x + 5, end.y - 5); ctx.lineTo(end.x - 5, end.y + 5);
-    ctx.stroke();
   }
 
   function drawDefenders() {
     for (var i = 0; i < defs.length; i++) {
-      ctx.fillStyle = C.dim;
-      ctx.globalAlpha = 0.9;
-      ctx.beginPath();
-      ctx.arc(defs[i].x, defs[i].y, 11, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.globalAlpha = 1;
-      ctx.strokeStyle = C.bgDeep;
-      ctx.lineWidth = 2;
-      ctx.stroke();
+      var d = defs[i];
+      Kit.skater(ctx, d.x, d.y, { team: 'red', ang: Math.atan2(skater.y - d.y, skater.x - d.x) + Math.PI / 2, s: 0.75 });
     }
   }
 
-  function drawGoalie() {
-    ctx.fillStyle = C.text;
-    roundRect(goalie.x - GOALIE_W / 2, GOALIE_Y - GOALIE_H / 2, GOALIE_W, GOALIE_H, 4);
-    ctx.fill();
-  }
+  function drawGoalie() { Kit.goalie(ctx, goalie.x, GOALIE_Y - 2, GOALIE_W / 54); }
 
   function drawSkater() {
-    ctx.fillStyle = C.accent;
-    ctx.beginPath();
-    ctx.arc(skater.x, skater.y, 11, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = C.bgDeep;
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    Kit.skater(ctx, skater.x, skater.y, { ang: heading + Math.PI / 2, s: 0.75 });
     if (puckOnStick) {
-      var px = skater.x + Math.cos(heading) * 12 + Math.cos(heading + Math.PI / 2) * 5;
-      var py = skater.y + Math.sin(heading) * 12 + Math.sin(heading + Math.PI / 2) * 5;
-      ctx.fillStyle = C.bgDeep;
-      ctx.beginPath();
-      ctx.arc(px, py, 3.5, 0, Math.PI * 2);
-      ctx.fill();
+      Kit.puck(ctx, skater.x + Math.cos(heading) * 25, skater.y + Math.sin(heading) * 25, 4.5);
     }
   }
 
   function drawShot() {
     if (!shot) return;
     var p = shotPuckPos();
-    ctx.strokeStyle = C.text;
-    ctx.globalAlpha = 0.7;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(shot.ax, shot.ay);
-    ctx.lineTo(p.x, p.y);
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = C.text;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
-    ctx.fill();
+    Kit.line(ctx, shot.ax, shot.ay, p.x, p.y, 'rgba(20,26,32,.4)', 3);
+    Kit.puck(ctx, p.x, p.y, 5);
   }
 
   function drawEffects() {
@@ -787,7 +717,7 @@
       var k = ef.t / ef.dur;
       ctx.strokeStyle = ef.color;
       ctx.globalAlpha = 1 - k;
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 5;
       ctx.beginPath();
       ctx.arc(ef.x, ef.y, ef.r0 + (ef.r1 - ef.r0) * k, 0, Math.PI * 2);
       ctx.stroke();
@@ -803,33 +733,13 @@
 
   function drawBanner() {
     if (state !== 'result' || !resultTitle) return;
-    var bw = 260, bh = 78, bx = (W - bw) / 2, by = 196;
-    ctx.fillStyle = C.bgDeep;
-    ctx.globalAlpha = 0.88;
-    roundRect(bx, by, bw, bh, 10);
-    ctx.fill();
-    ctx.globalAlpha = 1;
-    ctx.strokeStyle = C.line;
-    ctx.lineWidth = 1;
-    roundRect(bx, by, bw, bh, 10);
-    ctx.stroke();
-    ctx.fillStyle = C.text;
-    ctx.font = '700 26px Inter, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(resultTitle, W / 2, by + 36);
-    ctx.fillStyle = C.dim;
-    ctx.font = '400 13px Inter, sans-serif';
-    ctx.fillText(resultSub, W / 2, by + 58);
-    ctx.textAlign = 'left';
+    Kit.shout(ctx, resultTitle, W / 2, 226, 34, 1, P.yellow, W);
+    Kit.shout(ctx, resultSub, W / 2, 254, 16, 1, P.white, W);
   }
 
   function drawHint() {
     if (state !== 'draw' || drawing || route.length > 1) return;
-    ctx.fillStyle = C.dim;
-    ctx.font = '400 13px Inter, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Draw his route', level.start.x, level.start.y - 24);
-    ctx.textAlign = 'left';
+    Kit.shout(ctx, 'Draw the route', level.start.x, level.start.y - 44, 17, 1, P.yellow, W);
   }
 
   function draw() {

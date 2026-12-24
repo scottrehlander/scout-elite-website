@@ -19,7 +19,8 @@ game: shootout
     <canvas id="game"></canvas>
     <div class="game-overlay" id="overlay">
       <h2 id="overlay-title">Shootout</h2>
-      <p id="overlay-msg">Time the green window, tap your spot. Three saves ends the run.</p>
+      <strong class="game-overlay__big" id="overlay-big" hidden></strong>
+      <p id="overlay-msg">Time the yellow window, tap your spot. Three saves ends the run.</p>
       <p class="shootout-book" id="overlay-book" hidden></p>
       <div class="game-btn-row">
         <button class="game-btn" id="overlay-btn" type="button">Start</button>
@@ -30,7 +31,7 @@ game: shootout
 
   <details class="game-how">
     <summary>How to play</summary>
-    <p>Penalty shots against a goalie who keeps a book on you. Wait for the release meter, then tap the spot you want: high glove, high blocker, low corners, or the five-hole. Hit the green window or he reads it. Mix up your spots, he remembers them between visits.</p>
+    <p>Penalty shots against a goalie who keeps a book on you. Wait for the release meter, then tap the spot you want: high glove, high blocker, low corners, or the five-hole. Hit the yellow window or he reads it. Mix up your spots, he remembers them between visits.</p>
     <p>Phone: tap a spot in the net while the meter is live. Keyboard: 1 glove high, 2 blocker high, 3 glove low, 4 blocker low, 5 five-hole.</p>
   </details>
 
@@ -45,4 +46,5 @@ game: shootout
 </style>
 
 <script src="/scripts/games/arcade.js"></script>
+<script src="/scripts/games/kit.js"></script>
 <script src="/scripts/games/shootout.js"></script>
