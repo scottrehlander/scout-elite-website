@@ -322,7 +322,7 @@ Builds a criss-cross grid in the browser from `_data/hockey_glossary.json`, seed
 - The whole puzzle object is saved to localStorage with the player's progress, so a glossary change shipped mid-solve cannot rearrange a board someone already started.
 - On phones the puzzle is an app screen (`.cw-screen`) whose height `crossword.js` measures from the real distance to the bottom of the viewport, not a `dvh` calc: `dvh` does not always match the viewport and any change above the board shifts a hardcoded offset. Cell size then comes from the screen height minus the board's siblings, never from the wrapper element, because the wrapper is a flex child that an oversized board inflates, so measuring it feeds the board's own size back in and it never shrinks. Verify at 360x640 and 375x667, not just tall phones.
 - There is no Check button. Blue shading on a fully correct entry is the only correctness signal, deliberately.
-- Typing past the end of an entry jumps to the next unsolved clue, so the cursor can never park on a filled square (that was a real bug, 2026-08-13).
+- **One key, one square** (Scott, 2026-12-24): typing overwrites the highlighted square and steps to the next one, filled or not. Never skip filled squares. Only typing the last square of a *correct* entry jumps to the next unsolved clue, landing on its first square; if the entry is wrong the cursor stays on the last square.
 - Verify generator changes by simulating a few hundred days headlessly (word-count distribution, max grid width), never by eyeballing one day.
 - `arcade_complete` params: `mode`, `puzzle`, `seconds`, `words`, `revealed` (0 = solved without help).
 

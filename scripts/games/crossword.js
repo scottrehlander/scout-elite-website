@@ -462,14 +462,9 @@
       if (!wordCorrect(w)) pick = w;
     }
     if (!pick) pick = puzzle.words[((idx + step) % n + n) % n];
-    // Land on the entry's first EMPTY square. Its opening square is often
-    // already filled by a crossing, and landing there means a keystroke that
-    // was already in flight overwrites a letter you had right.
-    var at = 0;
-    for (var c = 0; c < pick.cells.length; c++) {
-      if (!fill[pick.cells[c].x + ',' + pick.cells[c].y]) { at = c; break; }
-    }
-    sel = { x: pick.cells[at].x, y: pick.cells[at].y, dir: pick.dir };
+    // Always the first square, even if a crossing already filled it, so you can
+    // type the whole word from its first letter.
+    sel = { x: pick.cells[0].x, y: pick.cells[0].y, dir: pick.dir };
     startTimer();
     renderAll();
   }
@@ -481,24 +476,20 @@
     renderAll();
   }
 
-  function wordFull(word) {
-    for (var i = 0; i < word.cells.length; i++) {
-      if (!fill[word.cells[i].x + ',' + word.cells[i].y]) return false;
-    }
-    return true;
-  }
-
   function typeLetter(ch) {
     if (!sel || finished) return;
     Arcade.trackPlay('crossword');
     var key = sel.x + ',' + sel.y;
     fill[key] = ch;
     delete marks[key];
-    // Finished the entry? Move on to the next clue that still needs work,
-    // rather than parking on the last square and overwriting it.
+    // One key, one square: overwrite what is here and step along, filled or
+    // not. Only typing the last square of an entry that is now right moves on
+    // to the next clue; if it is wrong the cursor stays so it can be fixed.
     var word = wordAt(sel.x, sel.y, sel.dir);
-    if (word && wordFull(word)) gotoWord(1);
-    else advance(1, true);
+    var last = word.cells[word.cells.length - 1];
+    if (last.x === sel.x && last.y === sel.y) {
+      if (wordCorrect(word)) gotoWord(1);
+    } else advance(1);
     afterInput();
   }
 
@@ -509,29 +500,32 @@
       delete fill[key];
       delete marks[key];
     } else {
-      advance(-1, false);
+      advance(-1);
       delete fill[sel.x + ',' + sel.y];
       delete marks[sel.x + ',' + sel.y];
     }
     afterInput();
   }
 
-  function advance(step, skipFilled) {
+  function advance(step) {
     var word = wordAt(sel.x, sel.y, sel.dir);
     if (!word) return;
-    var idx = -1;
     for (var i = 0; i < word.cells.length; i++) {
-      if (word.cells[i].x === sel.x && word.cells[i].y === sel.y) { idx = i; break; }
+      if (word.cells[i].x === sel.x && word.cells[i].y === sel.y) break;
     }
-    var j = idx + step;
-    if (skipFilled) {
-      while (j < word.cells.length && fill[word.cells[j].x + ',' + word.cells[j].y]) j++;
-      // Nothing empty left ahead: fall back to a plain step so the cursor
-      // always moves instead of sticking on the square you just typed.
-      if (j >= word.cells.length) j = idx + step;
-    }
-    if (j >= 0 && j < word.cells.length) {
-      sel = { x: word.cells[j].x, y: word.cells[j].y, dir: sel.dir };
+    var next = word.cells[i + step];
+    if (next) sel = { x: next.x, y: next.y, dir: sel.dir };
+  }
+
+  // Arrow keys: across the current entry turns the cursor, along it moves.
+  function arrow(dx, dy) {
+    if (!puzzle || finished) return;
+    if (!sel) { gotoWord(1); return; }
+    var dir = dx ? 'across' : 'down';
+    if (dir !== sel.dir && wordAt(sel.x, sel.y, dir)) { toggleDir(); return; }
+    // hop over the gaps to the next square that way
+    for (var x = sel.x + dx, y = sel.y + dy; x >= 0 && y >= 0 && x < puzzle.w && y < puzzle.h; x += dx, y += dy) {
+      if (puzzle.letterAt[x + ',' + y]) { selectCell(x, y); return; }
     }
   }
 
@@ -688,6 +682,10 @@
     if (/^[a-zA-Z]$/.test(e.key)) { e.preventDefault(); typeLetter(e.key.toUpperCase()); }
     else if (e.key === 'Backspace') { e.preventDefault(); backspace(); }
     else if (e.key === ' ') { e.preventDefault(); toggleDir(); }
+    else if (/^Arrow/.test(e.key)) {
+      e.preventDefault();
+      arrow({ ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0, { ArrowUp: -1, ArrowDown: 1 }[e.key] || 0);
+    }
     else if (e.key === 'Tab') { e.preventDefault(); gotoWord(e.shiftKey ? -1 : 1); }
   });
 
