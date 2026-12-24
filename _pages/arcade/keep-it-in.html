@@ -1,18 +1,13 @@
 ---
-layout: default
+layout: arcade-game
 title: "Keep It In — Scout Elite Arcade"
 description: "Prototype arcade game: time your pinch at the blue line."
 permalink: /arcade/keep-it-in/
 sitemap: false
 noindex: true
 arcade: true
+game: keep-it-in
 ---
-
-<div class="arcade-wrap">
-  <a class="arcade-back" href="/arcade/">&larr; Arcade</a>
-  <h1 class="arcade-title">Keep It In <span class="proto-badge">Prototype</span></h1>
-  <p class="proto-notice"><strong>This one is a prototype.</strong> Rough edges, missing polish, and half-formed ideas are all expected. If you play it, tell us what worked and what did not: <a href="https://scout-elite.supahub.com/en" target="_blank" rel="noopener">share feedback</a>.</p>
-  <p class="game-help">They keep rimming the puck around the boards to clear the zone. You run the points. Tap the left or right side right as the puck slides into the pinch zone. Let one out and the shift is over.</p>
 
   <div class="game-hud">
     <span>Kept in <strong id="score">0</strong></span>
@@ -28,8 +23,11 @@ arcade: true
     </div>
   </div>
 
-  <p class="game-help" style="margin-top: var(--space-3);">Phone: tap left or right half of the ice. Keyboard: left and right arrows, or A and D.</p>
-</div>
+  <details class="game-how">
+    <summary>How to play</summary>
+    <p>They keep rimming the puck around the boards to clear the zone. You run the points. Tap the left or right side right as the puck slides into the pinch zone. Let one out and the shift is over.</p>
+    <p>Phone: tap left or right half of the ice. Keyboard: left and right arrows, or A and D.</p>
+  </details>
 
 <script src="/scripts/games/arcade.js"></script>
 <script src="/scripts/games/keep-it-in.js"></script>

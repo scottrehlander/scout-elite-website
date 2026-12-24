@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{%- comment -%}
+The frame around every arcade game. A page sets `game: <slug>` (see
+_data/arcade.yml) and supplies the scoreboard, the stage and its scripts.
+`tools` in the front matter adds buttons to the title bar: [{id, label, aria}].
+{%- endcomment -%}
+{% assign g = site.data.arcade | where: "slug", page.game | first %}
+<div class="game-frame">
+  <div class="game-bar">
+    <h1>{{ g.name }}</h1>
+    <div class="game-bar__tools">
+      {% for t in page.tools %}<button type="button" id="{{ t.id }}"{% if t.aria %} aria-label="{{ t.aria }}"{% endif %}>{{ t.label }}</button>
+      {% endfor %}<a href="/arcade/" aria-label="Back to the arcade">&#10005;</a>
+    </div>
+  </div>
+  {% if g.status == "prototype" %}
+  <p class="proto-notice"><strong>Prototype.</strong> Rough edges expected. Fun enough to finish? <a href="https://scout-elite.supahub.com/en" target="_blank" rel="noopener">Tell us</a>.</p>
+  {% endif %}
+  {{ content }}
+</div>

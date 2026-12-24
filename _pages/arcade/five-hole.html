@@ -1,0 +1,31 @@
+---
+layout: arcade-game
+title: "Five Hole — Scout Elite Arcade"
+description: "One five-letter hockey word a day. Six guesses."
+permalink: /arcade/five-hole/
+sitemap: false
+noindex: true
+arcade: true
+game: five-hole
+tools:
+  - { id: fh-stats, label: "Stats" }
+  - { id: fh-help, label: "?", aria: "How to play" }
+---
+
+<div class="game-hud">
+  <span>Guess <strong id="fh-guess">0/6</strong></span>
+  <span><span id="fh-mode">Puzzle</span> <strong id="fh-num">#1</strong></span>
+  <span>Streak <strong id="fh-streak">0</strong></span>
+</div>
+
+<div class="game-stage fh-stage" id="fh-stage">
+  <canvas data-ice aria-hidden="true"></canvas>
+  <div class="fh" id="fh"></div>
+</div>
+
+<p class="game-help">Tap the keys or type. Enter to guess.</p>
+
+<script src="/scripts/games/arcade.js"></script>
+<script src="/scripts/games/kit.js"></script>
+<script src="/scripts/games/five-hole-words.js"></script>
+<script src="/scripts/games/five-hole.js"></script>

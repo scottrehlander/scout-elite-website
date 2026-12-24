@@ -335,8 +335,14 @@
         if (kids[i] === wrap || kids[i].hidden) continue;
         used += kids[i].getBoundingClientRect().height + 10;
       }
-      var avail = screenEl.clientHeight - used - 4;
+      var avail = screenEl.clientHeight - used - 22; // 18 of it is the screen's own padding
       byH = Math.floor((avail - (puzzle.h - 1) * 2) / puzzle.h);
+    }
+    /* On a computer you type on a real keyboard, so the board and the clue
+       have to share the screen; the on-screen keys can sit below the fold. */
+    if (window.innerWidth > 768) {
+      var top = wrap.getBoundingClientRect().top + (window.scrollY || 0);
+      byH = Math.max(24, Math.floor((window.innerHeight - top - 88 - (puzzle.h - 1) * 2) / puzzle.h));
     }
     return Math.max(14, Math.min(44, byW, byH));
   }
@@ -384,11 +390,11 @@
     keyboardEl.innerHTML = '';
     ['QWERTYUIOP', 'ASDFGHJKL', '*ZXCVBNM<'].forEach(function (rowStr) {
       var row = document.createElement('div');
-      row.className = 'cw-krow';
+      row.className = '';
       rowStr.split('').forEach(function (ch) {
         var key = document.createElement('button');
         key.type = 'button';
-        key.className = 'cw-key' + (ch === '*' || ch === '<' ? ' cw-key--wide' : '');
+        key.className = 'letter-key' + (ch === '*' || ch === '<' ? ' letter-key--wide' : '');
         key.textContent = ch === '<' ? '⌫' : ch === '*' ? '⇆' : ch;
         key.addEventListener('pointerdown', function (e) {
           e.preventDefault();
@@ -579,7 +585,7 @@
       });
       Arcade.vibrate(60);
     } else {
-      clueBarEl.textContent = 'Every square is filled, but something is off. The green entries are the ones you have right.';
+      clueBarEl.textContent = 'Every square is filled, but something is off. The blue entries are the ones you have right.';
     }
   }
 
@@ -597,7 +603,7 @@
   function renderAll() {
     var activeWord = sel ? wordAt(sel.x, sel.y, sel.dir) : null;
 
-    // any cell in a fully correct word shades green
+    // any cell in a fully correct word shades blue
     var solvedCells = {}, doneCount = 0, solvedWords = [];
     puzzle.words.forEach(function (word) {
       var ok = wordCorrect(word);

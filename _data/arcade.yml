@@ -1,0 +1,80 @@
+# Every arcade game, in menu order. The menu, the game frame and the prototype
+# notice all read this list.
+#
+# To promote a prototype: change its status to "ready". That moves the card up,
+# lights it, and drops the prototype notice from its page.
+#
+#   status: featured   big card at the top (built for two)
+#           ready      the main row
+#           prototype  dimmed card at the bottom, notice on the game page
+#           unlisted   has the frame, not on the menu
+#   slug:   the /arcade/<slug>/ address. Never change it: links depend on it.
+#   art:    which picture scripts/games/menu-art.js draws. Defaults to the slug.
+#   who:    who it is for, in two or three words.
+
+- slug: crossword
+  name: Rink Crossword
+  status: featured
+  who: New puzzle daily
+  desc: Everyone gets the same grid, clued from the hockey glossary. Compare your time with the rest of the bench.
+  cta: Play today's crossword
+
+- slug: five-hole
+  name: Five Hole
+  status: featured
+  who: New word daily
+  desc: Five letters, six guesses, always a hockey word. Everyone gets the same one, so no spoilers in the room.
+  cta: Play today's word
+
+# Called Breakaway until December 2026. The address and saved scores kept the old name.
+- slug: breakaway
+  name: Spinorama
+  status: ready
+  who: Quick hands
+  desc: Deke late, spin off the check, then beat the goalie.
+
+- slug: zamboni
+  name: Zamboni
+  status: ready
+  who: Puzzle solvers
+  desc: It slides until something stops it. Clean the sheet in as few passes as you can.
+
+- slug: bar-down
+  name: Bar Down
+  status: ready
+  who: One more try
+  desc: Keep the puck up and drop it dead center before the clock dies.
+
+- slug: grind-line
+  name: Grind Line
+  status: prototype
+  who: Hockey brains
+  desc: Read the forecheck and call the play.
+
+- slug: keep-it-in
+  name: Keep It In
+  status: prototype
+  who: Quick hands
+  desc: Hold the blue line and time your pinch.
+
+- slug: shootout
+  name: Shootout
+  status: prototype
+  who: One more try
+  desc: Pick a corner. The goalie learns your habits.
+
+- slug: coaches-challenge
+  name: Coach's Challenge
+  status: prototype
+  who: Hockey brains
+  desc: Scrub the replay and make the offside call.
+
+- slug: telestrator
+  name: The Telestrator
+  status: prototype
+  who: Puzzle solvers
+  desc: Draw the route. Your skater runs exactly that.
+
+- slug: grind-line-watch
+  name: Grind Line, watch or play
+  status: unlisted

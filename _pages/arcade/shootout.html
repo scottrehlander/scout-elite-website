@@ -1,18 +1,13 @@
 ---
-layout: default
+layout: arcade-game
 title: "Shootout — Scout Elite Arcade"
 description: "Prototype arcade game."
 permalink: /arcade/shootout/
 sitemap: false
 noindex: true
 arcade: true
+game: shootout
 ---
-
-<div class="arcade-wrap">
-  <a class="arcade-back" href="/arcade/">&larr; Arcade</a>
-  <h1 class="arcade-title">Shootout <span class="proto-badge">Prototype</span></h1>
-  <p class="proto-notice"><strong>This one is a prototype.</strong> Rough edges, missing polish, and half-formed ideas are all expected. If you play it, tell us what worked and what did not: <a href="https://scout-elite.supahub.com/en" target="_blank" rel="noopener">share feedback</a>.</p>
-  <p class="game-help">Penalty shots against a goalie who keeps a book on you. Wait for the release meter, then tap the spot you want: high glove, high blocker, low corners, or the five-hole. Hit the green window or he reads it. Mix up your spots, he remembers them between visits.</p>
 
   <div class="game-hud">
     <span>Goals <strong id="score">0</strong></span>
@@ -33,8 +28,11 @@ arcade: true
     </div>
   </div>
 
-  <p class="game-help" style="margin-top: var(--space-3);">Phone: tap a spot in the net while the meter is live. Keyboard: 1 glove high, 2 blocker high, 3 glove low, 4 blocker low, 5 five-hole.</p>
-</div>
+  <details class="game-how">
+    <summary>How to play</summary>
+    <p>Penalty shots against a goalie who keeps a book on you. Wait for the release meter, then tap the spot you want: high glove, high blocker, low corners, or the five-hole. Hit the green window or he reads it. Mix up your spots, he remembers them between visits.</p>
+    <p>Phone: tap a spot in the net while the meter is live. Keyboard: 1 glove high, 2 blocker high, 3 glove low, 4 blocker low, 5 five-hole.</p>
+  </details>
 
 <style>
   .shootout-book {

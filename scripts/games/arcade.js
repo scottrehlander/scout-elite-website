@@ -1,12 +1,15 @@
 /* ============================================================
-   Scout Elite Arcade — shared helpers for the /games/ prototypes.
+   Scout Elite Arcade — shared helpers for every /arcade/ game.
    Load before each game's own script. Exposes window.Arcade:
 
    Arcade.colors            theme colors read from CSS custom props
    Arcade.setupCanvas(c, w, h [, maxCss])
                             DPR-aware canvas that fills its container
                             width while keeping a fixed logical
-                            coordinate system (w x h). Returns ctx.
+                            coordinate system (w x h). Also keeps the
+                            board short enough to see all of it without
+                            scrolling. Returns ctx.
+   Arcade.endScore(v)       the big number on the end screen; null hides it.
    Arcade.loop(fn)          rAF loop, fn(dtSeconds); dt capped at 50ms.
                             Returns { stop() }.
    Arcade.onTap(el, fn)     unified touch/mouse press. fn(evt, pt)
@@ -62,9 +65,15 @@ window.Arcade = (function () {
 
   function setupCanvas(canvas, logicalW, logicalH, maxCssWidth) {
     var ctx = canvas.getContext('2d');
+    var lastW = 0, lastH = 0;
     function fit() {
-      var parentW = canvas.parentElement.clientWidth || logicalW;
-      var cssW = Math.min(parentW, maxCssWidth || 640);
+      var stage = canvas.parentElement;
+      var parentW = stage.clientWidth || logicalW;
+      // the whole board has to fit between the scoreboard and the bottom of
+      // the screen, or the last thing you need to see is under the fold
+      var top = stage.getBoundingClientRect().top + (window.scrollY || 0);
+      var room = (window.innerHeight - top - 12) * (logicalW / logicalH);
+      var cssW = Math.min(parentW, maxCssWidth || 640, Math.max(room, 250));
       var cssH = cssW * (logicalH / logicalW);
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.style.width = cssW + 'px';
@@ -73,9 +82,25 @@ window.Arcade = (function () {
       canvas.height = Math.round(cssH * dpr);
       ctx.setTransform(canvas.width / logicalW, 0, 0, canvas.height / logicalH, 0, 0);
     }
-    fit();
-    window.addEventListener('resize', fit);
+    function refit() {
+      // phone browsers fire resize as the address bar slides away: ignore
+      // small height-only changes so the board never jumps mid-game
+      if (window.innerWidth === lastW && Math.abs(window.innerHeight - lastH) < 120) return;
+      lastW = window.innerWidth;
+      lastH = window.innerHeight;
+      fit();
+    }
+    refit();
+    window.addEventListener('resize', refit);
+    window.addEventListener('load', fit);
     return ctx;
+  }
+
+  function endScore(v) {
+    var el = document.getElementById('overlay-big');
+    if (!el) return;
+    el.hidden = v === null || v === undefined;
+    el.textContent = el.hidden ? '' : String(v);
   }
 
   function loop(fn) {
@@ -115,6 +140,8 @@ window.Arcade = (function () {
 
   function onKey(keys, fn) {
     document.addEventListener('keydown', function (e) {
+      // Enter and space on a focused button or link belong to that button
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('button, a, summary, input')) return;
       if (keys.indexOf(e.key) !== -1) {
         e.preventDefault();
         fn(e.key);
@@ -198,6 +225,7 @@ window.Arcade = (function () {
   return {
     colors: colors,
     setupCanvas: setupCanvas,
+    endScore: endScore,
     loop: loop,
     onTap: onTap,
     onKey: onKey,

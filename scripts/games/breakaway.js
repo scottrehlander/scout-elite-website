@@ -1,10 +1,11 @@
-/* Breakaway — top-down deke dodger. You rush up ice, backcheckers hunt
+/* Spinorama (called Breakaway until December 2026; the file, address,
+   analytics name and saved score kept the old one). Top-down deke dodger. You rush up ice, backcheckers hunt
    you from the top of the screen and commit to the hit. Deke late.
-   Prototype for the hidden Scout Elite Arcade. */
+   Everything on the ice is drawn with the shared kit.js props. */
 (function () {
   'use strict';
 
-  var C = Arcade.colors;
+  var P = Kit.P;
   var W = 360, H = 520;
   var canvas = document.getElementById('game');
   var ctx = Arcade.setupCanvas(canvas, W, H, 480);
@@ -59,7 +60,7 @@
 
   /* trick dekes: the later you leave it (time-to-impact when you tapped),
      the flashier the move and the bigger the bonus. The ring on a defender
-     uses the same windows: green = slick, gold = epic. */
+     uses the same windows: white = slick, yellow = epic. */
   var TRICK_EPIC_TTI = 0.5;   // seconds from getting hit
   var TRICK_SLICK_TTI = 0.85;
   var TRICK_EPIC_PTS = 30;
@@ -104,6 +105,7 @@
   var state = 'idle'; // idle | playing | howto | over
   var howtoShown = false; // the goalie explainer, once per page load
   var howtoAt = 0;        // when it appeared; dismissable after 0.5s
+  var zoneIn = 0;   // 0 = open ice markings, 1 = the goalie's end zone
   var speed, dist, worldPos, spawnTimer, nextMilestone;
   var score, beaten;
   var level, levelStart, phase, net, goalie, levelupT; // phase: run | showdown | levelup
@@ -113,18 +115,13 @@
 
   bestEl.textContent = Arcade.best(BEST_KEY);
 
-  /* static ice speckle */
-  var speckles = [];
-  for (var s = 0; s < 40; s++) {
-    speckles.push({ x: BOARD_W + Math.random() * (W - BOARD_W * 2), y0: Math.random() * H });
-  }
-
   function ramp01() { return (speed - BASE_SPEED) / (MAX_SPEED - BASE_SPEED); }
 
   function reset() {
     speed = BASE_SPEED;
     dist = 0;
     worldPos = 0;
+    zoneIn = 0;
     spawnTimer = 1.1;
     nextMilestone = 100;
     score = 0;
@@ -149,13 +146,11 @@
     reset();
     state = 'playing';
     overlay.hidden = true;
-    overlay.style.background = '';
   }
 
   function resume() {
     state = 'playing';
     overlay.hidden = true;
-    overlay.style.background = '';
   }
 
   function gameOver() {
@@ -164,9 +159,10 @@
     var newBest = Arcade.saveBest(BEST_KEY, score);
     bestEl.textContent = Arcade.best(BEST_KEY);
     overlayControls.hidden = true;
+    Arcade.endScore(score);
     overlayTitle.textContent = 'Lined up and finished';
-    overlayMsg.textContent = (newBest ? 'New best: ' : '')
-      + score + ' points. Level ' + level + ', ' + beaten + ' defenders beaten over ' + Math.floor(dist) + ' m.'
+    overlayMsg.textContent = (newBest ? 'New best. ' : '')
+      + 'Level ' + level + ', ' + beaten + (beaten === 1 ? ' defender' : ' defenders') + ' beaten over ' + Math.floor(dist) + ' m.'
       + (newBest ? '' : ' Best is ' + Arcade.best(BEST_KEY) + '.');
     overlayBtn.textContent = 'Another rush';
     overlay.hidden = false;
@@ -257,10 +253,11 @@
     speed = Math.min(speed + RAMP * dt, MAX_SPEED);
     dist += speed * dt / 10;
     worldPos += speed * dt;
+    zoneIn = phase === 'showdown' || net ? Math.min(1, zoneIn + dt * 2.5) : Math.max(0, zoneIn - dt * 1.6);
     distEl.textContent = String(Math.floor(dist));
 
     if (dist >= nextMilestone) {
-      floaters.push({ x: W / 2, y: 180, text: nextMilestone + ' m', t: 0, life: 0.9, color: C.accentHover, size: 26 });
+      floaters.push({ x: W / 2, y: 180, text: nextMilestone + ' m', t: 0, life: 0.9, color: P.white, size: 26 });
       nextMilestone += 100;
       speed = Math.min(speed + MILESTONE_BUMP, MAX_SPEED);
     }
@@ -283,7 +280,7 @@
     // level phases
     if (phase === 'run' && dist - levelStart >= LEVEL_LEN) {
       phase = 'showdown';
-      floaters.push({ x: W / 2, y: 200, text: 'BREAKAWAY!', t: 0, life: 1.1, color: C.accentHover, size: 24 });
+      floaters.push({ x: W / 2, y: 200, text: 'BREAKAWAY!', t: 0, life: 1.1, color: P.white, size: 24 });
     } else if (phase === 'showdown') {
       updateShowdown(dt);
     } else if (phase === 'levelup') {
@@ -297,7 +294,7 @@
         phase = 'run';
         spawnTimer = 1.0;
         levelEl.textContent = String(level);
-        floaters.push({ x: W / 2, y: 200, text: 'LEVEL ' + level, t: 0, life: 1.1, color: C.accentHover, size: 26 });
+        floaters.push({ x: W / 2, y: 200, text: 'LEVEL ' + level, t: 0, life: 1.1, color: P.white, size: 26 });
       }
     }
 
@@ -355,7 +352,7 @@
         d.missed = true;
         beaten++;
         addScore(PASS_PTS);
-        floaters.push({ x: d.x, y: d.y, text: '+' + PASS_PTS, t: 0, life: 0.5, color: C.dim, size: 12 });
+        floaters.push({ x: d.x, y: d.y, text: '+' + PASS_PTS, t: 0, life: 0.5, color: P.white, size: 12 });
 
         if (!d.gate) {
           var move = null, bonus = 0;
@@ -374,11 +371,11 @@
             player.trick = { kind: move.kind, t: 0, dur: epic ? 0.6 : 0.45, dir: player.dekeDir || 1 };
             floaters.push({
               x: W / 2, y: PLAYER_Y - 70, text: move.name + '  +' + bonus,
-              t: 0, life: epic ? 1.1 : 0.8, color: epic ? C.warning : C.success, size: epic ? 21 : 15
+              t: 0, life: epic ? 1.1 : 0.8, color: epic ? P.yellow : P.white, size: epic ? 21 : 15
             });
             Arcade.vibrate(epic ? 35 : 20);
           } else if (bonus) {
-            floaters.push({ x: d.x, y: d.y - 16, text: '+' + bonus, t: 0, life: 0.7, color: C.success, size: 16 });
+            floaters.push({ x: d.x, y: d.y - 16, text: '+' + bonus, t: 0, life: 0.7, color: P.white, size: 16 });
           }
         }
       }
@@ -406,7 +403,7 @@
           floaters.push({
             x: W / 2, y: PLAYER_Y - 90,
             text: gMove ? gMove.name + '  GOAL! +' + (GOAL_PTS + gBonus) : 'GOAL! +' + GOAL_PTS,
-            t: 0, life: 1.4, color: C.warning, size: 24
+            t: 0, life: 1.4, color: P.yellow, size: 24
           });
           Arcade.vibrate(60);
           levelupT = 1.7;
@@ -414,7 +411,7 @@
           floaters.push({
             x: W / 2, y: PLAYER_Y - 80,
             text: SAVE_LINES[Math.floor(Math.random() * SAVE_LINES.length)],
-            t: 0, life: 1.2, color: C.dim, size: 17
+            t: 0, life: 1.2, color: P.white, size: 17
           });
           Arcade.vibrate(30);
           levelupT = 1.4;
@@ -460,10 +457,10 @@
       howtoShown = true;
       state = 'howto';
       howtoAt = performance.now();
-      overlay.style.background = 'rgba(10, 10, 10, 0.62)';
+      Arcade.endScore(null);
       overlayControls.hidden = true;
       overlayTitle.textContent = 'Breakaway!';
-      overlayMsg.textContent = 'The goalie mirrors your every move. The moment his ring turns gold he commits to his dive, and that is your window: deke, and the shot fires far side on its own when you reach the hash marks. Ring still green? Chain dekes to drag him out of position first.';
+      overlayMsg.textContent = 'The goalie mirrors your every move. The moment his ring turns yellow he commits to his dive, and that is your window: deke, and the shot fires far side on its own when you reach the hash marks. Ring still white? Chain dekes to drag him out of position first.';
       overlayBtn.textContent = 'Finish it';
       overlay.hidden = false;
       return;
@@ -517,120 +514,74 @@
   }
 
   function drawRink() {
-    ctx.fillStyle = C.surface;
-    ctx.fillRect(0, 0, W, H);
+    Kit.ice(ctx, W, H, worldPos);
 
-    // ice speckle
-    ctx.fillStyle = C.text;
-    ctx.globalAlpha = 0.05;
-    speckles.forEach(function (sp) {
-      var y = (sp.y0 + worldPos) % H;
-      ctx.fillRect(sp.x, y, 2, 2);
+    /* The markings repeat every 960 in real rink order going up the ice:
+       end-zone circles, blue line, neutral-zone dots, center red line and
+       circle, dots, blue line. Circles never touch a blue line. The net
+       arrives on its own schedule, so for a showdown these fade out and the
+       markings below, anchored to the net, take over. */
+    ctx.save();
+    ctx.globalAlpha = 1 - zoneIn;
+    drawPattern(960, 720, function (y) { Kit.circle(ctx, 95, y, 52); Kit.circle(ctx, W - 95, y, 52); });
+    drawPattern(960, 60, function (y) { Kit.dot(ctx, 95, y); Kit.dot(ctx, W - 95, y); });
+    drawPattern(960, 420, function (y) { Kit.dot(ctx, 95, y); Kit.dot(ctx, W - 95, y); });
+    drawPattern(480, 0, function (y) { Kit.hline(ctx, y, W, P.blue, 10); });
+    drawPattern(960, 240, function (y) {
+      Kit.hline(ctx, y, W, P.red, 7);
+      Kit.circ(ctx, W / 2, y, 52, null, 'rgba(0,90,160,.55)', 3);
     });
-    ctx.globalAlpha = 1;
+    if (net) {
+      ctx.globalAlpha = zoneIn * Math.max(0, Math.min(1, (net.y + 100) / 90));
+      Kit.circle(ctx, 95, net.y + 112, 52);
+      Kit.circle(ctx, W - 95, net.y + 112, 52);
+      Kit.hline(ctx, net.y + 262, W, P.blue, 10);
+    }
+    ctx.restore();
 
-    // faceoff circles between the lines
-    ctx.strokeStyle = C.line;
-    ctx.lineWidth = 2;
-    ctx.globalAlpha = 0.55;
-    drawPattern(960, 720, function (y) {
-      ctx.beginPath(); ctx.arc(95, y, 52, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.arc(W - 95, y, 52, 0, Math.PI * 2); ctx.stroke();
-    });
-    ctx.globalAlpha = 1;
-
-    // blue lines
-    ctx.fillStyle = C.accent;
-    ctx.globalAlpha = 0.5;
-    drawPattern(480, 0, function (y) { ctx.fillRect(0, y - 4, W, 8); });
-    ctx.globalAlpha = 1;
-
-    // center red line
-    ctx.fillStyle = C.danger;
-    ctx.globalAlpha = 0.35;
-    drawPattern(960, 240, function (y) { ctx.fillRect(0, y - 3, W, 6); });
-    ctx.globalAlpha = 1;
-
-    // boards with scrolling hash marks
-    ctx.fillStyle = C.bg;
-    ctx.fillRect(0, 0, BOARD_W, H);
-    ctx.fillRect(W - BOARD_W, 0, BOARD_W, H);
-    ctx.strokeStyle = C.line;
-    ctx.lineWidth = 2;
-    drawPattern(90, 0, function (y) {
-      ctx.beginPath(); ctx.moveTo(2, y); ctx.lineTo(BOARD_W - 2, y + 8); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(W - BOARD_W + 2, y + 8); ctx.lineTo(W - 2, y); ctx.stroke();
-    });
+    Kit.sideboards(ctx, W, H);
   }
 
   function drawNet() {
     if (!net) return;
     var cx = W / 2, gl = net.y;
-    // goal line
-    ctx.fillStyle = C.danger;
-    ctx.globalAlpha = 0.5;
-    ctx.fillRect(BOARD_W, gl - 2, W - BOARD_W * 2, 4);
-    ctx.globalAlpha = 1;
-    // crease
-    ctx.fillStyle = C.accent;
-    ctx.globalAlpha = 0.25;
+    ctx.save();
+    ctx.globalAlpha = 0.3;
+    ctx.fillStyle = P.blue;
     ctx.beginPath();
-    ctx.arc(cx, gl, 30, 0, Math.PI);
+    ctx.arc(cx, gl, 36, 0, Math.PI);
     ctx.fill();
-    ctx.globalAlpha = 1;
-    // frame and mesh sit behind the goal line
-    ctx.strokeStyle = C.text;
-    ctx.lineWidth = 3;
-    ctx.strokeRect(cx - 32, gl - 26, 64, 26);
-    ctx.strokeStyle = C.dim;
-    ctx.lineWidth = 1;
-    for (var i = 1; i < 4; i++) {
-      ctx.beginPath();
-      ctx.moveTo(cx - 32 + i * 16, gl - 26);
-      ctx.lineTo(cx - 32 + i * 16, gl);
-      ctx.stroke();
-    }
-    ctx.beginPath();
-    ctx.moveTo(cx - 32, gl - 13);
-    ctx.lineTo(cx + 32, gl - 13);
-    ctx.stroke();
+    ctx.globalAlpha = 0.8;
+    ctx.fillStyle = P.red;
+    ctx.fillRect(BOARD_W, gl - 2, W - BOARD_W * 2, 4);
+    ctx.restore();
+    // the net opens toward you, with the mesh up the screen behind the line
+    ctx.save();
+    ctx.translate(cx, gl);
+    ctx.scale(1, -1);
+    Kit.net(ctx, 0, 0, 64, 28);
+    ctx.restore();
+  }
+
+  /* The tell on anyone who has you lined up. White: a deke now is slick.
+     Yellow: a deke now is filthy. */
+  function drawRing(x, y, r, tti) {
+    var pulse = 1 + 0.06 * Math.sin(worldPos * 0.06);
+    Kit.ring(ctx, x, y, r * pulse, tti <= TRICK_EPIC_TTI ? 2 : 1);
   }
 
   function drawGoalie() {
     if (!goalie) return;
 
-    // same ring language as the defenders: green = slick window, gold = epic
+    // same ring language as the defenders
     if (!shot && phase === 'showdown' && goalie.y < PLAYER_Y && state === 'playing') {
       var tti = (PLAYER_Y - goalie.y) / (speed * 0.55);
       var impactX = goalie.x + (goalie.committed ? goalie.vx * tti : 0);
       if (tti <= TRICK_SLICK_TTI && Math.abs(impactX - player.x) < TRICK_THREAT_X) {
-        var epic = tti <= TRICK_EPIC_TTI;
-        var pulse = 1 + 0.08 * Math.sin(worldPos * 0.06);
-        ctx.strokeStyle = epic ? C.warning : C.success;
-        ctx.globalAlpha = epic ? 0.9 : 0.6;
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(goalie.x, goalie.y, (GOALIE_R + 6) * pulse, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.globalAlpha = 1;
+        drawRing(goalie.x, goalie.y + 3, GOALIE_R + 14, tti);
       }
     }
-
-    // paddle down across the ice
-    ctx.strokeStyle = C.text;
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(goalie.x - 15, goalie.y + 12);
-    ctx.lineTo(goalie.x + 15, goalie.y + 12);
-    ctx.stroke();
-
-    ctx.fillStyle = C.text;
-    ctx.beginPath();
-    ctx.arc(goalie.x, goalie.y, GOALIE_R, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = C.bgDeep;
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    Kit.goalie(ctx, goalie.x, goalie.y, 0.8);
   }
 
   function drawShot() {
@@ -655,88 +606,42 @@
     var py = shot.sy + (ty - shot.sy) * e;
 
     if (!shot.resolved) {
-      ctx.strokeStyle = C.text;
-      ctx.globalAlpha = 0.5;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(shot.sx + (px - shot.sx) * 0.55, shot.sy + (py - shot.sy) * 0.55);
-      ctx.lineTo(px, py);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = C.text;
-      ctx.beginPath();
-      ctx.arc(px, py, 4.5, 0, Math.PI * 2);
-      ctx.fill();
+      Kit.line(ctx, shot.sx + (px - shot.sx) * 0.55, shot.sy + (py - shot.sy) * 0.55, px, py, 'rgba(0,90,160,.45)', 3);
+      Kit.puck(ctx, px, py, 5);
     } else if (shot.fx > 0) {
-      // mesh ripple on a goal, catch flash on a save
+      // the net jumps on a goal, a dull ring on a save
       var k = 1 - shot.fx / 0.5;
-      ctx.strokeStyle = shot.goal ? C.warning : C.dim;
       ctx.globalAlpha = 1 - k;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(tx, ty, 8 + k * 22, 0, Math.PI * 2);
-      ctx.stroke();
+      Kit.circ(ctx, tx, ty, 8 + k * 22, null, shot.goal ? P.yellow : P.steel, 4);
       ctx.globalAlpha = 1;
-      if (shot.goal) {
-        ctx.fillStyle = C.text;
-        ctx.beginPath();
-        ctx.arc(tx, ty, 4.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      if (shot.goal) Kit.puck(ctx, tx, ty, 5);
     }
   }
 
   function drawDefender(d) {
     var r = d.r || DEF_R;
 
-    // burners get a speed trail so you can read them coming
+    // burners leave a speed trail so you can read them coming
     if (d.fast) {
-      ctx.strokeStyle = C.dim;
-      ctx.globalAlpha = 0.35;
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(d.x - 4, d.y - r - 6); ctx.lineTo(d.x - 4, d.y - r - 18); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(d.x + 4, d.y - r - 10); ctx.lineTo(d.x + 4, d.y - r - 22); ctx.stroke();
-      ctx.globalAlpha = 1;
+      Kit.line(ctx, d.x - 5, d.y - r - 8, d.x - 5, d.y - r - 20, 'rgba(156,31,45,.4)', 3);
+      Kit.line(ctx, d.x + 5, d.y - r - 12, d.x + 5, d.y - r - 26, 'rgba(156,31,45,.4)', 3);
     }
 
-    // stick: aimed at you while hunting, locked along the lunge once committed
+    // facing: at you while hunting, locked along the lunge once committed
     var ang;
     if (d.gate) ang = Math.PI / 2;
     else if (d.committed) ang = Math.atan2(d.vy, d.vx);
     else ang = Math.atan2(PLAYER_Y - d.y, player.x - d.x);
 
-    ctx.strokeStyle = d.committed ? C.text : C.dim;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(d.x, d.y);
-    ctx.lineTo(d.x + Math.cos(ang) * 22, d.y + Math.sin(ang) * 22);
-    ctx.stroke();
-
-    ctx.fillStyle = C.dim;
-    ctx.beginPath();
-    ctx.arc(d.x, d.y, r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = C.bgDeep;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    // trick-window ring: he has you lined up, a late deke pays.
-    // green = slick window, gold = epic window.
+    // trick-window ring: he has you lined up, a late deke pays
     if (!d.gate && !d.missed && d.y < PLAYER_Y) {
       var tti = (PLAYER_Y - d.y) / d.vy;
       var impactX = d.x + d.vx * tti;
-      if (tti <= TRICK_SLICK_TTI && Math.abs(impactX - player.x) < TRICK_THREAT_X) {
-        var epic = tti <= TRICK_EPIC_TTI;
-        var pulse = 1 + 0.08 * Math.sin(worldPos * 0.06);
-        ctx.strokeStyle = epic ? C.warning : C.success;
-        ctx.globalAlpha = epic ? 0.9 : 0.6;
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, ((d.r || DEF_R) + 6) * pulse, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-      }
+      if (tti <= TRICK_SLICK_TTI && Math.abs(impactX - player.x) < TRICK_THREAT_X) drawRing(d.x, d.y, r + 11, tti);
     }
+
+    // drawn a touch wider than the hit circle, so a brush reads as a brush
+    Kit.skater(ctx, d.x, d.y, { team: 'red', ang: ang + Math.PI / 2, s: r / 14.5 });
   }
 
   function drawPlayer() {
@@ -746,8 +651,8 @@
 
     // deke streaks (not during a spin, it smears the rotation)
     if (Math.abs(player.vx) > 120 && !(tr && tr.kind === 'spin')) {
-      ctx.strokeStyle = C.text;
-      ctx.globalAlpha = 0.3;
+      ctx.strokeStyle = P.blue;
+      ctx.globalAlpha = 0.35;
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(player.x - Math.sign(player.vx) * 16, PLAYER_Y - 4);
@@ -867,11 +772,11 @@
 
     // spinorama trail
     if (tr && tr.kind === 'spin') {
-      ctx.strokeStyle = C.accentHover;
-      ctx.globalAlpha = 0.5 * (1 - t01);
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = P.yellow;
+      ctx.globalAlpha = 0.9 * (1 - t01);
+      ctx.lineWidth = 5;
       ctx.beginPath();
-      ctx.arc(0, 0, PLAYER_R + 7, -Math.PI / 2, -Math.PI / 2 + rot, tr.dir < 0);
+      ctx.arc(0, 0, PLAYER_R + 17, -Math.PI / 2, -Math.PI / 2 + rot, tr.dir < 0);
       ctx.stroke();
       ctx.globalAlpha = 1;
     }
@@ -879,33 +784,26 @@
     function puck() {
       if (puckScale > 1.05) {
         // lift shadow under an airborne puck
-        ctx.fillStyle = C.bgDeep;
-        ctx.globalAlpha = 0.6;
+        ctx.fillStyle = P.shade;
         ctx.beginPath();
-        ctx.ellipse(puckLX, puckLY + 5, 5, 2.5, 0, 0, Math.PI * 2);
+        ctx.ellipse(puckLX + 3, puckLY + 9, 5, 3, 0, 0, Math.PI * 2);
         ctx.fill();
-        ctx.globalAlpha = 1;
       }
-      ctx.fillStyle = C.text;
-      ctx.beginPath();
-      ctx.arc(puckLX, puckLY, 4.5 * puckScale, 0, Math.PI * 2);
-      ctx.fill();
+      Kit.puck(ctx, puckLX, puckLY, 4.8 * puckScale);
     }
 
     if (puckUnder) puck();
 
     // stick to the puck (or wherever the blade is mid-trick)
-    ctx.strokeStyle = C.text;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(stickLX === null ? puckLX : stickLX, (stickLY === null ? puckLY : stickLY) + 3);
-    ctx.stroke();
+    var bladeX = stickLX === null ? puckLX : stickLX;
+    var bladeY = (stickLY === null ? puckLY : stickLY) + 4;
+    Kit.line(ctx, 9, -3, bladeX + 4, bladeY, P.wood, 2.6);
+    Kit.line(ctx, bladeX + 4, bladeY, bladeX - 4, bladeY + 0.5, P.ink, 3.4);
 
     // trick props: the stick you slipped under, the wheels you went through
     if (swipe > 0) {
       var sa = tr.dir * (t01 - 0.5) * 2.2;
-      ctx.strokeStyle = C.dim;
+      ctx.strokeStyle = P.redLo;
       ctx.globalAlpha = swipe * 0.9;
       ctx.lineWidth = 3;
       ctx.beginPath();
@@ -915,14 +813,14 @@
       ctx.globalAlpha = 1;
     }
     if (wickets > 0) {
-      ctx.fillStyle = C.dim;
+      ctx.fillStyle = P.redLo;
       ctx.globalAlpha = wickets * 0.9;
       ctx.beginPath(); ctx.arc(-8, -42, 3.5, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.arc(8, -42, 3.5, 0, Math.PI * 2); ctx.fill();
       ctx.globalAlpha = 1;
     }
     if (shotFlash > 0) {
-      ctx.strokeStyle = C.text;
+      ctx.strokeStyle = P.blueLo;
       ctx.globalAlpha = shotFlash * 0.7;
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -935,13 +833,7 @@
     // body, squashed slightly during the burst
     ctx.save();
     ctx.scale(1 + Math.abs(lean) * 0.12, 1 - Math.abs(lean) * 0.1);
-    ctx.fillStyle = C.accentHover;
-    ctx.beginPath();
-    ctx.arc(0, 0, PLAYER_R, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = C.bgDeep;
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    Kit.skater(ctx, 0, 0, { s: 0.82, stick: false });
     ctx.restore();
 
     if (!puckUnder) puck();
@@ -955,8 +847,8 @@
       var x = dir === -1 ? 46 : W - 46;
       var y = 482;
       var flash = arrowFlash[String(dir)];
-      ctx.strokeStyle = C.text;
-      ctx.globalAlpha = 0.16 + (flash / 0.25) * 0.4;
+      ctx.strokeStyle = P.blueLo;
+      ctx.globalAlpha = 0.3 + (flash / 0.25) * 0.5;
       ctx.lineWidth = 5;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
@@ -975,9 +867,10 @@
     drawRink();
     drawNet();
 
-    ctx.fillStyle = C.text;
+    // snow off the edges
+    ctx.fillStyle = P.steel;
     particles.forEach(function (pt) {
-      ctx.globalAlpha = 0.5 * (1 - pt.t / pt.life);
+      ctx.globalAlpha = 0.8 * (1 - pt.t / pt.life);
       ctx.fillRect(pt.x, pt.y, 3, 3);
     });
     ctx.globalAlpha = 1;
@@ -988,14 +881,9 @@
     if (state !== 'idle') drawPlayer();
     drawShot();
 
-    ctx.textAlign = 'center';
     floaters.forEach(function (fl) {
-      ctx.globalAlpha = 1 - fl.t / fl.life;
-      ctx.fillStyle = fl.color;
-      ctx.font = '700 ' + fl.size + 'px Inter, sans-serif';
-      ctx.fillText(fl.text, fl.x, fl.y);
+      Kit.shout(ctx, fl.text, fl.x, fl.y, fl.size, 1.6 * (1 - fl.t / fl.life), fl.color, W);
     });
-    ctx.globalAlpha = 1;
   }
 
   Arcade.onTap(canvas, function (e, pt) {
@@ -1016,6 +904,7 @@
     else start();
   });
   Arcade.onTap(overlay, function () { tryDismissHowto(); });
+  document.getElementById('restart').addEventListener('click', function () { this.blur(); start(); });
   document.addEventListener('keydown', tryDismissHowto);
 
   reset();

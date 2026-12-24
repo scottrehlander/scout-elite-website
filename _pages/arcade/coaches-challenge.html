@@ -1,18 +1,13 @@
 ---
-layout: default
+layout: arcade-game
 title: "Coach's Challenge — Scout Elite Arcade"
 description: "Prototype arcade game."
 permalink: /arcade/coaches-challenge/
 sitemap: false
 noindex: true
 arcade: true
+game: coaches-challenge
 ---
-
-<div class="arcade-wrap">
-  <a class="arcade-back" href="/arcade/">&larr; Arcade</a>
-  <h1 class="arcade-title">Coach's Challenge <span class="proto-badge">Prototype</span></h1>
-  <p class="proto-notice"><strong>This one is a prototype.</strong> Rough edges, missing polish, and half-formed ideas are all expected. If you play it, tell us what worked and what did not: <a href="https://scout-elite.supahub.com/en" target="_blank" rel="noopener">share feedback</a>.</p>
-  <p class="game-help">The linesman waved it off and the bench wants an answer. Scrub the replay and make the call. If the trailing teammate is over the line before the puck, it's offside.</p>
 
   <div class="game-hud">
     <span>Streak <strong id="streak">0</strong></span>
@@ -44,8 +39,11 @@ arcade: true
     </div>
   </div>
 
-  <p class="game-help" style="margin-top: var(--space-3);">Phone: drag the scrubber, step one frame at a time, tap your call. Keyboard: space plays and pauses, arrow keys step a frame, O calls onside, F calls offside.</p>
-</div>
+  <details class="game-how">
+    <summary>How to play</summary>
+    <p>The linesman waved it off and the bench wants an answer. Scrub the replay and make the call. If the trailing teammate is over the line before the puck, it's offside.</p>
+    <p>Phone: drag the scrubber, step one frame at a time, tap your call. Keyboard: space plays and pauses, arrow keys step a frame, O calls onside, F calls offside.</p>
+  </details>
 
 <style>
   .replay-deck {

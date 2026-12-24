@@ -1,35 +1,40 @@
 ---
-layout: default
+layout: arcade-game
 title: "Bar Down — Scout Elite Arcade"
 description: "One-touch puck juggling. Keep it up, snipe it in, beat the clock."
 permalink: /arcade/bar-down/
 sitemap: false
 noindex: true
 arcade: true
+game: bar-down
+tools:
+  - { id: restart, label: "Restart" }
 ---
 
-<div class="arcade-wrap">
-  <a class="arcade-back" href="/arcade/">&larr; Arcade</a>
-  <h1 class="arcade-title">Bar Down</h1>
-  <p class="game-help">Tap to lift the puck and drop it into the net. Dead center is a bar down, the only thing that builds your multiplier; score off center and you lose it. Every goal buys 3 seconds, capped at 10.</p>
+<div class="game-hud">
+  <span>Score <strong id="score">0</strong></span>
+  <span>Clock <strong id="time">9</strong></span>
+  <span>Multiplier <strong id="mult">x1</strong></span>
+</div>
 
-  <div class="game-hud">
-    <span>Score <strong id="score">0</strong></span>
-    <span>Time <strong id="time">9</strong>s</span>
-    <span>Multiplier <strong id="mult">x1</strong></span>
-  </div>
-
-  <div class="game-stage">
-    <canvas id="game"></canvas>
+<div class="game-stage">
+  <canvas id="game"></canvas>
     <div class="game-overlay" id="overlay">
       <h2 id="overlay-title">Bar Down</h2>
+      <strong class="game-overlay__big" id="overlay-big" hidden></strong>
       <p id="overlay-msg">Tap to lift the puck. Drop it in the net, dead center for a bar down.</p>
       <button class="game-btn" id="overlay-btn" type="button">Drop the puck</button>
     </div>
-  </div>
-
-  <p class="game-help" style="margin-top: var(--space-3);">Tap anywhere on the ice. Keyboard: space or up arrow.</p>
 </div>
 
+<p class="game-help">Tap to lift the puck. Dead center builds the multiplier.</p>
+
+<details class="game-how">
+  <summary>How to play</summary>
+  <p>Tap anywhere on the ice to lift the puck, then drop it into the net. On a keyboard, use space or the up arrow.</p>
+  <p>Dead center is a bar down, the only thing that builds your multiplier. Score off center or let the puck hit the ice and you lose it. Every goal buys 3 seconds, capped at 10.</p>
+</details>
+
 <script src="/scripts/games/arcade.js"></script>
+<script src="/scripts/games/kit.js"></script>
 <script src="/scripts/games/bar-down.js"></script>

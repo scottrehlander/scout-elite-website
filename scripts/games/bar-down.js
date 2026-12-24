@@ -11,11 +11,11 @@
    puck back out rather than counting.
 
    Goals buy time, and only the clock can end a run.
-   Prototype for the Scout Elite Arcade. */
+   Everything on the ice is drawn with the shared kit.js props. */
 (function () {
   'use strict';
 
-  var C = Arcade.colors;
+  var P = Kit.P;
   var W = 360, H = 520;
   var canvas = document.getElementById('game');
   var ctx = Arcade.setupCanvas(canvas, W, H, 480);
@@ -144,9 +144,10 @@
     state = 'over';
     Arcade.trackDone('bar-down', { score: score, goals: goals, bars: bars });
     var newBest = Arcade.saveBest(BEST_KEY, score);
-    overlayTitle.textContent = 'Horn sounds';
-    overlayMsg.textContent = (newBest ? 'New best: ' : '')
-      + score + ' points on ' + goals + (goals === 1 ? ' goal' : ' goals')
+    Arcade.endScore(score);
+    overlayTitle.textContent = 'Final horn';
+    overlayMsg.textContent = (newBest ? 'New best. ' : '')
+      + goals + (goals === 1 ? ' goal' : ' goals')
       + (bars > 0 ? ', ' + bars + ' of them bar down.' : '.')
       + (newBest ? '' : ' Best is ' + Arcade.best(BEST_KEY) + '.');
     overlayBtn.textContent = 'Another shift';
@@ -159,7 +160,7 @@
     Arcade.trackPlay('bar-down');
     puck.vy = TAP_VY;
     puck.onIce = false;
-    rings.push({ x: puck.x, y: puck.y, t: 0, dur: 0.26, r0: PUCK_R + 2, r1: 20, color: C.accent });
+    rings.push({ x: puck.x, y: puck.y, t: 0, dur: 0.26, r0: PUCK_R + 2, r1: 20, color: P.blue });
     Arcade.vibrate(8);
   }
 
@@ -171,6 +172,7 @@
   Arcade.onTap(canvas, press);
   Arcade.onKey([' ', 'ArrowUp', 'Enter'], press);
   overlayBtn.addEventListener('click', start);
+  document.getElementById('restart').addEventListener('click', function () { this.blur(); start(); });
 
   function scoreGoal(net, barDown) {
     goals++;
@@ -189,21 +191,21 @@
        come out of the horn and give the player their taps back. */
     if (state === 'horn' && timeLeft > 0) {
       state = 'playing';
-      floaters.push({ x: W / 2, y: 172, text: 'STILL ALIVE', t: 0, life: 1, color: C.success, size: 19 });
+      floaters.push({ x: W / 2, y: 172, text: 'STILL ALIVE', t: 0, life: 1, color: P.white, size: 19 });
     }
 
     floaters.push({
       x: W / 2, y: 200,
       text: barDown ? 'BAR DOWN!  +' + pts : '+' + pts,
       t: 0, life: barDown ? 1.1 : 0.75,
-      color: barDown ? C.warning : C.success,
+      color: barDown ? P.yellow : P.white,
       size: barDown ? 25 : 18
     });
     if (multiplier > 1) {
-      floaters.push({ x: W / 2, y: 232, text: 'now x' + multiplier, t: 0, life: 0.9, color: C.accentHover, size: 15 });
+      floaters.push({ x: W / 2, y: 232, text: 'now x' + multiplier, t: 0, life: 0.9, color: P.white, size: 15 });
     }
-    rings.push({ x: net.x, y: net.y, t: 0, dur: 0.6, r0: 10, r1: 64, color: barDown ? C.warning : C.success });
-    flash = { t: 0, dur: 0.22, color: barDown ? C.warning : C.success };
+    rings.push({ x: net.x, y: net.y, t: 0, dur: 0.6, r0: 10, r1: 64, color: barDown ? P.yellow : P.blue });
+    flash = { t: 0, dur: 0.22, color: barDown ? P.yellow : P.blue };
     net.glow = 0.6;
     Arcade.vibrate(barDown ? 55 : 28);
 
@@ -229,14 +231,14 @@
     puck.vy = -Math.abs(puck.vy) * 0.62 - 30;
     puck.vx = (off >= 0 ? 1 : -1) * Math.max(Math.abs(puck.vx), 70);
     net.glow = 0.3;
-    rings.push({ x: net.x + off, y: net.y, t: 0, dur: 0.34, r0: 5, r1: 26, color: C.danger });
-    floaters.push({ x: net.x + off, y: net.y - 26, text: 'off the post', t: 0, life: 0.6, color: C.danger, size: 13 });
+    rings.push({ x: net.x + off, y: net.y, t: 0, dur: 0.34, r0: 5, r1: 26, color: P.red });
+    floaters.push({ x: net.x + off, y: net.y - 26, text: 'off the post', t: 0, life: 0.6, color: P.red, size: 13 });
     Arcade.vibrate(18);
   }
 
   function missed() {
     if (multiplier > 1) {
-      floaters.push({ x: puck.x, y: Math.max(120, puck.y - 30), text: 'multiplier gone', t: 0, life: 0.8, color: C.dim, size: 13 });
+      floaters.push({ x: puck.x, y: Math.max(120, puck.y - 30), text: 'multiplier gone', t: 0, life: 0.8, color: P.white, size: 13 });
     }
     multiplier = 1;
     syncHud();
@@ -265,7 +267,7 @@
            puck finally hits the ice. */
         timeLeft = 0;
         state = 'horn';
-        floaters.push({ x: W / 2, y: 150, text: 'HORN', t: 0, life: 1.2, color: C.danger, size: 26 });
+        floaters.push({ x: W / 2, y: 150, text: 'HORN', t: 0, life: 1.2, color: P.red, size: 26 });
         Arcade.vibrate(40);
       }
       syncHud();
@@ -340,7 +342,7 @@
          every frame, which was firing a ring per frame and stacking up as a
          column of growing white circles. */
       if (sideHit || Math.abs(preVy) > 120) {
-        rings.push({ x: puck.x, y: puck.y, t: 0, dur: 0.22, r0: 5, r1: 15, color: C.dim });
+        rings.push({ x: puck.x, y: puck.y, t: 0, dur: 0.22, r0: 5, r1: 15, color: P.steel });
       }
       if (hitY > DECK_Y) {
         if (!puck.onIce) {
@@ -412,7 +414,7 @@
         puck.y = nBot + PUCK_R;
         puck.vy = Math.abs(puck.vy) * 0.5 + 30;
       }
-      rings.push({ x: puck.x, y: puck.y, t: 0, dur: 0.22, r0: 5, r1: 16, color: C.danger });
+      rings.push({ x: puck.x, y: puck.y, t: 0, dur: 0.22, r0: 5, r1: 16, color: P.red });
     }
 
     for (var m = iceMarks.length - 1; m >= 0; m--) {
@@ -436,191 +438,59 @@
   }
 
   function drawRink() {
-    ctx.fillStyle = C.bgDeep;
+    ctx.fillStyle = P.ink;
     ctx.fillRect(0, 0, W, H);
-
-    // the sheet
-    rinkPath();
-    ctx.closePath();
-    ctx.fillStyle = C.surface;
-    ctx.fill();
 
     ctx.save();
     rinkPath();
     ctx.closePath();
     ctx.clip();
+    Kit.ice(ctx, W, H);
 
-    var goalLineY = DECK_Y;
-
-    // end-zone faceoff circles, set just up ice of the goal line
-    ctx.strokeStyle = C.danger;
-    ctx.lineWidth = 2;
-    var dotY = goalLineY - 104;
-    var dots = [{ x: 92, y: dotY }, { x: W - 92, y: dotY }];
-    for (var i = 0; i < dots.length; i++) {
-      ctx.globalAlpha = 0.38;
-      ctx.beginPath();
-      ctx.arc(dots[i].x, dots[i].y, 50, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.globalAlpha = 0.6;
-      ctx.fillStyle = C.danger;
-      ctx.beginPath();
-      ctx.arc(dots[i].x, dots[i].y, 5, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // goal line, and the blue line away up at the top of the zone
-    ctx.globalAlpha = 0.55;
-    ctx.strokeStyle = C.danger;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(RINK_X0, goalLineY); ctx.lineTo(RINK_X1, goalLineY);
-    ctx.stroke();
-    ctx.globalAlpha = 0.4;
-    ctx.strokeStyle = C.accent;
-    ctx.lineWidth = 7;
-    ctx.beginPath();
-    ctx.moveTo(RINK_X0, 26); ctx.lineTo(RINK_X1, 26);
-    ctx.stroke();
-    ctx.globalAlpha = 1;
+    // circles sit just up ice of the goal line, well clear of the blue line
+    Kit.circle(ctx, 92, DECK_Y - 104, 50);
+    Kit.circle(ctx, W - 92, DECK_Y - 104, 50);
+    Kit.hline(ctx, DECK_Y, W, P.red, 4);
+    Kit.hline(ctx, 26, W, P.blue, 11);
 
     // scuff where the puck has been decked
-    ctx.strokeStyle = C.muted;
-    ctx.lineWidth = 2;
     for (var m = 0; m < iceMarks.length; m++) {
       var mk = iceMarks[m];
-      ctx.globalAlpha = 0.4 * (1 - mk.t / 1.4);
-      ctx.beginPath();
-      ctx.moveTo(mk.x - 9, mk.y);
-      ctx.lineTo(mk.x + 9, mk.y);
-      ctx.stroke();
+      ctx.globalAlpha = 0.8 * (1 - mk.t / 1.4);
+      Kit.line(ctx, mk.x - 9, mk.y, mk.x + 9, mk.y, P.steel, 2);
     }
     ctx.globalAlpha = 1;
     ctx.restore();
 
-    // the boards: white with a red kickplate, and no top rail
-    rinkPath();
-    ctx.strokeStyle = '#dde5ec';
-    ctx.lineWidth = BOARD_W * 2;
+    // the boards, and no top rail: a dark cap, white dasher, yellow kickplate
     ctx.lineCap = 'butt';
-    ctx.stroke();
-    rinkPath();
-    ctx.strokeStyle = C.danger;
-    ctx.lineWidth = 3;
-    ctx.stroke();
+    [[P.yellow, BOARD_W * 2 + 5], [P.white, BOARD_W * 2], [P.ink, BOARD_W]].forEach(function (layer) {
+      rinkPath();
+      ctx.strokeStyle = layer[0];
+      ctx.lineWidth = layer[1];
+      ctx.stroke();
+    });
   }
 
   /* A hockey net seen from directly above: you are looking into the mouth and
      down at the mesh. Red pipe with white mesh is the pairing that makes it
-     read as a hockey goal at a glance, which the last version had backwards. */
-  function drawNet(n) {
-    var net = n;
-    var fade = netMoving() ? 0.22 : 1;
-    var x = net.x, halfW = NET_W / 2;
-    var top = net.y, bot = net.y + NET_D;
-
-    // the throat, darkening as it goes back
-    ctx.globalAlpha = fade;
-    var grad = ctx.createLinearGradient(0, top, 0, bot);
-    grad.addColorStop(0, 'rgba(8,10,13,0.94)');
-    grad.addColorStop(1, 'rgba(20,26,32,0.82)');
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.moveTo(x - halfW, top);
-    ctx.lineTo(x + halfW, top);
-    ctx.lineTo(x + halfW - 7, bot);
-    ctx.lineTo(x - halfW + 7, bot);
-    ctx.closePath();
-    ctx.fill();
-
-    // white mesh inside the throat
+     read as a hockey goal at a glance. The yellow lane is where a bar down
+     lives. A net still sliding to its spot is a ghost: it is not playable. */
+  function drawNet(net) {
     ctx.save();
-    ctx.clip();
-    ctx.strokeStyle = '#ffffff';
-    ctx.globalAlpha = 0.34 * fade;
-    ctx.lineWidth = 1;
-    for (var gx = -halfW; gx <= halfW; gx += 9) {
-      ctx.beginPath();
-      ctx.moveTo(x + gx, top);
-      ctx.lineTo(x + gx * 0.83, bot);
-      ctx.stroke();
-    }
-    for (var gy = 0; gy <= NET_D; gy += 8) {
-      ctx.beginPath();
-      ctx.moveTo(x - halfW, top + gy);
-      ctx.lineTo(x + halfW, top + gy);
-      ctx.stroke();
-    }
+    ctx.globalAlpha = netMoving() ? 0.3 : 1;
+    Kit.net(ctx, net.x, net.y, NET_W, NET_D, 0.6 + net.glow * 0.6);
     ctx.restore();
-    ctx.globalAlpha = 1;
-
-    // the center lane: where a bar down lives
-    ctx.fillStyle = C.warning;
-    ctx.globalAlpha = (0.16 + net.glow * 0.34) * fade;
-    ctx.fillRect(x - NET_W * CENTER_FRAC, top + 2, NET_W * CENTER_FRAC * 2, NET_D - 4);
-    ctx.globalAlpha = 0.7 * fade;
-    ctx.strokeStyle = C.warning;
-    ctx.lineWidth = 1.5;
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.moveTo(x - NET_W * CENTER_FRAC, top); ctx.lineTo(x - NET_W * CENTER_FRAC, bot);
-    ctx.moveTo(x + NET_W * CENTER_FRAC, top); ctx.lineTo(x + NET_W * CENTER_FRAC, bot);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.globalAlpha = fade;
-
-    // red pipe: the posts and the bar, seen from above
-    ctx.strokeStyle = net.glow > 0 ? '#ff5566' : C.danger;
-    ctx.lineWidth = 5;
-    ctx.lineJoin = 'round';
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(x - halfW, top);
-    ctx.lineTo(x + halfW, top);
-    ctx.stroke();
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(x - halfW, top); ctx.lineTo(x - halfW + 7, bot);
-    ctx.moveTo(x + halfW, top); ctx.lineTo(x + halfW - 7, bot);
-    ctx.stroke();
-    ctx.globalAlpha = 0.75 * fade;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(x - halfW + 7, bot); ctx.lineTo(x + halfW - 7, bot);
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-    ctx.lineCap = 'butt';
   }
 
   function drawPuck() {
-    ctx.save();
-    ctx.translate(puck.x, puck.y);
-    ctx.rotate(puck.spin);
-    ctx.fillStyle = '#1b1b1b';
-    ctx.beginPath();
-    ctx.arc(0, 0, PUCK_R, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#f2f2f2';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.globalAlpha = 0.5;
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(-PUCK_R + 3, 0); ctx.lineTo(PUCK_R - 3, 0);
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-    ctx.restore();
-
     // a hint of the arc it is riding
-    ctx.strokeStyle = C.accent;
-    ctx.globalAlpha = 0.28;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(puck.x - puck.vx * 0.07, puck.y - puck.vy * 0.07);
-    ctx.lineTo(puck.x, puck.y);
-    ctx.stroke();
+    for (var i = 4; i > 0; i--) {
+      ctx.globalAlpha = 0.3 - i * 0.055;
+      Kit.circ(ctx, puck.x - puck.vx * i * 0.02, puck.y - puck.vy * i * 0.02, PUCK_R - i * 0.6, P.blue);
+    }
     ctx.globalAlpha = 1;
-
+    Kit.puck(ctx, puck.x, puck.y, PUCK_R + 1);
   }
 
   function draw() {
@@ -633,36 +503,28 @@
       var k = rg.t / rg.dur;
       ctx.strokeStyle = rg.color;
       ctx.globalAlpha = 1 - k;
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 3.5;
       ctx.beginPath();
       ctx.arc(rg.x, rg.y, rg.r0 + (rg.r1 - rg.r0) * k, 0, Math.PI * 2);
       ctx.stroke();
       ctx.globalAlpha = 1;
     }
 
-    ctx.textAlign = 'center';
     for (var f = 0; f < floaters.length; f++) {
       var fl = floaters[f];
-      ctx.globalAlpha = 1 - fl.t / fl.life;
-      ctx.fillStyle = fl.color;
-      ctx.font = '700 ' + fl.size + 'px Inter, sans-serif';
-      ctx.fillText(fl.text, fl.x, fl.y);
-      ctx.globalAlpha = 1;
+      Kit.shout(ctx, fl.text, fl.x, fl.y, fl.size, 1.6 * (1 - fl.t / fl.life), fl.color, W);
     }
 
     if (state === 'playing' && goals === 0 && net) {
-      ctx.globalAlpha = 0.55 + 0.45 * Math.sin(Date.now() / 260);
-      ctx.fillStyle = C.warning;
-      ctx.font = '700 13px Inter, sans-serif';
-      ctx.fillText('drop it straight down the middle', W / 2, Math.max(96, net.y - 46));
-      ctx.globalAlpha = 1;
+      Kit.shout(ctx, 'Drop it straight down the middle', W / 2, Math.max(96, net.y - 46), 15,
+        1, P.yellow, W);
     }
 
     if (state === 'playing' && timeLeft <= 5) {
-      ctx.globalAlpha = 0.35 + 0.3 * Math.sin(timeLeft * 12);
-      ctx.fillStyle = C.danger;
-      ctx.fillRect(0, 0, W, 5);
-      ctx.fillRect(0, H - 5, W, 5);
+      ctx.globalAlpha = 0.6 + 0.3 * Math.sin(timeLeft * 12);
+      ctx.fillStyle = P.red;
+      ctx.fillRect(0, 0, W, 6);
+      ctx.fillRect(0, H - 6, W, 6);
       ctx.globalAlpha = 1;
     }
 
