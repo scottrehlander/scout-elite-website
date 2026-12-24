@@ -1,18 +1,18 @@
 ---
 layout: post
-display_title: "How to Keep Score in Hockey: A Volunteer's Guide With a Free Printable Score Sheet"
-title: "How to Keep Score in Hockey: Free Score Sheet PDF"
-description: "Handed the scoresheet at a youth hockey game? How to record goals, assists, penalties and shots on goal, with a free printable score sheet and shot tally."
+display_title: "Free Printable Hockey Score Sheet (PDF), and How to Fill It Out"
+title: "Free Printable Hockey Score Sheet PDF + How to Fill It Out"
+description: "Download a free printable hockey score sheet (PDF) with rosters, goals, penalties and a shot tally, plus a filled-in example and how to keep score."
 date: 2026-12-24
 last_modified_at: 2026-12-24
 categories: [coaching]
-tags: [how to keep score in hockey, hockey score sheet, hockey score sheet pdf, printable hockey score sheet, hockey scorekeeping, hockey scorekeeping app, hockey scoring app, shots on goal, hockey shot counter, youth hockey scorekeeper]
+tags: [hockey score sheet, free hockey scoresheet, printable hockey score sheet, hockey score sheet pdf, hockey scoresheet download, how to fill out a hockey scoresheet, how to keep score in hockey, hockey shot tally, shots on goal, hockey scorekeeping app]
 author: "Coach Scott"
-excerpt: "What to write down and what counts as a shot on goal, with a filled-in example. Plus a two-page score sheet and shot tally to print."
+excerpt: "A free two-page hockey scoresheet to print: rosters, goals, penalties, goalie shots and a shot tally. Plus a filled-in example that shows what goes where."
 image:
-  path: /img/blog/how-to-keep-score-in-hockey.jpg
+  path: /img/blog/hockey-score-sheet.jpg
   alt: "A hockey score sheet filled in by hand with goals, assists and penalties for a 12U game"
-permalink: /blog/how-to-keep-score-in-hockey/
+permalink: /blog/hockey-score-sheet/
 ---
 
 <script type="application/ld+json">
@@ -20,6 +20,14 @@ permalink: /blog/how-to-keep-score-in-hockey/
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this hockey score sheet free to download?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The two-page PDF is free to download, print and copy for your team. No email or account is needed."
+      }
+    },
     {
       "@type": "Question",
       "name": "What counts as a shot on goal in hockey?",
@@ -56,19 +64,19 @@ permalink: /blog/how-to-keep-score-in-hockey/
 }
 </script>
 
-Somebody has to do it, and today it's you. You're in the box between the benches with a clipboard, the puck drops in four minutes, and nobody has explained the columns.
+Here's a free hockey score sheet you can print, with room for both rosters, goals, assists, penalties and shots on each goalie. Page 2 is a shot tally, so you have somewhere to count during the game.
 
-It's an easier job than it looks. You're writing down three things: goals, penalties and shots. This guide covers each one, and there's a free sheet to print.
+If you've just been handed the clipboard and nobody has explained the columns, there's a filled-in example below, and then how to keep score step by step. It's an easier job than it looks: you're writing down goals, penalties and shots.
 
 <div style="margin: 1.75em 0; text-align: center;">
   <a href="/downloads/hockey-score-sheet.pdf" download><img src="/img/blog/hockey-score-sheet-page-1.jpg" alt="Page 1 of the free printable hockey score sheet: rosters, goals, penalties and goalie shots for both teams" width="1400" height="1058" style="width:100%; max-width:640px; height:auto; display:block; margin:0 auto 1.25em; border:1px solid var(--border-color); border-radius:6px;" /></a>
-  <a href="/downloads/hockey-score-sheet.pdf" class="btn btn-primary" style="font-size:1.15em;padding:0.7em 2em;" download>Download the free score sheet (PDF) &darr;</a>
+  <a href="/downloads/hockey-score-sheet.pdf" class="btn btn-primary" style="font-size:1.15em;padding:0.7em 2em;" download>Download the free hockey score sheet (PDF) &darr;</a>
   <p style="margin:0.6em 0 0;color:var(--text-secondary);font-size:0.9em;">Two pages, US Letter, printed sideways: a score sheet and a shot tally. No email needed.</p>
 </div>
 
 **One thing first:** if your league hands you its own scoresheet or a tablet, that's the official record, so use it. This sheet is for scrimmages, tournaments that run out of forms, and keeping your team's own copy.
 
-## A Filled-In Hockey Score Sheet, Step by Step
+## How to Fill Out a Hockey Scoresheet: A Filled-In Example
 
 Here's the sheet after a made-up 3-2 game. The home team is on the left, the visitors are on the right, and the game details are down the middle. League forms vary, but the USA Hockey one is laid out in much the same way.
 
@@ -153,6 +161,9 @@ Paper wins if your phone is at 12 percent. Keep a copy of the sheet in the team 
 </div>
 
 ## Frequently Asked Questions
+
+**Is this hockey score sheet free to download?**
+Yes. Print it and copy it for your team. No email or account needed.
 
 **What counts as a shot on goal in hockey?**
 A goal, or a shot the goalie stops that would have gone in. Going wide, off the post and out, or blocked by a skater doesn't count.
