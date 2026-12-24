@@ -8,7 +8,7 @@ last_modified_at: 2026-12-24
 categories: [coaching]
 tags: [how to keep score in hockey, hockey score sheet, hockey score sheet pdf, printable hockey score sheet, hockey scorekeeping, hockey scorekeeping app, hockey scoring app, shots on goal, hockey shot counter, youth hockey scorekeeper]
 author: "Coach Scott"
-excerpt: "What to write down, what counts as a shot on goal, and the mistakes that cause arguments later. Plus a two-page score sheet and shot tally to print."
+excerpt: "What to write down and what counts as a shot on goal, with a filled-in example. Plus a two-page score sheet and shot tally to print."
 image:
   path: /img/blog/how-to-keep-score-in-hockey.jpg
   alt: "A hockey score sheet filled in by hand with goals, assists and penalties for a 12U game"
@@ -25,7 +25,7 @@ permalink: /blog/how-to-keep-score-in-hockey/
       "name": "What counts as a shot on goal in hockey?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A shot that goes in or that the goalie has to stop. A shot that goes wide, hits the post or crossbar and stays out, or is blocked by a skater is not a shot on goal."
+        "text": "A goal, or a shot the goalie stops that would have gone in. A shot that is going wide, hits the post or crossbar and stays out, or is blocked by a skater is not a shot on goal."
       }
     },
     {
@@ -61,16 +61,34 @@ Somebody has to do it, and today it's you. You're in the box between the benches
 It's an easier job than it looks. You're writing down three things: goals, penalties and shots. This guide covers each one, and there's a free sheet to print.
 
 <div style="margin: 1.75em 0; text-align: center;">
+  <a href="/downloads/hockey-score-sheet.pdf" download><img src="/img/blog/hockey-score-sheet-page-1.jpg" alt="Page 1 of the free printable hockey score sheet: rosters, goals, penalties and goalie shots for both teams" width="1400" height="1058" style="width:100%; max-width:640px; height:auto; display:block; margin:0 auto 1.25em; border:1px solid var(--border-color); border-radius:6px;" /></a>
   <a href="/downloads/hockey-score-sheet.pdf" class="btn btn-primary" style="font-size:1.15em;padding:0.7em 2em;" download>Download the free score sheet (PDF) &darr;</a>
-  <p style="margin:0.6em 0 0;color:var(--text-secondary);font-size:0.9em;">Two pages, US Letter: a score sheet and a shot tally. No email needed.</p>
+  <p style="margin:0.6em 0 0;color:var(--text-secondary);font-size:0.9em;">Two pages, US Letter, printed sideways: a score sheet and a shot tally. No email needed.</p>
 </div>
 
 **One thing first:** if your league hands you its own scoresheet or a tablet, that's the official record, so use it. This sheet is for scrimmages, tournaments that run out of forms, and keeping your team's own copy.
 
+## A Filled-In Hockey Score Sheet, Step by Step
+
+Here's the sheet after a made-up 3-2 game. The home team is on the left, the visitors are on the right, and the game details are down the middle. League forms vary, but the USA Hockey one is laid out in much the same way.
+
+[![A filled-in hockey score sheet with numbered steps: game details, both teams' rosters, goals, penalties, goalie shots by period, score by period and signatures](/img/blog/hockey-score-sheet-example.jpg){: style="width:100%; display:block; margin:1.5em auto 0.5em; border:1px solid var(--border-color); border-radius:6px;" }](/img/blog/hockey-score-sheet-example.jpg)
+
+*On a phone? Tap the sheet to open it full size.*
+
+1. **Game details.** Date, start time, rink and level. Tick how you're writing clock times.
+2. **Home team.** Name, roster and coaches. Everything about the home team goes on this side.
+3. **Visiting team.** The same, on the other side.
+4. **Goals.** Period, time, scorer, assists and type.
+5. **Penalties.** Period, player, the call, the minutes, when it started and when the player came back.
+6. **Goalies.** Shots on that goalie each period, then goals and saves.
+7. **Score by period.** Fill it in at each break and total it at the end.
+8. **Sign off.** Cross out the unused lines, as in the example, so nothing can be added later. Then the officials sign, and you do too.
+
 ## Before the Puck Drops
 
 - **Fill in the top.** Teams, date, rink and level.
-- **Check the rosters.** Jersey numbers on the sheet should match the numbers on the ice. A wrong number now is a wrong goal scorer later.
+- **Get both rosters.** Many teams bring a printed sticker or list. Jersey numbers on the sheet should match the numbers on the ice. A wrong number now is a wrong goal scorer later.
 - **Ask how your league records time.** USA Hockey's Off-Ice Officiating Manual says the general rule is time *elapsed*: a goal with 10:00 left in a 15-minute period goes down as 5:00. It also says time *remaining* is acceptable, and some leagues want exactly that.[^1] Pick the league's way and stick to it all game.
 - **Split the work.** If there are two of you, one takes goals and penalties, the other counts shots. The two happen at the same time more often than you'd think.
 
@@ -84,7 +102,7 @@ For each goal, write:
 2. **Time**
 3. **Goal:** the scorer's jersey number
 4. **Assists:** up to two numbers, sometimes none[^2]
-5. **Type:** EV (even strength), PP (power play), SH (short-handed) or PS (penalty shot)
+5. **Type:** EV (even strength), PP (power play), SH (short-handed), EN (empty net), EA (extra attacker) or PS (penalty shot)
 
 So "Goal, number 7, from 19 and 22" on a power play, 9:40 into the second, becomes:
 
@@ -92,7 +110,7 @@ So "Goal, number 7, from 19 and 22" on a power play, 9:40 into the second, becom
 |---|---|---|---|---|---|
 | 2 | 9:40 | 7 | 19 | 22 | PP |
 
-**Didn't catch the numbers?** Ask right away. Referees would rather repeat it now than sort it out after the game.
+**Didn't catch the numbers?** Ask right away. Referees would rather repeat it now than sort it out after the game. If a coach tells you the number was wrong, send them to the referee, and change it only when the referee says so.
 
 ## How to Record a Penalty
 
@@ -108,26 +126,18 @@ This is where two honest people end up five shots apart. The simplest test I've 
 |---|---|
 | Goal | Yes |
 | The goalie saves a puck that was going in | Yes |
+| The goalie catches a puck that was going wide | No |
 | Shot goes wide or over the net | No |
 | Off the post or crossbar and out | No |
 | Blocked by a skater before it reaches the goalie | No |
 
 The post and blocked-shot rows come from the NCAA's statistics rules, which spell out the edge cases.[^3] They're college rules, but they're a sensible tiebreaker for a youth game if your league doesn't have its own.
 
-**Saves are subtraction.** Shots on goal minus goals equals saves. If the Hawks put 12 shots on net and scored 2, your goalie made 10 saves. The NCAA rules use the same sum as a check: a team's shots must equal its goals plus the other goalie's saves.[^3]
+**Saves are subtraction.** Shots on goal minus goals equals saves. In the example, the Wolves goalie faced 24 shots and let in 2, so that's 22 saves. The NCAA rules use the same sum as a check: a team's shots must equal its goals plus the other goalie's saves.[^3]
 
-Total up at the end of each period, while you still remember it.
+**Count on page 2, total on page 1.** Official forms usually want only the totals, which leaves you nowhere to keep count. The shot tally page is for that: one mark per shot, circle the goals, and copy the numbers over at the end of each period. If a goalie comes out, write down the time there too, so each goalie gets the right shots.
 
-![Page 2 of the free printable: a hockey shot tally by period for both teams, with columns for shots, goals and saves](/img/blog/hockey-score-sheet-page-2.jpg){: style="max-width:640px; width:100%; display:block; margin:1.5em auto; border:1px solid var(--border-color); border-radius:6px;" }
-
-## The Mistakes That Cause Arguments Later
-
-- **Mixing up the clock.** Half the goals in time elapsed and half in time remaining.
-- **Putting shots on the wrong team.** Decide before the game: are you counting shots *by* a team or shots *against* a goalie? The printable counts shots by each team.
-- **Forgetting the goalie change.** Write down the time. Otherwise nobody can work out either goalie's saves.
-- **Not checking the total.** Before anyone signs, make sure the goals you listed add up to the score on the board.
-
-![Page 1 of the free printable hockey score sheet, with goals, assists, penalties and score by period](/img/blog/hockey-score-sheet-page-1.jpg){: style="max-width:640px; width:100%; display:block; margin:1.5em auto; border:1px solid var(--border-color); border-radius:6px;" }
+![Page 2 of the free printable: a hockey shot tally by period for each goalie, with columns for shots, goals and saves](/img/blog/hockey-score-sheet-page-2.jpg){: style="max-width:640px; width:100%; display:block; margin:1.5em auto; border:1px solid var(--border-color); border-radius:6px;" }
 
 ## Paper or a Hockey Scorekeeping App?
 
@@ -145,7 +155,7 @@ Paper wins if your phone is at 12 percent. Keep a copy of the sheet in the team 
 ## Frequently Asked Questions
 
 **What counts as a shot on goal in hockey?**
-A shot that goes in or that the goalie has to stop. Wide, off the post and out, or blocked by a skater doesn't count.
+A goal, or a shot the goalie stops that would have gone in. Going wide, off the post and out, or blocked by a skater doesn't count.
 
 **How many assists can there be on a goal?**
 Up to two, and sometimes none. The referee reports them.
