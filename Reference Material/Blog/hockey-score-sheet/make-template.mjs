@@ -6,10 +6,11 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 const sharp = createRequire("/home/n8n/workp/scout-elite/package.json")("sharp");
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+const logo = (await sharp(path.join(root, "img/brand/logo-and-wordmark_hq.png")).trim().resize(900).png({ palette: true }).toBuffer()).toString("base64");
 const hw = (v) => (v === undefined || v === "" ? "" : `<i>${v}</i>`);
 const rows = (n, c, v = []) => Array.from({ length: n }, (_, i) => `<tr>${Array.from({ length: c }, (_, j) => `<td>${hw(v[i]?.[j])}</td>`).join("")}</tr>`).join("");
 const th = (...a) => `<tr>${a.map((x) => (Array.isArray(x) ? `<th style="width:${x[1]}">${x[0]}</th>` : `<th>${x}</th>`)).join("")}</tr>`;
-const head = (a, b) => `<header><h1>Hockey <span>${a}</span></h1><div class="brand">${b} &nbsp; <b>scout-elite.com</b></div></header>`;
+const head = (a, b) => `<header><h1>Hockey <span>${a}</span></h1><div class="brand">${b}</div></header>`;
 const field = (l, v) => `<div class="field"><label>${l}</label>${hw(v)}</div>`;
 const dot = (f, n, st) => (f.numbered ? `<b class="dot" style="${st}">${n}</b>` : "");
 // One team's side: roster beside its goals and coaches, then its penalties and goalies. The visitor's side is mirrored, so rosters sit on the outside edges.
@@ -27,16 +28,16 @@ const page1 = (f = {}) => `<section class="page">${head("Score Sheet", "Free pri
 <div class="tip"><b>Goal types</b><br>EV even strength<br>PP power play<br>SH short-handed<br>EN empty net<br>EA extra attacker<br>PS penalty shot</div>
 <div class="tip"><b>Reminders</b><br>Write the numbers the referee reports.<br>Saves = shots minus goals.<br>Cross out unused lines at the end.</div>
 <div class="rel"><h2>Sign off</h2>${dot(f, 8, "right:0;top:-3px")}${field("Referee", f.sign?.[0])}${field("Referee / linesman", f.sign?.[1])}${field("Linesman", "")}${field("Scorekeeper", f.sign?.[2])}</div>
-<p class="fine">A backup and team copy. Your league's official scoresheet always comes first.</p></div>
+<p class="fine">A backup and team copy. Your league's official scoresheet always comes first.</p><img class="logo" alt="Scout Elite" src="data:image/png;base64,${logo}"></div>
 ${side("Visitor", f, 1)}</div></section>`;
-const page2 = `<section class="page">${head("Shot Tally", "Count here, then copy the totals to the goalie boxes on the score sheet.")}
+const page2 = `<section class="page">${head("Shot Tally", "Count here, then copy the totals to the goalie boxes on the score sheet. &nbsp; <b>scout-elite.com</b>")}
 <div class="meta">${field("Home")}${field("Visitor")}${field("Date")}</div>
 <div class="two">${["Home", "Visitor"].map((t) => `<div><h2>Shots on the ${t.toLowerCase()} goalie</h2><table class="t">${th(["Per", "10%"], "/ for a save, circle a goal", ["Shots", "13%"], ["Goals", "13%"], ["Saves", "13%"])}${["1", "2", "3", "OT"].map((x) => `<tr><td class="l">${x}</td><td></td><td></td><td></td><td></td></tr>`).join("")}<tr class="tot"><td class="l">All</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>${t} goalie changes</h2><table class="p">${th("Goalie in", "Goalie out", "Period", "Time")}${rows(2, 4)}</table></div>`).join("")}</div>
 <p class="hint"><b>Is it a shot on goal?</b> Yes if it scores, or if the goalie stops a puck that was going in. No if it was going wide, hit the post and stayed out, or was blocked by a skater. Saves = shots minus goals.</p></section>`;
 const css = `@page{size:11in 8.5in;margin:.35in .4in}*{box-sizing:border-box}body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#111;margin:0;font-size:8pt;background:#fff}.page{page-break-after:always;width:10.2in}.page:last-child{page-break-after:auto}
 header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid #111;padding-bottom:3px;margin-bottom:5px}h1{font-size:15pt;line-height:1.1;font-weight:900;font-style:italic;margin:0;text-transform:uppercase}h1 span,.brand b{color:#007acc}.brand{font-size:7.5pt;color:#555}
-h2{font-size:7.4pt;text-transform:uppercase;margin:6px 0 2px}.sheet{display:grid;grid-template-columns:1fr 1.75in 1fr;gap:12px}.top{display:grid;grid-template-columns:41% 1fr;gap:8px}.flip{grid-template-columns:1fr 41%}.flip>:first-child{order:2}.rel,.team{position:relative}
+h2{font-size:7.4pt;text-transform:uppercase;margin:6px 0 2px}.sheet{display:grid;grid-template-columns:1fr 1.75in 1fr;gap:12px}.mid{display:flex;flex-direction:column}.logo{width:100%;margin-top:auto;padding:0 6px}.top{display:grid;grid-template-columns:41% 1fr;gap:8px}.flip{grid-template-columns:1fr 41%}.flip>:first-child{order:2}.rel,.team{position:relative}
 .field{border-bottom:1px solid #999;padding-top:9px;position:relative;height:27px}.field label{position:absolute;top:0;font-size:6pt;font-weight:700;text-transform:uppercase;color:#555}.meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 table{width:100%;border-collapse:collapse;table-layout:fixed}th{font-size:6pt;text-transform:uppercase;color:#fff;background:#111;padding:2px 1px;white-space:nowrap}td{border:1px solid #aaa;height:20.8px;text-align:center;padding:0 2px;line-height:1;overflow:hidden;white-space:nowrap}.r td{height:17.6px}.r td:last-child{text-align:left}.k td{height:24px}.t td{height:.92in}.t .tot td{height:.36in}td.l{font-weight:800}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.two .p td{height:.3in}.tip{border:1px solid #bbb;border-radius:4px;padding:5px 6px;margin-top:8px;font-size:7pt;line-height:1.45}.hint{font-size:8.5pt;margin:12px 0 0;line-height:1.45}.fine{font-size:6.4pt;color:#555;margin:6px 0 0}
