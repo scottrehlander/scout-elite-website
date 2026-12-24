@@ -64,9 +64,9 @@ permalink: /blog/hockey-score-sheet/
 }
 </script>
 
-Here's a free hockey score sheet you can print, with room for both rosters, goals, assists, penalties and shots on each goalie. Page 2 is a shot tally, so you have somewhere to count during the game.
+This is a free, two-page hockey score sheet. Page 1 records rosters, goals, assists, penalties and goalie shots for both teams. Page 2 is a tally for counting shots during the game.
 
-If you've just been handed the clipboard and nobody has explained the columns, there's a filled-in example below, and then how to keep score step by step. It's an easier job than it looks: you're writing down goals, penalties and shots.
+Below the download there's a filled-in example, and instructions for recording goals, penalties and shots on goal.
 
 <div style="margin: 1.75em 0; text-align: center;">
   <a href="/downloads/hockey-score-sheet.pdf" download><img src="/img/blog/hockey-score-sheet-page-1.jpg" alt="Page 1 of the free printable hockey score sheet: rosters, goals, penalties and goalie shots for both teams" width="1400" height="1058" style="width:100%; max-width:640px; height:auto; display:block; margin:0 auto 1.25em; border:1px solid var(--border-color); border-radius:6px;" /></a>
@@ -74,7 +74,7 @@ If you've just been handed the clipboard and nobody has explained the columns, t
   <p style="margin:0.6em 0 0;color:var(--text-secondary);font-size:0.9em;">Two pages, US Letter, printed sideways: a score sheet and a shot tally. No email needed.</p>
 </div>
 
-**One thing first:** if your league hands you its own scoresheet or a tablet, that's the official record, so use it. This sheet is for scrimmages, tournaments that run out of forms, and keeping your team's own copy.
+If your league gives you its own scoresheet or a tablet, use that for the official record. This sheet works for scrimmages, or for keeping your team's own copy.
 
 ## How to Fill Out a Hockey Scoresheet: A Filled-In Example
 
@@ -93,12 +93,21 @@ Here's the sheet after a made-up 3-2 game. The home team is on the left, the vis
 7. **Score by period.** Fill it in at each break and total it at the end.
 8. **Sign off.** Cross out the unused lines, as in the example, so nothing can be added later. Then the officials sign, and you do too.
 
+<div style="margin:2em 0; padding:1.25em 1.5em; border:1px solid var(--border-color); border-radius:8px; background:var(--card-bg); text-align:center;">
+  <p style="margin:0 0 0.4em; font-weight:700; font-size:1.1em;">Want the totals added up for you?</p>
+  <p style="margin:0 0 1em; color:var(--text-secondary);">Track goals, shots and penalties on your phone with Scout Elite Live. It's free, works with no signal, and you don't need an account to track a game.</p>
+  <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:center;">
+    <a href="{% include store-link.html store="apple" campaign="score-sheet-post-top" %}" target="_blank" rel="noopener"><img src="/img/app-store-badge-sm.png" alt="Download Scout Elite Live on the App Store" style="height:48px; width:auto; margin:0;" /></a>
+    <a href="{% include store-link.html store="play" campaign="score-sheet-post-top" %}" target="_blank" rel="noopener"><img src="/img/google-play-badge.png" alt="Get Scout Elite Live on Google Play" style="height:48px; width:auto; margin:0;" /></a>
+  </div>
+</div>
+
 ## Before the Puck Drops
 
 - **Fill in the top.** Teams, date, rink and level.
-- **Get both rosters.** Many teams bring a printed sticker or list. Jersey numbers on the sheet should match the numbers on the ice. A wrong number now is a wrong goal scorer later.
+- **Get both rosters.** Many teams bring a printed sticker or list. Jersey numbers on the sheet should match the numbers on the ice.
 - **Ask how your league records time.** USA Hockey's Off-Ice Officiating Manual says the general rule is time *elapsed*: a goal with 10:00 left in a 15-minute period goes down as 5:00. It also says time *remaining* is acceptable, and some leagues want exactly that.[^1] Pick the league's way and stick to it all game.
-- **Split the work.** If there are two of you, one takes goals and penalties, the other counts shots. The two happen at the same time more often than you'd think.
+- **Split the work.** If there are two of you, one takes goals and penalties, the other counts shots.
 
 ## How to Record a Goal
 
@@ -128,7 +137,7 @@ That last column matters. A minor penalty can end early when the other team scor
 
 ## What Counts as a Shot on Goal
 
-This is where two honest people end up five shots apart. The simplest test I've seen comes from a league's scorekeeper training: if the goalie weren't there, would the puck have gone in?[^2]
+Use the test from one league's scorekeeper training: if the goalie weren't there, would the puck have gone in?[^2]
 
 | What happened | Shot on goal? |
 |---|---|
@@ -141,9 +150,9 @@ This is where two honest people end up five shots apart. The simplest test I've 
 
 The post and blocked-shot rows come from the NCAA's statistics rules, which spell out the edge cases.[^3] They're college rules, but they're a sensible tiebreaker for a youth game if your league doesn't have its own.
 
-**Saves are subtraction.** Shots on goal minus goals equals saves. In the example, the Wolves goalie faced 24 shots and let in 2, so that's 22 saves. The NCAA rules use the same sum as a check: a team's shots must equal its goals plus the other goalie's saves.[^3]
+**To get saves,** subtract goals from shots on goal. In the example, the Wolves goalie faced 24 shots and let in 2, so that's 22 saves. The NCAA rules use the same sum as a check: a team's shots must equal its goals plus the other goalie's saves.[^3]
 
-**Count on page 2, total on page 1.** Official forms usually want only the totals, which leaves you nowhere to keep count. The shot tally page is for that: one mark per shot, circle the goals, and copy the numbers over at the end of each period. If a goalie comes out, write down the time there too, so each goalie gets the right shots.
+**Count on page 2, total on page 1.** Make one mark per shot on the tally page, circle the goals, and copy the numbers over at the end of each period. If a goalie comes out, write down the time there too, so each goalie gets the right shots.
 
 ![Page 2 of the free printable: a hockey shot tally by period for each goalie, with columns for shots, goals and saves](/img/blog/hockey-score-sheet-page-2.jpg){: style="max-width:640px; width:100%; display:block; margin:1.5em auto; border:1px solid var(--border-color); border-radius:6px;" }
 
@@ -153,11 +162,9 @@ For the official record, use whatever your league uses. Some leagues have moved 
 
 For your own team's numbers, an app saves you the adding up. Ours, [Scout Elite Live](/blog/hockey-stat-tracker-app/), is free on iPhone, iPad and Android. You tap goals, shots and penalties for both teams as they happen, and the totals by period are ready when the game ends. It works with no signal, and you don't need an account to track a game. It doesn't replace your league's scoresheet.
 
-Paper wins if your phone is at 12 percent. Keep a copy of the sheet in the team bag either way.
-
 <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:center; margin:1.5em 0;">
-  <a href="{% include store-link.html store="apple" campaign="scorekeeping-post" %}" target="_blank" rel="noopener"><img src="/img/app-store-badge-sm.png" alt="Download Scout Elite Live on the App Store" style="height:56px; width:auto;" /></a>
-  <a href="{% include store-link.html store="play" campaign="scorekeeping-post" %}" target="_blank" rel="noopener"><img src="/img/google-play-badge.png" alt="Get Scout Elite Live on Google Play" style="height:56px; width:auto;" /></a>
+  <a href="{% include store-link.html store="apple" campaign="score-sheet-post" %}" target="_blank" rel="noopener"><img src="/img/app-store-badge-sm.png" alt="Download Scout Elite Live on the App Store" style="height:56px; width:auto;" /></a>
+  <a href="{% include store-link.html store="play" campaign="score-sheet-post" %}" target="_blank" rel="noopener"><img src="/img/google-play-badge.png" alt="Get Scout Elite Live on Google Play" style="height:56px; width:auto;" /></a>
 </div>
 
 ## Frequently Asked Questions
