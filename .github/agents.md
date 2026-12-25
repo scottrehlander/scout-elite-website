@@ -317,6 +317,9 @@ Headless Chromium (playwright, see Browser checks above) against the Docker `jek
 - Start, finish, play again, reload in the middle. No page errors. Look at the screenshots.
 - Stub `window.gtag` to check analytics. For the Spinorama showdown, shorten `LEVEL_LEN` on the fly with a playwright route instead of editing the file.
 
+### Shared results
+Copy result ends with a short link to the game: `scout-elite.com/five-hole`, `scout-elite.com/crossword`. Those pages live in `_pages/arcade/short/` (layout `short-link`): own preview title, then a redirect tagged `utm_source=share`. A new daily game gets one too. Never remove or rename one: the links are already in people's chats.
+
 ### Rink Crossword (flagship)
 Builds a criss-cross grid in the browser from `_data/hockey_glossary.json`, seeded by the local date (day 0 = 2026-08-13). No generation step, no cron: it picks up new glossary terms automatically on the next deploy. Clues are the definitions with the answer redacted, and any *other* answer in the same grid is redacted too, so one clue cannot hand over another. Rules worth preserving:
 - The phone-sized grid cap (`MAX_W`/`MAX_H`) is enforced **during** word placement, never as an after-the-fact rejection, so retries chase quality instead of falling back to an oversized board.

@@ -254,7 +254,7 @@
       (won() ? g.rows.length : 'X') + '/' + ROWS + (g.hard ? '*' : '') + '\n\n' +
       g.rows.map(function (r) {
         return score(r, g.answer).map(function (m) { return icon[m]; }).join('');
-      }).join('\n');
+      }).join('\n') + '\n\nhttps://scout-elite.com/five-hole';
   }
 
   function share() {

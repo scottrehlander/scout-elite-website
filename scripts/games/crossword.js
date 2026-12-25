@@ -659,7 +659,7 @@
   });
 
   document.getElementById('cw-share').addEventListener('click', function () {
-    var text = 'Rink Crossword #' + puzzleNum + ': ' + fmtTime(seconds) + ' 🏒';
+    var text = 'Rink Crossword #' + puzzleNum + ': ' + fmtTime(seconds) + ' 🏒\n\nhttps://scout-elite.com/crossword';
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text);
     } else {
