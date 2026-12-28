@@ -33,6 +33,9 @@
 
    Analytics (GA4). gtag only loads on production builds, so all three of
    these are no-ops locally and must never throw:
+   Arcade.share(text, done) a result to send on: share sheet in the app,
+                            clipboard in a browser.
+   Arcade.inApp             true inside the phone app.
    Arcade.trackPlay(game)   fires `arcade_play` the FIRST time a visitor
                             actually does something in a game, so a real
                             play is distinguishable from a page view.
@@ -244,25 +247,43 @@ window.Arcade = (function () {
 
   var PREFIX = 'se-arcade-';
 
+  /* In the phone app: the app keeps the saves (window.ARCADE_SAVES holds them at load), and shares, buzzes and counts
+     plays for us. In a browser all of that is the browser's. */
+  var native = window.ReactNativeWebView && window.ARCADE_SAVES ? window.ReactNativeWebView : null;
+  function tell(msg) { native.postMessage(JSON.stringify(msg)); }
+
+  function read(key) {
+    return native ? window.ARCADE_SAVES[PREFIX + key] : localStorage.getItem(PREFIX + key);
+  }
+
+  function write(key, value) {
+    if (native) {
+      window.ARCADE_SAVES[PREFIX + key] = value;
+      tell({ t: 'save', key: PREFIX + key, value: value });
+      return;
+    }
+    try { localStorage.setItem(PREFIX + key, value); } catch (err) { /* private mode */ }
+  }
+
   function best(key) {
-    return Number(localStorage.getItem(PREFIX + key) || 0);
+    return Number(read(key) || 0);
   }
 
   function saveBest(key, score) {
     if (score > best(key)) {
-      try { localStorage.setItem(PREFIX + key, String(score)); } catch (err) { /* private mode */ }
+      write(key, String(score));
       return true;
     }
     return false;
   }
 
   function store(key, obj) {
-    try { localStorage.setItem(PREFIX + key, JSON.stringify(obj)); } catch (err) { /* private mode */ }
+    write(key, JSON.stringify(obj));
   }
 
   function recall(key, fallback) {
     try {
-      var raw = localStorage.getItem(PREFIX + key);
+      var raw = read(key);
       return raw ? JSON.parse(raw) : fallback;
     } catch (err) {
       return fallback;
@@ -286,13 +307,38 @@ window.Arcade = (function () {
   }
 
   function vibrate(ms) {
-    if (navigator.vibrate) navigator.vibrate(ms);
+    if (native) tell({ t: 'buzz', ms: ms });
+    else if (navigator.vibrate) navigator.vibrate(ms);
+  }
+
+  /* A result to send to friends: the phone's share sheet in the app, the clipboard in a browser.
+     done('shared' | 'copied' | 'failed') */
+  function share(text, done) {
+    if (native) {
+      tell({ t: 'share', text: text });
+      done('shared');
+      return;
+    }
+    function fallback() {
+      var ta = document.createElement('textarea'), ok = false;
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { ok = document.execCommand('copy'); } catch (err) { /* handled below */ }
+      document.body.removeChild(ta);
+      done(ok ? 'copied' : 'failed');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done('copied'); }, fallback);
+    } else fallback();
   }
 
   /* ---- analytics ---- */
   var playedThisLoad = {};
 
   function track(name, params) {
+    if (native) return tell({ t: 'track', name: name, params: params || {} });
     if (typeof window.gtag !== 'function') return; // no analytics off production
     try {
       window.gtag('event', name, params || {});
@@ -333,6 +379,8 @@ window.Arcade = (function () {
     seededRand: seededRand,
     dayKey: dayKey,
     vibrate: vibrate,
+    share: share,
+    inApp: !!native,
     track: track,
     trackPlay: trackPlay,
     trackDone: trackDone
