@@ -17,7 +17,9 @@ Front matter: title, description, permalink, to, campaign.
   <meta property="og:title" content="{{ page.title | escape }}">
   <meta property="og:description" content="{{ page.description | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:image" content="{{ '/img/brand/logo-full.png' | absolute_url }}">
+  {%- comment -%} No og:image on purpose: Messages then shows a small card with this icon, not a big picture. {%- endcomment %}
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/img/brand/share-icon.png' | absolute_url }}">
+  <link rel="icon" type="image/png" sizes="180x180" href="{{ '/img/brand/share-icon.png' | absolute_url }}">
   <meta name="twitter:card" content="summary">
   <script>location.replace({{ to | jsonify }});</script>
   <noscript><meta http-equiv="refresh" content="0; url={{ to | escape }}"></noscript>
