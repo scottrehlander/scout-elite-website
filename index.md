@@ -2,7 +2,7 @@
 layout: default
 title: "Scout Elite: Video Analysis & Tools for Youth & Minor Hockey"
 description: "Scout Elite helps youth hockey coaches clip game footage, run focused team reviews, plan practices, build interactive playbooks, and generate AI player reports."
-last_modified_at: 2026-07-23
+last_modified_at: 2026-12-28
 utm_campaign: homepage
 ---
 
@@ -17,6 +17,14 @@ utm_campaign: homepage
                 <a href="/how-it-works" class="btn btn-secondary">See How It Works</a>
             </div>
             <p style="margin-top:1rem; font-size:0.9rem; color: var(--text-secondary);">No credit card. No upload required. Loads a real game review in your browser in under a minute.</p>
+            <!-- Phones only: the app's store buttons, below the free trial -->
+            <div class="home-app-line">
+                <p>Tracking a game from the stands? Get the free app.</p>
+                <div class="home-app-badges">
+                    <a href="{% include store-link.html store="apple" campaign="home-hero" %}" target="_blank" rel="noopener"><img src="/img/app-store-badge-sm.png" alt="Download Scout Elite Live on the App Store" style="height:44px; width:auto; display:block;" /></a>
+                    <a href="{% include store-link.html store="play" campaign="home-hero" %}" target="_blank" rel="noopener"><img src="/img/google-play-badge.png" alt="Get Scout Elite Live on Google Play" style="height:44px; width:auto; display:block;" /></a>
+                </div>
+            </div>
         </div>
         <div class="hero-visual">
             <img src="/img/app-screenshots/scout-elite-home-header-img-ss-8.png" alt="Scout Elite Clip Project workspace — game video with tagged clips and timeline" class="hero-image" style="max-width: 540px; width: 100%; border-radius: var(--radius-xl);">
@@ -41,6 +49,52 @@ utm_campaign: homepage
         </div>
     </div>
 </section>
+
+<!-- Scout Elite Live: the free app -->
+<section class="home-app" id="app" style="background: var(--primary-bg); padding: 64px 0;">
+    <div class="container">
+        <div class="home-app__grid">
+            <div class="home-app__shots">
+                <img src="/img/live/2.1/01-track.jpg" width="660" height="1434" alt="Tracking a game live in Scout Elite Live" loading="lazy" />
+                <img src="/img/live/2.1/03-recap.jpg" width="660" height="1434" alt="An AI recap of a finished game in Scout Elite Live" loading="lazy" />
+            </div>
+            <div class="home-app__text">
+                <h2 class="section-title">Track the Game from Your Phone</h2>
+                <p>Scout Elite Live is our free app for the bench or the stands.</p>
+                <ul>
+                    <li><strong>Track it.</strong> Goals, shots, faceoffs and penalties, even with no signal. No account needed.</li>
+                    <li><strong>Get the recap.</strong> End the game and AI writes it up. Free with a free account.</li>
+                    <li><strong>Send the link.</strong> Up to 40 people can open the game, each with a free account.</li>
+                </ul>
+                <div class="home-app-badges">
+                    <a href="{% include store-link.html store="apple" campaign="home-app-section" %}" target="_blank" rel="noopener"><img src="/img/app-store-badge-sm.png" alt="Download Scout Elite Live on the App Store" style="height:48px; width:auto; display:block;" /></a>
+                    <a href="{% include store-link.html store="play" campaign="home-app-section" %}" target="_blank" rel="noopener"><img src="/img/google-play-badge.png" alt="Get Scout Elite Live on Google Play" style="height:48px; width:auto; display:block;" /></a>
+                </div>
+                <a href="/scout-elite-live/" class="btn btn-link">More About the App &rarr;</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.home-app-badges { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.home-app-line { display: none; }
+.home-app__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; max-width: 960px; margin: 0 auto; }
+.home-app__shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 420px; width: 100%; margin: 0 auto; }
+.home-app__shots img { width: 100%; height: auto; display: block; border-radius: var(--radius-lg); }
+.home-app__text p, .home-app__text li { color: var(--text-secondary); line-height: 1.55; }
+.home-app__text ul { list-style: none; padding: 0; margin: 1.25rem 0 1.5rem; display: grid; gap: 12px; }
+.home-app__text li strong { color: var(--text-primary); }
+.home-app__text .btn-link { margin-top: 0.75rem; padding-left: 0; }
+@media (max-width: 768px) {
+    .home-app-line { display: block; margin-top: 1.5rem; }
+    .home-app-line p { margin-bottom: 0.75rem; color: var(--text-primary); }
+    .home-app-badges { justify-content: center; }
+    .home-app__grid { grid-template-columns: minmax(0, 1fr); }
+    .home-app__text { text-align: center; order: -1; }
+    .home-app__text ul { text-align: left; }
+}
+</style>
 
 <!-- Value props: the jobs Scout Elite takes off a coach's plate -->
 <section class="coaching-jobs" style="background: var(--primary-bg); padding: 64px 0;">
