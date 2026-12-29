@@ -34,6 +34,8 @@ The builder starts by asking what type of report you want to create. Once you pr
 - The AI will generate a structured response, dropping the organized content right into your live document preview.
 - Iterative refinement: Read the built report and ask for changes ("Make the warmup shorter and add a 2v1 drill"). The AI updates the document in real time.
 
+<figure class="kb-shot"><img src="/img/how-it-works/player-report-chat.jpg" width="1600" height="826" alt="A player report: your notes in the chat on the left, the report on the right" loading="lazy" /><figcaption>A player report: your notes in the chat on the left, the report on the right</figcaption></figure>
+
 ## Saving, Viewing, and Sharing
 
 - **Split vs. Read-Only View**: Once you are satisfied with a report, your changes are saved. Shared users access the report in a clean, centered document view.

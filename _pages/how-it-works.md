@@ -414,6 +414,10 @@ image: /img/how-it-works/review-clips-jr-falcons.jpg
                 <div class="story-step__day">The record</div>
                 <p class="story-step__body">The backbone is the <strong><a href="/features/ai-reports/">player development report</a></strong>. Tell the AI what you saw and "what should they work on?" gets a real answer: specific things to practice in the driveway, written down, theirs. Keep making them and you have a season-long record of progress, and when a report calls out wall battles, the clips you tagged wall battles are sitting right next to it.</p>
             </div>
+            <figure class="shot story-shot">
+                <img src="/img/how-it-works/player-report-chat.jpg" alt="A Scout Elite AI player report: plain notes in a chat on the left, a drafted report with strengths and areas of focus on the right" width="1600" height="826" loading="lazy">
+                <figcaption>Plain notes go in on the left. A development plan comes out on the right.</figcaption>
+            </figure>
 
             <div class="story-step">
                 <div class="story-step__day">From the coach</div>
