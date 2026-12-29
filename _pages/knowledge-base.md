@@ -48,5 +48,7 @@ permalink: /help/
             {% endif %}
         {% endfor %}
 
+        {% include help-cta.html placement="help-home" %}
+
     </div>
 </section>

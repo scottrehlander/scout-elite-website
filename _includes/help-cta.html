@@ -1,0 +1,16 @@
+{%- comment -%} The next step at the end of a help article. Params: kind (app = store badges, else the try link), placement. {%- endcomment -%}
+<aside class="kb-cta">
+{% if include.kind == 'app' %}
+<h2>Track your next game free</h2>
+<p>Scout Elite Live is free for iPhone, iPad and Android. No account needed to track.</p>
+<div class="kb-cta-stores">
+<a href="{% include store-link.html store="apple" campaign=include.placement %}" target="_blank" rel="noopener"><img src="/img/app-store-badge-sm.png" alt="Download on the App Store" /></a>
+<a href="{% include store-link.html store="play" campaign=include.placement %}" target="_blank" rel="noopener"><img src="/img/google-play-badge.png" alt="Get it on Google Play" /></a>
+</div>
+{% else %}
+<h2>See it with real clips</h2>
+<p>Look around Scout Elite with sample games, reports and practice plans. No signup needed.</p>
+{% include xpress-cta.html placement=include.placement campaign="help" text="Try Scout Elite Free &rarr;" %}
+<p class="kb-cta-alt">Just want to track games? <a href="/scout-elite-live/">Get the free app</a>.</p>
+{% endif %}
+</aside>

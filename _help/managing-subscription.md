@@ -5,6 +5,7 @@ description: "Learn how to view, upgrade, downgrade, or cancel your Scout Elite 
 permalink: /help/managing-subscription/
 category: billing
 order: 2
+cta: none
 tier: free
 last_updated: 2026-12-29
 ---

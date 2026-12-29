@@ -5,6 +5,7 @@ description: "Get started with Scout Elite Live, the free hockey app: track game
 permalink: /help/scout-elite-live-overview/
 category: scout-elite-live
 order: 1
+cta: app
 tier: free
 last_updated: 2026-12-29
 ---
@@ -31,6 +32,8 @@ Want to look around first? Before you've tracked a game, the home screen has **T
 3. Tap a team's **shots** or **scoring chances** to add one. Hold to delete the last one.
 4. Use the team buttons for faceoffs, penalties, turnovers, zone entries, big saves and highlights. For a faceoff, tap the team that won it.
 5. Tap **Period Over** after each period and **Game End** when it's finished. You can reopen a game if you ended it too soon.
+
+{% include help-phones.html a="tracker" a_text="The Track tab: tap a score to log a goal, tap shots to add one" b="goal" b_text="Logging a goal: scorer, assists and a whole line in one tap" %}
 
 Made a mistake? **Undo** removes the last entry, and the **Game Events** tab lets you fix any event or its time later. To track something else, tap **Add or hide event types**.
 
@@ -65,6 +68,8 @@ When you end a game, Scout Elite writes a short recap: who scored, how the lead 
 - If something reads wrong, fix the event or the roster name and tap **Rewrite recap**. You get three rewrites a game.
 - **Remove recap** takes it away for everyone who can see the game.
 
+{% include help-phones.html a="recap" a_text="The AI recap at the top of the Analytics tab" b="stats" b_text="Player stats, with initials from your roster" %}
+
 **No recap?** The game has to be ended, at least 20 minutes long, and have a goal or shots for both teams. The two teams also need different names. You can get up to five recaps a day.
 
 ## Adding Video from Your Phone
@@ -86,11 +91,15 @@ The **Video** tab has your clip projects, reviews and video library, including w
 
 In a clip project, tap **React or reply** under a clip to answer it. Everyone who can see the clip sees the replies.
 
+{% include help-phones.html a="upload" a_text="A clip project, with Add clips and React or reply" b="video" b_text="A review shared with the team" %}
+
 ## Plans, Playbooks, Drills and Reports
 
 The **Library** tab opens your practice plans, playbooks, drills and reports, along with the ones shared with you. In a practice plan you can check off drills as you run them. If the plan is yours, you can also change its title, location, intention and notes.
 
 You make reviews, plans, playbooks and reports on [scout-elite.com](https://xpress.scout-elite.com), and they show up in the app.
+
+{% include help-phones.html a="plan" a_text="A practice plan with its drill diagrams" b="playbook" b_text="A playbook, diagrams included" %}
 
 ## Sharing from the App
 

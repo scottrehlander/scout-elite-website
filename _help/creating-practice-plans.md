@@ -28,6 +28,8 @@ You can save a group profile for a team, a player, or a skills cohort. Its defau
 3. The assistant builds a complete, timed plan in a live preview, pulling from your drill library and the takeaways from your recent game reports.
 4. Keep what fits and swap what doesn't. Ask for changes in plain English: *"add a small-area game at the end"* or *"shorten the warmup to 10 minutes."*
 
+<figure class="kb-shot"><img src="/img/how-it-works/practice-plan-development-loop.jpg" width="1720" height="1075" alt="A practice plan with the assistant’s suggestions on the right" loading="lazy" /><figcaption>A practice plan with the assistant’s suggestions on the right</figcaption></figure>
+
 ## Building the Plan by Hand
 
 You can add and arrange items yourself at any time:
@@ -48,6 +50,8 @@ Open **Drill Library** in the sidebar to browse the library:
 - **Your own drills** — build a drill once and reuse it across every plan. Add a category, skills, age level, ice usage, equipment, coaching points, a rink diagram, and an optional video.
 
 Add any drill to the current plan with one click.
+
+<figure class="kb-shot"><img src="/img/how-it-works/community-drill-library.jpg" width="1600" height="1000" alt="Community drills, filtered by category and age" loading="lazy" /><figcaption>Community drills, filtered by category and age</figcaption></figure>
 
 ## Diagrams
 

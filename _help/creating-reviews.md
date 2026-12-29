@@ -13,6 +13,8 @@ Reviews are how you organize clips for structured team playback. Instead of scro
 
 > **This feature requires a Solo subscription.** [Learn about our plans](/help/subscription-plans/).
 
+<figure class="kb-shot"><img src="/img/how-it-works/review-clips-jr-falcons.jpg" width="1600" height="828" alt="A review: the clip plays on the left, with clips grouped by category on the right" loading="lazy" /><figcaption>A review: the clip plays on the left, with clips grouped by category on the right</figcaption></figure>
+
 ## Creating a Review
 
 1. Navigate to **Reviews** in the sidebar

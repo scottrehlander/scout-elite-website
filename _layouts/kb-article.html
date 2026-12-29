@@ -25,6 +25,10 @@ layout: default
     <div class="kb-article-body">
       {{ content }}
     </div>
+    {% unless page.cta == 'none' %}
+    {% assign cta_placement = "help-" | append: page.slug %}
+    {% include help-cta.html kind=page.cta placement=cta_placement %}
+    {% endunless %}
     <footer class="kb-article-footer">
       <a href="/help/" class="btn btn-secondary">← Back to Knowledge Base</a>
     </footer>

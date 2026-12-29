@@ -5,6 +5,7 @@ description: "Learn how to view game reports, team stats, and time-series analyt
 permalink: /help/game-reports/
 category: scout-elite-live
 order: 2
+cta: app
 tier: free
 last_updated: 2026-12-29
 ---

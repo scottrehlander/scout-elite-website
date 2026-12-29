@@ -158,7 +158,7 @@ A good split for a youth team: a parent or assistant tracks the game in the app 
 
 Sign in with the same account you use on scout-elite.com and the app opens everything you have there:
 
-- **Video:** reviews and clip playlists. Turn the phone sideways for full screen.
+- **Video:** reviews and clip playlists. Tap the full-screen button to watch sideways.
 - **Library:** practice plans with drill diagrams and times, playbooks, drills, scouting reports and game reports.
 - **Teams:** accept invitations and keep your rosters with you.
 - **Notifications:** a ping when a coach shares a review, plan or report with you.

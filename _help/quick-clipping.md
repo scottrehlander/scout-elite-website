@@ -17,6 +17,8 @@ Quick Clipping is the fastest way to build a clip list: watch the game and mark 
 
 Open a video in a [Clip Project](/help/creating-clip-projects/) on a desktop or tablet and your tags appear as a row of buttons floating over the bottom of the video. Each button is a tag from your enabled [Tag Libraries](/help/tag-libraries/), colored by section so related tags read at a glance.
 
+<figure class="kb-shot"><img src="/img/how-it-works/clip-creator-tag-strip.jpg" width="1600" height="836" alt="The tag strip over the video, with the clip list on the right" loading="lazy" /><figcaption>The tag strip over the video, with the clip list on the right</figcaption></figure>
+
 - **Click a tag button** to mark the current moment with that tag
 - Every mark becomes a pending clip instantly; a toast confirms it and a tick appears on the timeline below the video
 - **Undo** (the circular arrow) removes your most recent mark

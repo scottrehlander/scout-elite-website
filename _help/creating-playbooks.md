@@ -32,6 +32,8 @@ Diagram blocks provide a sport-specific canvas (like a hockey rink) with drawing
 - Easily add players, pucks, lines, arrows, and shapes.
 - The diagram scales responsively, and you can switch to an expand-to-fullscreen editor for detailed work.
 
+<figure class="kb-shot" style="max-width:280px"><img src="/img/help/app-playbook.jpg" width="540" height="1100" alt="Playbook diagrams, open in the Scout Elite Live app" loading="lazy" /><figcaption>Playbook diagrams, open in the Scout Elite Live app</figcaption></figure>
+
 ### Video Blocks
 Video blocks let you embed video directly inline:
 - Paste a YouTube URL or add clips directly from your Scout Elite video library.

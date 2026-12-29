@@ -54,7 +54,7 @@ last_modified_at: 2026-12-24
             </div>
             <div class="feature-card">
                 <h3 class="feature-title">Re-watch Every Goal</h3>
-                <p class="feature-description">Open your video reviews and clip playlists on your phone. Turn it sideways for full screen.</p>
+                <p class="feature-description">Open your video reviews and clip playlists on your phone. Tap the full-screen button to watch sideways.</p>
             </div>
             <div class="feature-card">
                 <h3 class="feature-title">Plans and Playbooks at the Rink</h3>

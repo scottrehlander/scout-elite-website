@@ -1,0 +1,5 @@
+{%- comment -%} Two app screenshots side by side in a help article. Params: a, b (file names in img/help without "app-" and ".jpg"), a_text, b_text (captions, also the alt text). {%- endcomment -%}
+<div class="kb-phones">
+<figure><img src="/img/help/app-{{ include.a }}.jpg" width="540" height="1100" alt="{{ include.a_text }}" loading="lazy" /><figcaption>{{ include.a_text }}</figcaption></figure>
+<figure><img src="/img/help/app-{{ include.b }}.jpg" width="540" height="1100" alt="{{ include.b_text }}" loading="lazy" /><figcaption>{{ include.b_text }}</figcaption></figure>
+</div>
