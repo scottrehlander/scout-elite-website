@@ -221,7 +221,7 @@
         return '<div><i>' + (i + 1) + '</i><span' + (today === i + 1 ? ' class="is-today"' : '') +
           ' style="width:' + (8 + 92 * v / top) + '%">' + v + '</span></div>';
       }).join('') + '</div>' +
-      (over ? '<button class="game-btn" type="button" data-do="share">Copy result</button>' : '') +
+      (over ? '<button class="game-btn" type="button" data-do="share">' + (Arcade.inApp ? 'Share result' : 'Copy result') + '</button>' : '') +
       '<button class="game-btn game-btn--ghost" type="button" data-do="practice">' +
         (mode === 'practice' && over ? 'Another practice word' : 'Practice word') + '</button>' +
       (mode === 'practice'
@@ -258,19 +258,9 @@
   }
 
   function share() {
-    var text = shareText();
-    function fallback() {
-      var ta = el('textarea', '', document.body), ok = false;
-      ta.value = text;
-      ta.style.cssText = 'position:fixed;opacity:0';
-      ta.select();
-      try { ok = document.execCommand('copy'); } catch (err) { /* handled below */ }
-      document.body.removeChild(ta);
-      say(ok ? 'Copied. Paste it anywhere.' : 'Could not copy here');
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { say('Copied. Paste it anywhere.'); }, fallback);
-    } else fallback();
+    Arcade.share(shareText(), function (how) {
+      if (how !== 'shared') say(how === 'copied' ? 'Copied. Paste it anywhere.' : 'Could not copy here');
+    });
   }
 
   // ---- play

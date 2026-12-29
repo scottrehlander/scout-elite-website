@@ -1,10 +1,10 @@
-/* Rink Crossword — daily criss-cross puzzle generated from the hockey
-   glossary. Deterministic per day (seeded by the local date), so everyone
+/* Rink Crossword — daily criss-cross puzzle generated from hockey
+   words (crossword-terms.js). Deterministic per day (seeded by the local date), so everyone
    gets the same sheet. Prototype for the hidden Scout Elite Arcade. */
 (function () {
   'use strict';
 
-  var GLOSSARY = window.HOCKEY_GLOSSARY || [];
+  var LISTS = window.CROSSWORD_TERMS || [];
   var SIZE = 20;          // generator workspace
   var TARGET_WORDS = 8;
   var MIN_WORDS = 6;
@@ -16,14 +16,27 @@
   var EPOCH = new Date(2026, 7, 13); // puzzle #1
   var STORE_KEY = 'crossword';
 
-  // ---- term pool
+  // ---- term pool: the list in force that day (crossword-terms.js), so every copy of the game builds the same puzzle
   var TERMS = [];
-  GLOSSARY.forEach(function (e) {
-    if (/[0-9]/.test(e.t)) return;
-    var letters = e.t.toUpperCase().replace(/[^A-Z]/g, '');
-    if (letters.length < 3 || letters.length > MAX_TERM) return;
-    TERMS.push({ term: e.t, letters: letters, def: e.d, rel: e.r || [] });
-  });
+  function useTerms(day) {
+    var list = [];
+    LISTS.forEach(function (l) {
+      var p = l.from.split('-');
+      if (Math.round((new Date(+p[0], p[1] - 1, +p[2]) - EPOCH) / 864e5) <= day) list = l.terms;
+    });
+    TERMS = [];
+    list.forEach(function (e) {
+      if (/[0-9]/.test(e.t)) return;
+      var letters = e.t.toUpperCase().replace(/[^A-Z]/g, '');
+      if (letters.length < 3 || letters.length > MAX_TERM) return;
+      TERMS.push({ term: e.t, letters: letters, def: e.d, rel: e.r || [] });
+    });
+  }
+
+  function dailyPuzzle(day) {
+    useTerms(day);
+    return generate(20260800 + day * 131);
+  }
 
   function enumeration(term) {
     var groups = term.split(/([\s-]+)/);
@@ -230,6 +243,12 @@
     return Math.round((today - EPOCH) / 864e5);
   }
 
+  // in node: just the puzzles, for core's tests
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { dailyPuzzle: dailyPuzzle };
+    return;
+  }
+
   // ---- DOM
   var boardEl = document.getElementById('cw-board');
   var clueBarEl = document.getElementById('cw-cluetext');
@@ -248,7 +267,7 @@
   var lastCell = 0; // last fitted cell size, so refits are idempotent
 
   /* A stored puzzle has to be self-contained: the glossary it was built from
-     can change under us at any deploy. */
+     can change under us at any update. */
   function usablePuzzle(p) {
     return !!(p && p.w && p.h && p.letterAt && p.numbers &&
       p.words && p.words.length && p.words[0].cells && p.words[0].answer);
@@ -264,7 +283,7 @@
     // would rebuild the board from the current glossary, and a term added by a
     // deploy would rearrange the squares under a half-finished solve.
     var reused = resume && usablePuzzle(resume.puzzle);
-    boot(reused ? resume.puzzle : generate(20260800 + day * 131), resume);
+    boot(reused ? resume.puzzle : dailyPuzzle(day), resume);
     labelEl.firstChild.textContent = 'Daily ';
     numEl.textContent = '#' + puzzleNum;
     // Freeze a newly generated grid right away, so it survives a deploy even
@@ -274,6 +293,7 @@
 
   function startPractice() {
     mode = 'practice';
+    useTerms(daysSinceEpoch());
     boot(generate(Math.floor(Math.random() * 1e9)), null);
     labelEl.firstChild.textContent = 'Practice ';
     numEl.textContent = '∞';
@@ -658,19 +678,13 @@
     showDone(true);
   });
 
+  if (Arcade.inApp) document.getElementById('cw-share').textContent = 'Share result';
   document.getElementById('cw-share').addEventListener('click', function () {
     var text = 'Rink Crossword #' + puzzleNum + ': ' + fmtTime(seconds) + ' 🏒\n\nhttps://scout-elite.com/crossword';
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text);
-    } else {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (err) { /* ignore */ }
-      document.body.removeChild(ta);
-    }
-    this.textContent = 'Copied!';
+    var button = this;
+    Arcade.share(text, function (how) {
+      if (how !== 'shared') button.textContent = how === 'copied' ? 'Copied!' : 'Could not copy here';
+    });
   });
 
   document.getElementById('cw-practice').addEventListener('click', startPractice);

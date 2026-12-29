@@ -1,0 +1,98 @@
+<div class="game-hud">
+  <span>Level <strong id="level">1</strong></span>
+  <span>Passes <strong id="moves">0</strong></span>
+  <span>Par <strong id="par">4</strong></span>
+</div>
+
+<div class="game-stage">
+  <canvas id="game"></canvas>
+    <div class="game-overlay" id="overlay">
+      <h2 id="overlay-title">Zamboni</h2>
+      <strong class="game-overlay__big" id="overlay-big" hidden></strong>
+      <p id="overlay-msg">Swipe on the ice and the Zamboni slides until it hits something. No brakes out there.</p>
+      <div class="game-btn-row zam-overlay-row">
+        <button class="game-btn" id="overlay-btn" type="button">Start</button>
+        <button class="game-btn game-btn--ghost" id="overlay-btn2" type="button" hidden>Run it back</button>
+      </div>
+    </div>
+</div>
+
+<p class="game-help">Swipe on the ice, tap the arrows, or use the arrow keys.</p>
+
+<div class="zam-dpad" role="group" aria-label="Slide the Zamboni">
+  <button class="game-btn game-btn--ghost zam-dpad__btn zam-dpad__btn--up" id="btn-up" type="button" aria-label="Slide up">&#8593;</button>
+  <button class="game-btn game-btn--ghost zam-dpad__btn" id="btn-left" type="button" aria-label="Slide left">&#8592;</button>
+  <button class="game-btn game-btn--ghost zam-dpad__btn" id="btn-down" type="button" aria-label="Slide down">&#8595;</button>
+  <button class="game-btn game-btn--ghost zam-dpad__btn" id="btn-right" type="button" aria-label="Slide right">&#8594;</button>
+</div>
+
+<div class="zam-levels" id="level-select" role="group" aria-label="Level select"></div>
+
+<details class="game-how">
+  <summary>How to play</summary>
+  <p>The sheet is chewed up and the next shift is waiting. Pick a direction and the Zamboni glides until it hits the boards, resurfacing every tile it crosses. Clean all the scuffed ice in as few passes as you can. Match par for three stars.</p>
+  <p>Finish a level to unlock the next. Your best runs are saved on this device.</p>
+</details>
+
+<style>
+  .zam-overlay-row {
+    margin-top: 0;
+  }
+
+  .zam-dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2);
+    max-width: 264px;
+    margin: var(--space-3) auto 0;
+  }
+
+  .zam-dpad__btn {
+    min-width: 48px;
+    min-height: 48px;
+    padding: var(--space-2);
+    font-size: 1.3rem;
+    line-height: 1;
+  }
+
+  .zam-dpad__btn--up { grid-column: 2; }
+  #btn-left { grid-column: 1; }
+
+  .zam-levels {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .zam-level-btn {
+    flex-direction: column;
+    gap: 0;
+    min-width: 48px;
+    min-height: 48px;
+    padding: var(--space-1) var(--space-2);
+    line-height: 1.15;
+  }
+
+  .zam-level-btn[disabled] {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .zam-level-btn[disabled]:hover {
+    background: #22292e;
+  }
+
+  .zam-level-btn.is-current {
+    background: var(--accent-primary);
+  }
+
+  .zam-stars {
+    display: block;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: var(--warning, #ffc107);
+    min-height: 0.9em;
+  }
+</style>

@@ -284,6 +284,14 @@ Ten hockey games behind one look and one set of shared parts. **Unlisted, not se
 - Cards are plain dark boxes with a barely visible grey edge and a soft blue glow behind. No blue borders, no glow on buttons, no stat strips on cards ("Streak 4", "2 of 5"), no tagline under the sign.
 - Color code inside a game: **blue is you, red is trouble, yellow is the target.**
 
+### Games shared with the app
+Five Hole, Rink Crossword, Spinorama, Zamboni and Bar Down are in the phone app too, offline. **Their source is `scout-elite-core/games/`, not this repo.** Here they are copies: the files listed in `_data/arcade_core.json` (their scripts, `arcade.js`, `kit.js`, `_includes/arcade/`, `styles/games-core.css`). **Never edit those here.**
+- **Any change goes to both, every time:** change core and tag it, `node "Reference Material/sync-games.mjs" vX.Y.Z` here, bump the app's pin, then `npm run arcade:in-step` in core must say "Same games." Steps: core's README, "The arcade".
+- `--check` instead of a version tells whether a copy was edited; GitHub runs it on every push (it reports, Pages still deploys).
+- A name change also goes in `_data/arcade.yml`, which stays the menu's list.
+- Prototypes live only here. Promoting one to `ready` means asking Scott whether it goes to the app: if so, move it to core.
+- **Saves in the app and in a browser are separate.** Games save, share and buzz only through `Arcade.*`, never `localStorage` or the clipboard directly: in the app those go to the phone.
+
 ### The shared parts
 - **`_data/arcade.yml` is the list of games** (slug, name, status, audience, blurb). The menu, the game frame and the prototype notice all read it. **To promote a prototype, change its `status` to `ready`.** Two games are `featured`; that row is built for a pair.
 - **`_layouts/arcade-game.html`** is the frame: title bar, optional buttons (`tools` in front matter), close button, prototype notice. A page sets `layout: arcade-game`, `arcade: true`, `game: <slug>` plus the usual `sitemap: false` / `noindex: true`, and contains the scoreboard (`.game-hud`), the stage (`.game-stage` with `<canvas id="game">` and the `#overlay` block) and its scripts.
@@ -294,7 +302,7 @@ Ten hockey games behind one look and one set of shared parts. **Unlisted, not se
 - **`Arcade.rounds({ slug, start })`** runs the start screen, end screen, Enter to play again, saved best and `arcade_complete` for any score-chasing game. New games use it instead of writing their own. `Arcade.onDrag` gives drags in board coordinates, and `Kit.pops()` the little words that float up.
 - **`scripts/games/menu-art.js`** draws the card pictures live with the same kit, so there are no screenshots to keep up to date. Each game needs one scene, named after its slug.
 - Each game is one page plus one ES5 file (IIFE) in `scripts/games/`, with tuning constants at the top. Grind Line's modules are the exception.
-- Colors in CSS come from the variables at the top of `games.css`. They are set on `<main>`, so the site header keeps its own.
+- Colors in CSS come from the variables at the top of `games-core.css`. They are set on `<main>`, so the site header keeps its own.
 
 ### Adding a game
 1. An entry in `_data/arcade.yml` with `status: prototype`.
@@ -321,7 +329,7 @@ Headless Chromium (playwright, see Browser checks above) against the Docker `jek
 Copy result ends with a short link to the game: `scout-elite.com/five-hole`, `scout-elite.com/crossword`. Those pages live in `_pages/arcade/short/` (layout `short-link`): own preview title, then a redirect tagged `utm_source=share`. A new daily game gets one too. Never remove or rename one: the links are already in people's chats.
 
 ### Rink Crossword (flagship)
-Builds a criss-cross grid in the browser from `_data/hockey_glossary.json`, seeded by the local date (day 0 = 2026-08-13). No generation step, no cron: it picks up new glossary terms automatically on the next deploy. Clues are the definitions with the answer redacted, and any *other* answer in the same grid is redacted too, so one clue cannot hand over another. Rules worth preserving:
+Builds a criss-cross grid in the browser from core's `crossword-terms.js`, seeded by the local date (day 0 = 2026-08-13). No generation step, no cron. **A new glossary term does not reach the crossword by itself** (phones would get another puzzle than the website): add a new dated list in core. Clues are the definitions with the answer redacted, and any *other* answer in the same grid is redacted too, so one clue cannot hand over another. Rules worth preserving:
 - The phone-sized grid cap (`MAX_W`/`MAX_H`) is enforced **during** word placement, never as an after-the-fact rejection, so retries chase quality instead of falling back to an oversized board.
 - The whole puzzle object is saved to localStorage with the player's progress, so a glossary change shipped mid-solve cannot rearrange a board someone already started.
 - On phones the puzzle is an app screen (`.cw-screen`) whose height `crossword.js` measures from the real distance to the bottom of the viewport, not a `dvh` calc: `dvh` does not always match the viewport and any change above the board shifts a hardcoded offset. Cell size then comes from the screen height minus the board's siblings, never from the wrapper element, because the wrapper is a flex child that an oversized board inflates, so measuring it feeds the board's own size back in and it never shrinks. Verify at 360x640 and 375x667, not just tall phones.

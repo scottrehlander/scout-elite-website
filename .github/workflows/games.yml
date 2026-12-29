@@ -1,0 +1,11 @@
+# The shared arcade games must stay exact copies of scout-elite-core's (.github/agents.md, "Games shared with the app").
+name: Shared games
+on: [push]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node "Reference Material/sync-games.mjs" --check

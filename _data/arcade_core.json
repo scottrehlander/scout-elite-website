@@ -1,0 +1,85 @@
+{
+  "version": "v0.9.0",
+  "games": {
+    "five-hole": {
+      "name": "Five Hole",
+      "tools": [
+        {
+          "id": "fh-stats",
+          "label": "Stats"
+        },
+        {
+          "id": "fh-help",
+          "label": "?",
+          "aria": "How to play"
+        }
+      ],
+      "scripts": [
+        "five-hole-words",
+        "five-hole"
+      ]
+    },
+    "crossword": {
+      "name": "Rink Crossword",
+      "tools": [],
+      "scripts": [
+        "crossword-terms",
+        "crossword"
+      ]
+    },
+    "breakaway": {
+      "name": "Spinorama",
+      "tools": [
+        {
+          "id": "restart",
+          "label": "Restart"
+        }
+      ],
+      "scripts": [
+        "breakaway"
+      ]
+    },
+    "zamboni": {
+      "name": "Zamboni",
+      "tools": [
+        {
+          "id": "reset",
+          "label": "Reset",
+          "aria": "Reset this level"
+        }
+      ],
+      "scripts": [
+        "zamboni"
+      ]
+    },
+    "bar-down": {
+      "name": "Bar Down",
+      "tools": [
+        {
+          "id": "restart",
+          "label": "Restart"
+        }
+      ],
+      "scripts": [
+        "bar-down"
+      ]
+    }
+  },
+  "files": {
+    "scripts/games/arcade.js": "0d0f5363c4ea7ef620bbc018a97c927f6dba28c3d28c20c2cd1af67907808c45",
+    "scripts/games/kit.js": "b6b6c17d2cf370b359267bd9cc7d8af2f8a2fda1242f7aa6bc1f9763aac5cd33",
+    "scripts/games/five-hole-words.js": "03f6238fb13b740d037053647bf2d36a7154e3af6081d006d4f48d6eac32ebdb",
+    "scripts/games/five-hole.js": "29314071d20a1af16df724c9467fd86ba25eba7d84bf9fd5a49e07565d3b13ca",
+    "scripts/games/crossword-terms.js": "0f79f1000a43fb920f64bc094b967e8913f7ccbc5154b0155c01fed34d1cc1b3",
+    "scripts/games/crossword.js": "6a7f0b5e29ca014eeedc17b8486887ec87b4414d72bad81c8c2cb0b02661c30b",
+    "scripts/games/breakaway.js": "cb94e0572b8a8429fe079b92cff3f1ef3cc7e9ae78c99e2462bf66632a593192",
+    "scripts/games/zamboni.js": "8dfe1f3937f6d8c5750caeb04476827fb6e2bbd5d594d28adfe22f7005492047",
+    "scripts/games/bar-down.js": "0bd047581b7f8c818b9327b9cbde614c81de8147707b1bf6ced05aded56dd13b",
+    "_includes/arcade/five-hole.html": "d87b1ccc978b059efbeae78209217ba3968c1fb0a339bb1fec6763b3738ed0a7",
+    "_includes/arcade/crossword.html": "70b48b9515a31ebcbb1e0e429caaabae8b4f7cb9d977a7487efd0d0363c61ed1",
+    "_includes/arcade/breakaway.html": "42b9617756fb42238f13f1f5c1f09b7cf9580f15c06f320a0f4e192374000661",
+    "_includes/arcade/zamboni.html": "209c8f2155ce9f2226493ea497f0f39f02b0ae969a1ddf600bbbe6cd28320bc7",
+    "_includes/arcade/bar-down.html": "6509cd087041e644231e99757c662bd1d947469934c1bc7d39d96f0999401c08",
+    "styles/games-core.css": "0aff2c07bc075359f0c916fa864b3f45be5cc1d034566243a9cd1b2471b2a671"
+  }
+}
