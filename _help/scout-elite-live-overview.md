@@ -6,100 +6,120 @@ permalink: /help/scout-elite-live-overview/
 category: scout-elite-live
 order: 1
 tier: free
-last_updated: 2026-12-24
+last_updated: 2026-12-29
 ---
 
 Scout Elite Live is the free Scout Elite app for iPhone, iPad and Android. Use it to track a hockey game as it happens, even with no signal at the rink, and to open everything from your Scout Elite account on your phone: video reviews, practice plans, playbooks, drills and reports.
 
 Download it from the [App Store]({% include store-link.html store="apple" campaign="help-overview" %}) or [Google Play]({% include store-link.html store="play" campaign="help-overview" %}).
 
+This article covers version 2.1. If you don't see something described here, update the app.
+
 ## Getting Started
 
-When you open the app, choose one:
+The first time you open the app, choose one:
 
-- **Sign in** with Apple (iPhone and iPad), Google, an email code or your password. Use the same account you use on scout-elite.com.
-- **Continue without an account** to start tracking right away. You can sign in later; games you tracked stay on your phone and can be published once you do.
+- **Track a game** to start right away. You don't need an account, and you can sign in later to back your games up.
+- **My coach shared something with me** or **I already have an account** to sign in with Apple (iPhone and iPad), Google, an email code or your password. Use the same account you use on scout-elite.com. New here? The same steps create a free account.
 
-Not sure how it works yet? Before you've tracked a game, the home screen has **Try an example game**: a sample game you can tap around in.
+Want to look around first? Before you've tracked a game, the home screen has **Try an example game**. You can find the examples later under **Settings** → **Examples**. To open Settings, tap the person icon at the top right.
 
 ## Tracking a Game
 
-1. Tap **Track a game** and enter the home and away teams with their rosters. Lines carry over from each team's last game.
-2. During the game, tap a team's **score** to log a goal: pick the scorer, the assists and who was on the ice. Your saved lines add a whole line in one tap.
-3. Tap a team's **Shots** box to add a shot (hold to delete one), and use the event buttons for faceoffs, penalties, turnovers, zone entries, big saves and highlights.
-4. Made a mistake? **Undo** removes the last entry, and the **Game Events** tab lets you fix any event or its time later.
-5. The **Analytics** tab shows the game report by period, the scoring report with everyone on the ice for each goal, and player stats for both teams.
+1. Tap **Track a game**, enter the away and home teams and tap **Start tracking**. Pick each team's roster in the game settings. Lines carry over from each team's last game.
+2. Tap a team's **score** to log a goal: the scorer, the assists and who was on the ice. Your saved lines add a whole line in one tap.
+3. Tap a team's **shots** or **scoring chances** to add one. Hold to delete the last one.
+4. Use the team buttons for faceoffs, penalties, turnovers, zone entries, big saves and highlights. For a faceoff, tap the team that won it.
+5. Tap **Period Over** after each period and **Game End** when it's finished. You can reopen a game if you ended it too soon.
 
-You can leave the tracker at any time: the game keeps running in a bar at the bottom of the app, so you can check a practice plan or a review and jump back in.
+Made a mistake? **Undo** removes the last entry, and the **Game Events** tab lets you fix any event or its time later. To track something else, tap **Add or hide event types**.
+
+The **Analytics** tab shows the game report by period, the scoring report with everyone on the ice for each goal, and player stats for both teams.
+
+You can leave the tracker at any time. The game keeps running in a bar at the bottom of the app, so you can check a practice plan and jump back in.
 
 ### No signal at the rink?
 
 Everything saves on your phone as you go, so tracking never waits on the network. Nothing is lost if you have no signal for the whole game.
 
+## Rosters and Player Names
+
+Your rosters are in the **Teams** tab and under **Settings** → **Rosters**. Pick the jersey numbers, then add names if you like. With names, the number tiles show initials so you tap the right player, and stats and recaps use the names too. Recaps and shared games show a first name and last initial, like "#19 Jianna G".
+
+With Pro, you can give a team a roster. Everyone on the team can then use it when they track a game.
+
 ## Publishing a Game to Your Account
 
-Publishing backs a game up to your Scout Elite account and makes it available on scout-elite.com.
+Publishing backs a game up to your Scout Elite account and opens it on scout-elite.com.
 
-- When you're signed in, a **Ready to publish** card appears in the game. Tap **Publish** to back it up. After that, changes you make keep in sync.
-- With no signal, it waits and publishes when you're back online.
-- If nobody is signed in on the phone, the game publishes once someone signs in.
+- Tap **Publish** in the card at the bottom of the game's **Track** tab. After that, your changes sync by themselves.
+- With no signal, the game waits and publishes when you're back online.
+- Not signed in? The game stays on your phone until you save it to a free account.
 
-Games from the previous version of Scout Elite Live come with you when you update the app.
-
-## {% if site.data.live_app.v21_released %}New in 2.1{% else %}Coming in 2.1{% endif %}
-
-{% if site.data.live_app.v21_released %}These need version 2.1 or later. Update the app if you don't see them.{% else %}Version 2.1 is in review with Apple and Google. These arrive as a free update once it's approved.{% endif %}
-
-### AI game recap
+## AI Game Recap
 
 When you end a game, Scout Elite writes a short recap: who scored, how the lead changed and how the game finished. It's free with a free account.
 
-- Sign in, then end the game. The recap starts by itself, and you get a notification when it's ready.
+- Sign in, then end the game. The recap starts by itself, and it appears at the top of the **Analytics** tab. With notifications on, you hear when it's ready.
 - With no signal, it's written once you're back online.
-- The game needs to run at least 20 minutes and have a goal.
-- If something reads wrong, fix the event or the roster name and use **Rewrite recap**. You get three rewrites a game. **Remove recap** takes it away for everyone.
+- If something reads wrong, fix the event or the roster name and tap **Rewrite recap**. You get three rewrites a game.
+- **Remove recap** takes it away for everyone who can see the game.
 
-### Player names
+**No recap?** The game has to be ended, at least 20 minutes long, and have a goal or shots for both teams. The two teams also need different names. You can get up to five recaps a day.
 
-Add names to a roster and the number tiles show initials, so you tap the right player. Stats and recaps use the names too.
+## Adding Video from Your Phone
 
-### Clips from your phone
+Adding video needs a Solo or Pro plan. Each clip can be up to 90 seconds.
 
-Open the game's **Video** tab, pick videos from your phone and they attach to the game. This needs a Solo or Pro plan. Full-game video uploads from a computer at [scout-elite.com](https://xpress.scout-elite.com).
+- **To a game:** open a finished game's **Video** tab and tap **Attach clips**.
+- **To a clip project:** open the **Video** tab at the bottom of the app and tap **Add clips**.
+- **To your Video Library:** in the same tab, choose **Video Library** and tap **Add videos**.
+- **From your gallery (Android):** share videos to Scout Elite Live.
 
-### Sharing a game with a link
+Full games upload from a computer at [scout-elite.com](https://xpress.scout-elite.com). That's also where you cut a full game into clips.
 
-Tap **Share game**, then **Share a link**. Up to 40 people can open it, each with a free Scout Elite account, and you can turn the link off at any time. Sharing with a team or with specific people needs Pro.
+To rename, share or delete a video you own, or add a short one to a clip project, tap **⋯** next to it.
 
-### Plans in the app
+## Watching Reviews and Clips
 
-You can get Solo or Pro in the app, through the App Store or Google Play. It's the same account and the same plan on scout-elite.com. The app shows the store's price before you buy, and you cancel in the store you bought it from.
+The **Video** tab has your clip projects, reviews and video library, including what your coaches share with you. Tap the full-screen button on the player to watch sideways, and turn the phone upright to go back.
+
+In a clip project, tap **React or reply** under a clip to answer it. Everyone who can see the clip sees the replies.
+
+## Plans, Playbooks, Drills and Reports
+
+The **Library** tab opens your practice plans, playbooks, drills and reports, along with the ones shared with you. In a practice plan you can check off drills as you run them. If the plan is yours, you can also change its title, location, intention and notes.
+
+You make reviews, plans, playbooks and reports on [scout-elite.com](https://xpress.scout-elite.com), and they show up in the app.
+
+## Sharing from the App
+
+- **With a link:** open a published game and tap **Share game**, then **Share a link**. It works on any plan. Up to 40 people can open it, each with a free Scout Elite account, and you can turn it off at any time. Short clips can have a link too, on Solo or Pro.
+- **With people or a team:** needs Pro. Open the item, tap **Share**, then choose a team or enter email addresses.
+- **Teams:** accept invitations in the **Teams** tab. With Pro you can also make a team and invite people there. Manage it on scout-elite.com.
+
+See [Sharing Videos, Clips & Reviews](/help/sharing-content/) for what each plan includes.
 
 ### Reporting and blocking
 
-Open the **⋯** menu on anything shared with you to report it or block the person. Unblock people in **Settings**, under Privacy.
+Open the **⋯** menu on anything shared with you to report it or block the person. Unblock people in **Settings** → **Blocked people**. AI recaps have a **Report this recap** link under them.
 
-## Your Scout Elite Account in the App
+## Plans in the App
 
-Once you're signed in, the app opens what you have on scout-elite.com:
+You can get Solo or Pro in the app, through the App Store or Google Play. It's the same account and the same plan on scout-elite.com. The app shows the store's price, and any free trial you can get, before you buy. You cancel in the store you bought it from. See [Managing Your Subscription](/help/managing-subscription/).
 
-- **Video:** reviews and clip playlists. Turn your phone sideways for full screen.
-- **Library:** practice plans (with drill diagrams and times), playbooks, drills and reports.
-- **Teams:** accept team invitations and keep your rosters with you.
-- **Shared with you:** everything your coaches share with you shows on the home screen.
+Reinstalled the app and your plan is missing? Sign in, then tap **Settings** → **Restore purchases**.
 
-Creating and editing reviews, plans, playbooks and reports happens on [scout-elite.com](https://xpress.scout-elite.com). The app is for tracking games and for using everything at the rink.
+## Notifications
 
-### Notifications
-
-Allow notifications to hear about it when a coach shares something new with you, like a review, a practice plan or a report. You can turn them off in your phone's settings at any time.
+Allow notifications to hear when a coach shares something new with you or your recap is ready. You can turn them off in your phone's settings at any time.
 
 ## Viewing a Published Game on the Web
 
 1. On scout-elite.com, open **Scout Elite Live** in the sidebar.
 2. You'll see every game you've published, plus any shared with you. Click a game to open it.
 3. Each game has four tabs:
-   - **Report:** the game summary with team statistics, the scoring log and player stats.
+   - **Report:** the AI recap, team statistics, the scoring log and player stats.
    - **Analytics:** charts of events over game time, to spot momentum swings and pressure periods.
    - **Log:** every event, filterable. You can fix times and details here too.
    - **Video:** clip projects and reviews linked to this game.
@@ -113,18 +133,15 @@ Every event you track has a time, which saves you a lot of manual work afterward
 
 > **Tip:** Have an assistant or a parent track the game with Scout Elite Live and share it with the coach. The coach gets the stats right away and can turn the events into clips and a game report.
 
-## Sharing a Game
-
-You can share a published game with people or teams from scout-elite.com. See [Sharing Videos, Clips & Reviews](/help/sharing-content/) for how sharing works and what each plan includes.
-
 ## Settings and Your Account
 
 - **Share usage stats:** in Settings. Turn it off to stop sending anonymous usage events.
-- **Delete account:** Profile → **Delete account** in the app, or on [the website](https://xpress.scout-elite.com/account/delete). This deletes your account and its data.
+- **Delete account:** open your profile from Settings and tap **Delete account**, or use [the website](https://xpress.scout-elite.com/account/delete). This deletes your account and its data. If you bought a plan in the app, cancel it in the store first, because deleting your account doesn't stop the store's billing.
 
 <div class="kb-related">
   <h3>Related Articles</h3>
   <ul>
+    <li><a href="/help/managing-subscription/">Managing Your Subscription</a></li>
     <li><a href="/help/game-reports/">Viewing Game Reports & Analytics</a></li>
     <li><a href="/help/creating-clip-projects/">Creating a Clip Project</a></li>
     <li><a href="/help/sharing-content/">Sharing Videos, Clips & Reviews</a></li>

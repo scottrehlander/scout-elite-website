@@ -15,7 +15,7 @@ Practice Planning lets you build a complete, timed practice session in minutes. 
 
 ## Creating a New Practice Plan
 
-1. Click **Plan a Practice** from your home screen, or open **Practice Plans** in the sidebar.
+1. Click **Plan a Practice** from your home screen, or open **Practice Planner** in the sidebar.
 2. Click **+ New Plan**.
 3. Set the basics — date, ice time available, number of skaters, and what you want the practice to accomplish.
 
@@ -42,7 +42,7 @@ Give every item a duration. The running total updates as you go, so your plan st
 
 ## The Drill Library
 
-Open **Drills** in the sidebar to browse the library:
+Open **Drill Library** in the sidebar to browse the library:
 
 - **Community drills** come with rink diagrams, coaching points, and coach ratings. Give a thumbs-up to the ones worth running again.
 - **Your own drills** — build a drill once and reuse it across every plan. Add a category, skills, age level, ice usage, equipment, coaching points, a rink diagram, and an optional video.

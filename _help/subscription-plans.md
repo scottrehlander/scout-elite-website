@@ -6,10 +6,10 @@ permalink: /help/subscription-plans/
 category: billing
 order: 1
 tier: free
-last_updated: 2026-12-24
+last_updated: 2026-12-29
 ---
 
-Scout Elite offers three subscription tiers designed to grow with your needs. Every user starts with full access to browse the app — paid features are unlocked as you upgrade.
+Scout Elite offers three subscription tiers designed to grow with your needs. Every user starts with full access to browse the app, and paid features unlock as you upgrade.
 
 ## Plan Comparison
 
@@ -22,9 +22,13 @@ Scout Elite offers three subscription tiers designed to grow with your needs. Ev
 | Create clips & tag them | — | ✅ | ✅ |
 | Telestration (draw on video) | — | ✅ | ✅ |
 | Create Reviews | — | ✅ | ✅ |
-| Scout Elite Live (personal) | ✅ | ✅ | ✅ |
-{% if site.data.live_app.v21_released %}| AI recap of each tracked game | ✅ | ✅ | ✅ |
-{% endif %}| Tag libraries | — | ✅ | ✅ |
+| Track games with Scout Elite Live | ✅ | ✅ | ✅ |
+| AI recap of each tracked game | ✅ | ✅ | ✅ |
+| AI reports | 3 | Unlimited | Unlimited |
+| Practice plans | 3 | Unlimited | Unlimited |
+| Playbooks | 1 | Unlimited | Unlimited |
+| Add clips from your phone | — | ✅ | ✅ |
+| Tag libraries | — | ✅ | ✅ |
 | Share a tracked game by link | ✅ | ✅ | ✅ |
 | Share a short clip by link | — | ✅ | ✅ |
 | Share with people & teams | — | — | ✅ |
@@ -33,7 +37,7 @@ Scout Elite offers three subscription tiers designed to grow with your needs. Ev
 
 ## Free Trials
 
-Both the Solo and Pro plans include a **14-day free trial**. During the trial you get full access to all features in that tier. If you don't cancel before the trial ends, your subscription will begin automatically.
+Both the Solo and Pro plans include a **14-day free trial** when you subscribe on the website. In the app, any free trial you can get is shown before you buy. During the trial you get full access to all features in that tier. If you don't cancel before the trial ends, your subscription will begin automatically.
 
 > **Tip:** You can try Solo first, and later upgrade to Pro for a separate 14-day trial of the Pro features.
 
@@ -45,19 +49,21 @@ This means you can explore everything before committing to a plan.
 
 ## How to Upgrade
 
-1. Click any locked feature button, or go to **Account** → **Subscription**
+1. Click any locked feature button, or open **Subscription** in the sidebar
 2. Choose your plan (Solo or Pro)
 3. If eligible for a free trial, you'll see the trial option
 4. Complete checkout via Stripe (our secure payment processor)
 5. Your subscription activates immediately
 
-{% if site.data.live_app.v21_released %}## Buying in the App
+## Buying in the App
 
 You can also get Solo or Pro in Scout Elite Live, through the App Store or Google Play. It's the same plan and works on scout-elite.com too. App store prices are a little higher than the prices here, so the website is the cheaper place to subscribe.
 
-{% endif %}## Cancellation
+Making reviews and uploading full games happens on scout-elite.com, best on a computer.
 
-You can cancel anytime from **Account** → **Subscription**. {% if site.data.live_app.v21_released %}If you bought your plan in the app, cancel it in the App Store or Google Play instead. {% endif %}Your access continues until the end of the current billing period. After that, you'll revert to the Starter (free) tier but keep all your data.
+## Cancellation
+
+You can cancel anytime from the **Subscription** page. If you bought your plan in the app, cancel it in the App Store or Google Play instead. Your access continues until the end of the current billing period. After that, you'll revert to the Starter (free) tier but keep all your data.
 
 <div class="kb-related">
   <h3>Related Articles</h3>

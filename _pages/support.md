@@ -1,5 +1,5 @@
 ---
-description: "Get help with Scout Elite — video uploads, clip projects, reviews, playbooks, AI reports, teams, and account setup."
+description: "Get help with Scout Elite: video uploads, clip projects, reviews, playbooks, AI reports, teams, and account setup."
 layout: default
 title: "Scout Elite Support & Help Center"
 permalink: /support/
@@ -178,11 +178,27 @@ redirect_from:
         <div class="faq-grid">
             <div class="faq-item">
                 <h3>How do I get started with Scout Elite?</h3>
-                <p>Getting started is easy! Just <a target="_blank" href="https://xpress.scout-elite.com/">Create Your Account</a> in Scout Elite Xpress and choose one of our cost-effective subscription plans, or download the free <a href="/scout-elite-live/">Scout Elite Live</a> app from the App Store or Google Play.</p>
+                <p>Getting started is easy! Just <a target="_blank" href="https://xpress.scout-elite.com/">Create Your Account</a> (it's free), or download the free <a href="/scout-elite-live/">Scout Elite Live</a> app from the App Store or Google Play.</p>
             </div>
             <div class="faq-item">
                 <h3>Is there a mobile app?</h3>
-                <p>Yes! <a href="/scout-elite-live/">Scout Elite Live</a> is free for iPhone, iPad and Android. Track games live, even with no signal, then open your video reviews, practice plans, playbooks and reports right on your phone. Games you publish from the app also show on the web in <a target="_blank" href="https://xpress.scout-elite.com">Scout Elite</a>. {% if site.data.live_app.v21_released %}Version 2.1 adds a free AI recap of each game and clips from your phone.{% else %}Version 2.1, with a free AI recap of each game, is in review with Apple and Google.{% endif %} See <a href="/help/scout-elite-live-overview/">Using Scout Elite Live</a>.</p>
+                <p>Yes! <a href="/scout-elite-live/">Scout Elite Live</a> is free for iPhone, iPad and Android. Track games live, even with no signal, then open your video reviews, practice plans, playbooks and reports right on your phone. Games you publish from the app also show on the web in <a target="_blank" href="https://xpress.scout-elite.com">Scout Elite</a>. Every game you track can get a free AI recap, and with Solo or Pro you can add clips from your phone. See <a href="/help/scout-elite-live-overview/">Using Scout Elite Live</a>.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Why didn't my game get an AI recap?</h3>
+                <p>End the game first and make sure you're signed in. A recap needs a game of at least 20 minutes, with a goal or shots for both teams. With no signal, it's written once you're back online. See <a href="/help/scout-elite-live-overview/#ai-game-recap">AI Game Recap</a>.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How do I cancel my plan?</h3>
+                <p>Cancel where you bought it. For a plan from the website, open Subscription in your account. For a plan from the app, cancel in the App Store or Google Play. See <a href="/help/managing-subscription/">Managing Your Subscription</a>.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How do I upload video from my phone?</h3>
+                <p>With Solo or Pro, add clips of up to 90 seconds in the Scout Elite Live app. Full games upload from a computer. See <a href="/help/uploading-videos/">How to Upload Videos</a>.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How do I delete my account?</h3>
+                <p>In the app, open your profile from Settings and tap Delete account, or use <a target="_blank" href="https://xpress.scout-elite.com/account/delete">the website</a>. If you bought a plan in the app, cancel it in the store first.</p>
             </div>
             <div class="faq-item">
                 <h3>What kind of support do you offer?</h3>

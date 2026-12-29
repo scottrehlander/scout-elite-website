@@ -1,4 +1,4 @@
-# Scout Elite Live 2.1: the one switch for the app page, the stat tracker blog post, the help article and support.
+# Scout Elite Live 2.1: the switch for the app page, the stat tracker blog post and the home page (the help and support pages no longer use it).
 # false = "Coming in 2.1, in review with Apple and Google". Set to true once 2.1 is live in BOTH stores: the headings
 # change to "New in 2.1" and the app page's carousel uses the 2.1 store screenshots.
 v21_released: true
