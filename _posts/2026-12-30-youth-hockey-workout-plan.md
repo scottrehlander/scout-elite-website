@@ -8,7 +8,7 @@ last_modified_at: 2026-12-30
 categories: [coaching]
 tags: [youth hockey workout, youth hockey workout program pdf, hockey dryland workout, hockey dryland training, off-ice training, hockey strength training, bodyweight workout for hockey players, 12U hockey, player development]
 author: "Coach Scott"
-excerpt: "One double-sided sheet per player. They pick the exercises, plan the week and log eight weeks of it. Two days at home, one at the rink with no weights."
+excerpt: "One double-sided sheet per player. They pick the exercises, build their own days and log eight weeks of it. Two days at home, one at the rink with no weights."
 image:
   path: /img/blog/youth-hockey-workout-plan.jpg
   alt: "A youth hockey strength plan filled in by hand, with a weekly schedule, chosen exercises and reps logged by week"
@@ -56,7 +56,7 @@ permalink: /blog/youth-hockey-workout-plan/
 }
 </script>
 
-This is a free workout plan that players 12U and up fill out themselves. On the front they plan their week, write in their exercises and goals, and log eight weeks of work. On the back is a menu of exercises, easy to hard. It's mostly bodyweight: two days at home, and one at the rink with no weights. Below are videos of the exercises, a way to run rink day with a whole team, and the research behind it.
+This is a free workout plan that players 12U and up fill out themselves. On the front they plan their week, write in any exercises they like, set their own goals and log eight weeks of work. On the back is a menu of ideas, easy to hard. It's mostly bodyweight: two days at home, and one at the rink with no weights. Below are videos of the exercises, a way to run rink day with a whole team, and the research behind it.
 
 <div style="margin: 1.75em 0; text-align: center;">
   <a href="/downloads/youth-hockey-workout-plan.pdf" class="btn btn-primary" style="font-size:1.15em;padding:0.7em 2em;" download>Download the free workout plan (PDF) &darr;</a>
@@ -67,16 +67,19 @@ This is a free workout plan that players 12U and up fill out themselves. On the 
 
 Here's the front, three weeks in, for a made-up 12-year-old.
 
-[![Youth hockey workout plan filled in for a 12-year-old: a weekly schedule, two home days, a rink day and cardio, with reps logged for the first weeks](/img/blog/youth-hockey-workout-plan-example.jpg){: style="max-width:900px; width:100%; display:block; margin:1.5em auto; border:1px solid var(--border-color); border-radius:6px;" }](/img/blog/youth-hockey-workout-plan-example.jpg){: target="_blank" rel="noopener" title="Open full size"}
+[![Youth hockey workout plan filled in for a 12-year-old: a weekly schedule, a leg day, an upper body day, a rink day and cardio, with reps and times logged for the first weeks](/img/blog/youth-hockey-workout-plan-example.jpg){: style="max-width:900px; width:100%; display:block; margin:1.5em auto; border:1px solid var(--border-color); border-radius:6px;" }](/img/blog/youth-hockey-workout-plan-example.jpg){: target="_blank" rel="noopener" title="Open full size"}
 
-- **The three strength days aren't back to back**, and Thursday is completely off.
+- **It's their own split.** This player picked a leg day and an upper body day, with a bit of everything at the rink. Two full-body days would work too.
+- **The three strength days are spread out**, and Thursday is completely off.
 - **It starts small.** One or two sets for the first two weeks, then a third set on some exercises.
 - **Misses get written down too.** 8, 8, 7 is a good log. It shows what to beat next week.
 
 ## Pick Your Exercises (With Videos)
 {: #exercises}
 
-Choose one from each row, and start in the first column. A star (★) means it works at the rink without weights. The rest need a couch, a backpack, a slick floor or a bar.
+Mix any you like, and start with the first column. A star (★) means it works at the rink with nothing but sticks, a bench, a partner or a hockey bag. The rest need a couch, a backpack, a towel or a bar.
+
+There are only a few rules. Over the week, hit legs, push, pull and core, and try to fit in groin. Do jumps first. Rest a day before working the same muscles again.
 
 | Move | 1. Start here | 2. Next | 3. Harder |
 |---|---|---|---|
@@ -85,13 +88,15 @@ Choose one from each row, and start in the first column. A star (★) means it w
 | **Back of legs** | ★ [Glute bridge](https://www.youtube.com/watch?v=naP8k3j5bZ4) (video shows one leg, keep both feet down)<br>★ [Airplane balance](https://ucalgary.ca/shred-injuries/all-sports/ice-hockey/airplane-balance) | ★ [Single-leg bridge](https://www.youtube.com/watch?v=naP8k3j5bZ4)<br>[Towel leg curl](https://www.youtube.com/watch?v=BxzmCc-kY5s) | ★ [Partner lowers (Nordics)](https://ucalgary.ca/shred-injuries/all-sports/ice-hockey/nordic-hamstring) |
 | **Groin** | ★ [Side lunge](https://ucalgary.ca/shred-injuries/all-sports/ice-hockey/lateral-lunge) | ★ [Copenhagen, knee](https://ucalgary.ca/shred-injuries/all-sports/ice-hockey/copenhagen-hip-adduction-knee-supported) | ★ [Copenhagen, foot](https://ucalgary.ca/shred-injuries/all-sports/ice-hockey/copenhagen-hip-adduction-foot-supported) |
 | **Push** | ★ [Incline push-up](https://www.youtube.com/watch?v=DY_Hnz-E0Uo) | ★ [Push-up](https://www.youtube.com/watch?v=CyMwYdWPOe0) | ★ [Close-grip push-up](https://www.youtube.com/watch?v=SN1sOJppNZI)<br>★ [Push-up to pike](https://www.youtube.com/watch?v=Bpq4OdHbhU0) |
-| **Pull** | ★ [IYTW raises](https://ucalgary.ca/shred-injuries/all-sports/ice-hockey/iytw) | ★ [Towel row hold](https://www.youtube.com/watch?v=-jxto0EJnps) | [Pull-up](https://www.youtube.com/watch?v=JohE5vaABxg) or [chin-up](https://www.youtube.com/watch?v=hrfrGMICNwU) |
+| **Pull** | ★ [IYTW raises](https://ucalgary.ca/shred-injuries/all-sports/ice-hockey/iytw)<br>★ [Superman pull](https://www.youtube.com/watch?v=0rVIf0RpZcA) | ★ [Partner stick row](https://www.youtube.com/watch?v=u8ibeRaphoY)<br>[Towel row hold](https://www.youtube.com/watch?v=-jxto0EJnps) | ★ [Hockey bag row](https://www.youtube.com/watch?v=TbcCeguuv_4) (or a backpack)<br>[Pull-up](https://www.youtube.com/watch?v=JohE5vaABxg) or [chin-up](https://www.youtube.com/watch?v=hrfrGMICNwU) |
 | **Core** | ★ [Front plank](https://ucalgary.ca/shred-injuries/all-sports/ice-hockey/front-plank)<br>★ [Bird dog](https://www.youtube.com/watch?v=PRHe4e8pCts) | ★ [Side plank](https://www.youtube.com/watch?v=KCMHXrVNjAk) | ★ [Plank shoulder taps](https://www.youtube.com/watch?v=LhxQUx7GuNo)<br>★ [Stick wrestle](https://ucalgary.ca/shred-injuries/all-sports/ice-hockey/partner-stick-wrestle-2-legs) |
 {: .workout-menu}
 
-Most of these come from two places: USA Hockey's Training @ Home plans<sup><a href="#source-1">[1]</a></sup> and the ice hockey warm-up built by the University of Calgary with Université Laval and Hockey Alberta.<sup><a href="#source-2">[2]</a></sup> The YouTube links are the videos USA Hockey's plans point to, except pogo hops, which is a short tutorial from Runna, a running coaching app. The Calgary pages also list common mistakes and what to say to fix them. We sorted the exercises into easy, next and harder.
+Most of these come from two places: USA Hockey's Training @ Home plans<sup><a href="#source-1">[1]</a></sup> and the ice hockey warm-up built by the University of Calgary with Université Laval and Hockey Alberta.<sup><a href="#source-2">[2]</a></sup> Most of the YouTube links are USA Hockey's own videos or ones its plans point to. The other three are pogo hops (Runna), the superman pull (Live Lean TV) and the bag row (Deep Well Athletics). The Calgary pages also list common mistakes and what to say to fix them. We sorted the exercises into easy, next and harder.
 
 **Reps or time?** Players write their own goal on the front, whichever suits the exercise. Holds like planks work best timed, and squats and push-ups can go either way. If they're not sure, start with 8 reps or 20 seconds, and 5 for jumps. Keep partner lowers to just a few.
+
+**No pull-up bar?** Pulling is the hardest thing to train with just your body. The stick row and bag row fix that. In the stick row, two players sit feet to feet, hold two sticks between them, and one pulls while the other resists. For the bag row, take some gear out if it's too heavy to keep a flat back.
 
 **When to move up:** hit your goal on every set, with good form, two weeks in a row. Then add a little, or move one box to the right. The starting numbers and this rule are our rules of thumb, not published ones. If an exercise falls apart, move left.
 
@@ -105,7 +110,7 @@ That's where your notes from games help. Here's part of a player report made in 
 
 [![Part of a Scout Elite player report: strengths, one area of focus on left pivots after getting beat wide twice, and a home drill](/img/blog/youth-hockey-workout-plan-report.jpg){: style="max-width:640px; width:100%; display:block; margin:1.5em auto; border-radius:8px;" }](/img/blog/youth-hockey-workout-plan-report.jpg){: target="_blank" rel="noopener" title="Open full size"}
 
-The drill is one we typed in ourselves after not liking the assistant's first idea, so check what it suggests. From there, Riley might pick skater jumps for the jump row and side lunges for the groin row. The report gives the player a reason, and the sheet gives them a plan.
+The drill is one we typed in ourselves after not liking the assistant's first idea, so check what it suggests. From there, Riley might build a leg day around skater jumps and side lunges. The report gives the player a reason, and the sheet gives them a plan.
 
 <div style="margin: 1.5em 0; text-align: center;">
 {% include xpress-cta.html placement="blog-workout-report" text="Find Your Player's Focus &rarr; No Signup" style="font-size:1.1em;padding:0.7em 1.8em;" %}
@@ -114,34 +119,38 @@ The drill is one we typed in ourselves after not liking the assistant's first id
 
 ## How to Run Rink Day With a Team
 
-USA Hockey's 12U overview suggests 45 minutes of off-ice work before practice, twice a week.<sup><a href="#source-4">[4]</a></sup> This takes about 20, once. You need an open space of around 40 by 20 feet, a bench, and a few towels and sticks.
+USA Hockey's 12U overview suggests 45 minutes of off-ice work before practice, twice a week.<sup><a href="#source-4">[4]</a></sup> This takes about 20, once. You need an open space of around 40 by 20 feet, a bench, and the sticks and bags they already brought.
 
-<svg viewBox="0 0 800 400" role="img" aria-label="Rink day layout for a 40 by 20 foot space: a jump lane along one long side and four stations for legs, groin, push and core" style="width:100%;max-width:680px;display:block;margin:1.5em auto;font-family:inherit">
+<svg viewBox="0 0 800 400" role="img" aria-label="Rink day layout for a 40 by 20 foot space: a jump lane along one long side and four stations for legs, groin, push or pull, and core" style="width:100%;max-width:680px;display:block;margin:1.5em auto;font-family:inherit">
 <rect x="2" y="2" width="796" height="396" rx="10" fill="none" stroke="#6b7280" stroke-width="3"/>
 <rect x="14" y="14" width="772" height="104" rx="8" fill="#007acc" fill-opacity=".22" stroke="#007acc" stroke-width="2"/>
 <g fill="none" stroke="#6b7280" stroke-width="2"><rect x="14" y="132" width="184" height="254" rx="8"/><rect x="210" y="132" width="184" height="254" rx="8"/><rect x="406" y="132" width="184" height="254" rx="8"/><rect x="602" y="132" width="184" height="254" rx="8"/></g>
-<g fill="currentColor" text-anchor="middle"><g font-size="30" font-weight="800"><text x="400" y="62">1. Jump lane</text><text x="106" y="240">2. Legs</text><text x="302" y="240">3. Groin</text><text x="498" y="240">4. Push</text><text x="694" y="240">5. Core</text></g>
-<g font-size="20"><text x="400" y="94">Use the full 40 feet, leave room to stop</text><text x="106" y="272">split squat</text><text x="302" y="272">bench or partner</text><text x="498" y="272">or towel rows</text><text x="694" y="272">stick wrestle</text></g></g>
+<g fill="currentColor" text-anchor="middle"><g font-size="30" font-weight="800"><text x="400" y="62">1. Jump lane</text><text x="106" y="240">2. Legs</text><text x="302" y="240">3. Groin</text><text x="498" y="240">4. Push/pull</text><text x="694" y="240">5. Core</text></g>
+<g font-size="20"><text x="400" y="94">Use the full 40 feet, leave room to stop</text><text x="106" y="272">split squat</text><text x="302" y="272">bench or partner</text><text x="498" y="272">push-ups, rows</text><text x="694" y="272">stick wrestle</text></g></g>
 </svg>
 
 1. **Warm up for five minutes.** Jog, high knees, leg swings, walking lunges.
-2. **Split into five groups of about three**, one per station. Players do the exercise on their own sheet, so one can be on incline push-ups while another does the harder version.
+2. **Split into five groups of about three**, one per station. Players do the exercise on their own sheet, so one can be on incline push-ups while another does bag rows. If a player's rink day skips a station, they can pick a ★ exercise for it.
 3. **Work for 45 seconds, then take 30 to switch.** Switch sides halfway on anything done one side at a time. Two trips around takes about 13 minutes.
 4. **Write it down.** Leave a few minutes for the sheets, or they won't get filled in.
 
-**Bring a second adult.** The American Academy of Pediatrics (AAP) describes a well-supervised program as no more than 10 players per coach.<sup><a href="#source-5">[5]</a></sup> And pair players of similar size for stick wrestling and Copenhagens.
+**Bring a second adult.** The American Academy of Pediatrics (AAP) describes a well-supervised program as no more than 10 players per coach.<sup><a href="#source-5">[5]</a></sup> And pair players of similar size for stick wrestling, stick rows and Copenhagens.
 
 ## Why the Plan Looks Like This
 
-### Two or three days, never back to back
+### Two or three days, spread out
 
 The 2014 International Consensus on youth resistance training, endorsed by the AAP, recommends two to three sessions a week on non-consecutive days. Beginners start with one or two sets, then build to two to four sets of 6 to 12 reps once their form is solid.<sup><a href="#source-6">[6]</a></sup> The AAP's guide for parents is close: 20 to 30 minutes, two or three times a week, two or three sets of 8 to 15, for at least eight weeks.<sup><a href="#source-5">[5]</a></sup> That's why the log has eight columns.
 
+### A leg day and an upper body day is fine
+
+A 2024 review of 14 studies compared splitting up body parts with training the whole body each time. Strength and muscle gains were about the same when the total work was equal.<sup><a href="#source-16">[16]</a></sup> Those were adults, but it's a good reason to let players choose. With a rink day that covers everything, legs and upper body each still get worked about twice a week.
+
 ### Jumps come first
 
-A review of school programs for teenage boys found that jump training clearly improved muscular fitness. The bodyweight-only programs improved it too, but not by enough to rule out chance.<sup><a href="#source-7">[7]</a></sup> So every day on the sheet opens with a jump, while legs are fresh.
+A review of school programs for teenage boys found that jump training clearly improved muscular fitness. The bodyweight-only programs improved it too, but not by enough to rule out chance.<sup><a href="#source-7">[7]</a></sup> So jumps get their own row on the menu, and we suggest doing them first, while legs are fresh.
 
-### Groin gets its own row
+### Groin gets its own row on the menu
 
 Groin strains are among the most common injuries in hockey. In one NHL team, players with weak groin muscles did six weeks of strengthening. The team went from 11 groin strains over the two seasons before to three over the two seasons after.<sup><a href="#source-8">[8]</a></sup> That was a single team of adult pros, with no comparison group.
 
@@ -190,7 +199,7 @@ If you're a parent, it works for you too. Write a few notes after a weekend of g
 
 ## Sources
 
-For sources 3, 7, 8, 9, 11 and 14, we worked from the published abstract rather than the full paper. This is general information, not medical advice.
+For sources 3, 7, 8, 9, 11, 14 and 16, we worked from the published abstract rather than the full paper. This is general information, not medical advice.
 
 1. {: #source-1} USA Hockey, *Training @ Home*, ages 13-14. [PDF](https://cdn4.sportngin.com/attachments/document/f3e8-2152625/Training-at-Home_13-14_FINAL.pdf). More on its [dryland training page](https://www.usahockey.com/dryland).
 2. {: #source-2} University of Calgary, *SHRED injuries Ice Hockey Neuromuscular Training Warm-Up Program*. Its effect on injuries in youth hockey is still being studied. [Website](https://ucalgary.ca/shred-injuries/all-sports/ice-hockey)
@@ -207,3 +216,4 @@ For sources 3, 7, 8, 9, 11 and 14, we worked from the published abstract rather 
 13. {: #source-13} Bieniec, A. and Grabara, M., "Does Functional Strength Training Program Improve Ice Speed and Agility in Young Elite Ice Hockey Players?" *Frontiers in Physiology* 16: 1448495, 2025. [Article](https://doi.org/10.3389/fphys.2025.1448495)
 14. {: #source-14} Koźlenia, D., Popowczak, M., Szafraniec, R., Alvarez, C. and Domaradzki, J., "Changes in Muscle Mass and Strength in Adolescents Following High-Intensity Functional Training with Bodyweight Resistance Exercises in Physical Education Lessons," *Journal of Clinical Medicine* 13(12): 3400, 2024. [Article](https://doi.org/10.3390/jcm13123400)
 15. {: #source-15} American Academy of Pediatrics, "American Academy of Pediatrics Provides Guidance on Resistance Training for Children," HealthyChildren.org, May 26, 2020. [Article](https://www.healthychildren.org/English/news/Pages/Guidance-on-Resistance-Training-for-Children.aspx)
+16. {: #source-16} Ramos-Campo, D. J., Benito-Peinado, P. J., Andreu-Caravaca, L., Rojo-Tirado, M. A. and Rubio-Arias, J. Á., "Efficacy of Split Versus Full-Body Resistance Training on Strength and Muscle Growth: A Systematic Review With Meta-Analysis," *Journal of Strength and Conditioning Research* 38(7): 1330-1340, 2024. [Article](https://doi.org/10.1519/JSC.0000000000004774)
