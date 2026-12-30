@@ -3,6 +3,7 @@
 //   node "Reference Material/Blog/tryout-evaluation-sheet/make-template.mjs"
 // Uses the sibling scout-elite checkout's Playwright. PNGs land in ./out, or $OUT_DIR (build intermediates, don't commit them:
 // convert them to img/blog/*.jpg with jimp, per .github/agents.md).
+// Pages 1-3 are landscape. Name and Current team sit left of the number so that strip can be folded back while scoring.
 // The skills and game sheets follow the sample forms in Hockey Alberta's 2025 Player Evaluation & Selection Resource Guide.
 import { chromium } from "file:///home/n8n/workp/scout-elite/node_modules/playwright/index.mjs";
 import { fileURLToPath } from "node:url";
@@ -14,9 +15,18 @@ const root = path.resolve(here, "../../..");
 const out = process.env.OUT_DIR || path.join(here, "out");
 fs.mkdirSync(out, { recursive: true });
 
-const GOALIES = 4, SKATERS = 24, COMPARE = 24;
+const GOALIES = 4, SKATERS = 20, GAME = 24, COMPARE = 24;
 
-// Made-up tryout. Numbers only, like the sheet asks.
+// Made-up tryout: made-up players and teams, by number.
+const WHO = {
+  31: ["Owen Marsh", "Comets 12A"], 1: ["Tessa Boyd", "Comets 12B"], 35: ["Eli Novak", "Badgers 12B"],
+  4: ["Cam Whitlock", "Comets 12A"], 7: ["Jace Dolan", "Badgers 12A"], 9: ["Nora Finch", "Comets 12B"],
+  11: ["Theo Lang", "Otters 10A"], 14: ["Riley Parker", "Comets 12B"], 16: ["Max Ferris", "Badgers 12A"],
+  18: ["Ava Kessler", "Otters 12A"], 22: ["Ben Tully", "Otters 12B"], 27: ["Luke Hadley", "Badgers 12B"],
+  2: ["Sam Orr", "Comets 12A"], 5: ["Will Pruitt", "Badgers 12B"], 8: ["Dani Reyes", "Badgers 12A"],
+  10: ["Cole Vance", "Otters 12A"], 13: ["Jamie Stroud", "Comets 12B"], 17: ["Micah Bell", "Otters 10A"],
+  19: ["Grant Ives", "Comets 12A"], 21: ["Elsie Moran", "Badgers 12B"], 24: ["Finn Decker", "Otters 12A"],
+};
 const FILL = {
   meta: ["12U, Group A", "Skills 1", "Mar 9", "Coach 1"],
   goalies: [
@@ -38,14 +48,15 @@ const FILL = {
     ["5", "B", "D", 2, 3, 2, 3, 3, 3, ""],
     ["8", "B", "F", 4, 4, 5, 4, 4, 5, "Beats people inside"],
     ["10", "B", "F", 3, 1, 4, 3, 2, 2, "Doesn't look up to pass"],
-    ["13", "B", "F", 3, 3, 3, 3, 3, 3, "Didn't notice. Watch next"],
+    ["13", "B", "F", 3, 3, 3, 3, 3, 3, "Couldn't tell you one thing"],
     ["17", "B", "F", 2, 3, 3, 1, 5, 3, ""],
     ["19", "B", "D", 4, 3, 3, 4, 1, 3, "Skips the battle drill"],
     ["21", "B", "F", 3, 4, 3, 2, 4, 3, ""],
     ["24", "B", "F", 4, 2, 3, 3, 3, 3, ""],
   ],
-  again: ["13, 5, 27: couldn't tell you one thing", "19: tired, or avoiding contact?"],
+  again: ["13", "5", "27", "19"],
 };
+const who = (data, again) => data?.map((v) => [...WHO[v[0]], ...v, ...(again ? [again.includes(v[0]) ? "x" : ""] : [])]);
 const FILLG = {
   meta: ["12U, White v Blue", "Game 1", "Mar 11", "Coach 1"],
   rows: [
@@ -83,37 +94,37 @@ const row = (v, n) => `<tr>${Array.from({ length: n }, (_, i) => `<td>${ink(v?.[
 const rows = (data, count, n) => Array.from({ length: count }, (_, i) => row(data?.[i], n)).join("");
 const th = (a) => `<tr>${a.map((x) => `<th>${x}</th>`).join("")}</tr>`;
 const scale = `<div class="scale">${[[5, "Outstanding"], [4, "Above average"], [3, "Average"], [2, "Below average"], [1, "Weakest here"]].map(([n, t]) => `<span><b>${n}</b>${t}</span>`).join("")}</div>`;
+const FOLD = "Fold back at the dashed line to score by number only.";
 const HA = "Layout based on Hockey Alberta's 2025 sample forms.";
 
-const skills = (f) => `<section class="page">
+const skills = (f) => `<section class="page land">
 ${head("Skills Session Sheet", "One sheet per evaluator, per session")}
 ${meta(["Group", "Session", "Date", "Evaluator"], f?.meta)}
 ${scale}
-<p class="hint"><b>Compare players within this session, and use the whole range.</b> Whole numbers only. Leave a box blank if you didn't see it. Notes matter most for the close calls.</p>
-<table class="grp"><tr class="g"><th>Goalie</th><th>Color</th><th></th><th>Skate</th><th>Position</th><th>Track</th><th>Sense</th><th>Compete</th><th>Overall</th><th>What I saw</th></tr>
-${rows(f?.goalies, GOALIES, 10)}
-${th(["No.", "Color", "Pos", "Skate", "Pass", "Puck", "Shoot", "Compete", "Overall", "What I saw"])}
-${rows(f?.skaters, SKATERS, 10)}</table>
-<div class="box"><label>Look again next session (close calls, or players I barely noticed)</label>${lines(f?.again, 2)}</div>
+<p class="hint"><b>Compare players within this session, and use the whole range.</b> Leave a box blank if you didn't see it. Check <b>See again</b> for close calls. ${FOLD}</p>
+<table class="grp">${th(["Goalie name", "Current team", "No.", "Color", "", "Skate", "Position", "Track", "Sense", "Compete", "Overall", "What I saw", "See again"])}
+${rows(who(f?.goalies, f?.again), GOALIES, 13)}
+${th(["Skater name", "Current team", "No.", "Color", "Pos", "Skate", "Pass", "Puck", "Shoot", "Compete", "Overall", "What I saw", "See again"])}
+${rows(who(f?.skaters, f?.again), SKATERS, 13)}</table>
 ${foot(1, HA)}</section>`;
 
-const game = (f) => `<section class="page">
+const game = (f) => `<section class="page land">
 ${head("Game Sheet", "Scrimmage or small-area games")}
 ${meta(["Group", "Session", "Date", "Evaluator"], f?.meta)}
 ${scale}
-<p class="hint"><b>One score, two notes.</b> Watch the players, not the game. Spend part of every period watching only what happens away from the puck.</p>
-<table class="gm">${th(["No.", "Color", "Pos", "Overall", "With the puck", "Away from the puck"])}
-${rows(f?.rows, 26, 6)}</table>
+<p class="hint"><b>One score, two notes.</b> Watch the players, not the game. Spend part of every period watching only what happens away from the puck. ${FOLD}</p>
+<table class="gm">${th(["Player name", "Current team", "No.", "Color", "Pos", "Overall", "With the puck", "Away from the puck"])}
+${rows(who(f?.rows), GAME, 8)}</table>
 ${foot(2, HA)}</section>`;
 
-const compare = `<section class="page">
+const compare = `<section class="page land">
 ${head("Compare and Decide", "Fill in after everyone has scored alone")}
 ${meta(["Group", "Coach A", "Coach B", "Coach C"])}
 <p class="hint"><b>Copy each evaluator's Overall score, then talk about the gaps before the averages.</b> Where two coaches are 2 or more apart, each reads out what they saw.</p>
-<table class="cmp"><tr><th rowspan="2">No.</th><th rowspan="2">Pos</th><th colspan="3">Skills session</th><th colspan="3">Game session</th><th rowspan="2">Biggest gap</th><th rowspan="2">Decision</th><th rowspan="2">Reason, in one line</th></tr>
+<table class="cmp"><tr><th rowspan="2">Player name</th><th rowspan="2">Current team</th><th rowspan="2">No.</th><th rowspan="2">Pos</th><th colspan="3">Skills session</th><th colspan="3">Game session</th><th rowspan="2">Biggest gap</th><th rowspan="2">Decision</th><th rowspan="2">Reason, in one line</th></tr>
 <tr><th>A</th><th>B</th><th>C</th><th>A</th><th>B</th><th>C</th></tr>
-${rows(null, COMPARE, 11)}</table>
-<div class="box"><label>Before you decide</label><p class="chk">&#9744; Has everyone been seen at least twice?&nbsp;&nbsp; &#9744; Who can none of us describe? See them again.<br>&#9744; Are we picking size or birth month instead of skill?&nbsp;&nbsp; &#9744; Are we scoring this tryout, or last season?</p></div>
+${rows(null, COMPARE, 13)}</table>
+<p class="chk"><b>Before you decide:</b>&nbsp; &#9744; Everyone seen at least twice?&nbsp; &#9744; Anyone none of us can describe?&nbsp; &#9744; Picking size or birth month over skill?&nbsp; &#9744; Scoring this tryout, or last season's team?</p>
 ${foot(3)}</section>`;
 
 const self = `<section class="page kid">
@@ -130,9 +141,10 @@ ${["Skating", "Handling the puck", "Passing", "Shooting", "Winning battles", "Kn
 ${foot(4)}</section>`;
 
 const css = `
-@page{size:Letter;margin:.45in .5in}*{box-sizing:border-box}
+@page{size:8.5in 11in;margin:.45in .5in}@page land{size:11in 8.5in;margin:.35in .4in}*{box-sizing:border-box}
 body{font-family:Inter,"Inter Variable",Arial,sans-serif;color:#111;margin:0;font-size:9.5pt}
 .page{width:7.5in;height:10.05in;break-after:page;display:flex;flex-direction:column;background:#fff}.page:last-child{break-after:auto}
+.land{page:land;width:10.2in;height:7.78in}.land header{margin-bottom:4px;padding-bottom:2px}.land .meta{margin-bottom:4px}.land .field{height:28px}.land .scale{margin:1px 0 3px;padding:0 10px}.land .hint{margin:0 0 4px}
 header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid #111;padding-bottom:4px;margin-bottom:6px}
 h1{font-size:18pt;font-weight:900;font-style:italic;margin:0;text-transform:uppercase;letter-spacing:-.01em}
 .brand{font-size:8pt;color:#555;text-align:right;line-height:1.3}.brand b{color:#007acc}
@@ -145,15 +157,19 @@ label{font-size:6.8pt;font-weight:700;text-transform:uppercase;letter-spacing:.0
 table{width:100%;border-collapse:collapse}th{font-size:6.4pt;text-transform:uppercase;letter-spacing:.03em;color:#fff;background:#111;padding:3px 2px;border:1px solid #111}
 td{border:1px solid #aaa;padding:0 4px}
 .grp,.gm,.cmp{table-layout:fixed}.grp td,.gm td,.cmp td{text-align:center;white-space:nowrap;overflow:hidden}
-.grp td{height:.257in}.gm td{height:.313in}.cmp td{height:.3in}
-.grp tr:first-child th:nth-child(1){width:7%}.grp tr:first-child th:nth-child(2){width:6.5%}.grp tr:first-child th:nth-child(3){width:5%}.grp tr:first-child th:nth-child(n+4):nth-child(-n+9){width:8.2%}
-.grp td:last-child,.gm td:nth-child(n+5){text-align:left}.grp td:nth-child(9),.gm td:nth-child(4){background:#eef3f8}
-.gm th:nth-child(1){width:7%}.gm th:nth-child(2){width:7%}.gm th:nth-child(3){width:6%}.gm th:nth-child(4){width:9%}
-.cmp tr:first-child th:nth-child(1){width:7%}.cmp tr:first-child th:nth-child(2){width:6%}.cmp tr:first-child th:nth-child(3),.cmp tr:first-child th:nth-child(4){width:16.5%}.cmp tr:first-child th:nth-child(5){width:8.5%}.cmp tr:first-child th:nth-child(6){width:12%}
+.grp td{height:.243in}.gm td{height:.257in}.cmp td{height:.253in}.land .ink{font-size:12pt}
+.land th:nth-child(1){width:1.45in}.land th:nth-child(2){width:1.05in}.land tr:first-child th:nth-child(3){width:.45in}
+.grp td:nth-child(-n+2),.gm td:nth-child(-n+2),.cmp td:nth-child(-n+2),.grp td:nth-child(12),.gm td:nth-child(n+7),.cmp td:last-child{text-align:left}
+.grp td:nth-child(2),.gm td:nth-child(2){border-right:2px dashed #555}.land td:nth-child(3){font-weight:700}
+.grp td:nth-child(11),.gm td:nth-child(6){background:#eef3f8}
+.grp tr:first-child th:nth-child(4),.gm th:nth-child(4){width:.5in}.grp tr:first-child th:nth-child(5),.gm th:nth-child(5){width:.4in}
+.grp tr:first-child th:nth-child(n+6):nth-child(-n+11){width:.6in}.grp tr:first-child th:nth-child(13){width:.5in}.gm th:nth-child(6){width:.65in}
+.cmp tr:first-child th:nth-child(4){width:.4in}.cmp tr:first-child th:nth-child(5),.cmp tr:first-child th:nth-child(6){width:1.4in}.cmp tr:first-child th:nth-child(7){width:.65in}.cmp tr:first-child th:nth-child(8){width:1in}
+.cmp tr:nth-child(2) th{width:auto}
 .box{border:1px solid #999;border-radius:4px;padding:5px 7px;margin-top:7px}
 .ln{border-bottom:1px solid #ccc;height:21px;display:flex;align-items:flex-end}.ln:last-child{border-bottom:0}
 .hint{font-size:8pt;color:#333;margin:1px 0 6px;line-height:1.4}
-.chk{font-size:8pt;margin:4px 0 0;line-height:1.7}
+.chk{font-size:8pt;margin:5px 0 0}
 .big{font-size:11pt;font-weight:600;margin:4px 0 8px}.q{margin:0 0 8px}.q label{font-size:8.6pt;text-transform:none;letter-spacing:0;color:#111}
 .kid .ln{height:31px}.me{margin-bottom:8px}.me th{padding:4px 6px}.me th:first-child{text-align:left}.me td{font-size:9.5pt;height:.31in;padding:3px 6px}.me td+td{text-align:center;font-size:13pt;width:19%}
 footer{margin-top:auto;font-size:6.8pt;color:#666;display:flex;justify-content:space-between;padding-top:4px}
@@ -161,7 +177,7 @@ footer{margin-top:auto;font-size:6.8pt;color:#666;display:flex;justify-content:s
 const doc = (b) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Hockey Tryout Evaluation Sheet</title><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=block" rel="stylesheet"><style>${css}</style></head><body>${b}</body></html>`;
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 816, height: 1056 }, deviceScaleFactor: 2 });
+const page = await browser.newPage({ viewport: { width: 1056, height: 1056 }, deviceScaleFactor: 2 });
 const shoot = async (names) => {
   await page.evaluate(() => document.fonts.ready);
   let i = 0;
@@ -173,7 +189,7 @@ const shoot = async (names) => {
 };
 await page.setContent(doc(skills() + game() + compare + self));
 await shoot(["page-1", "page-2", "page-3", "page-4"]);
-await page.pdf({ path: path.join(root, "downloads/hockey-tryout-evaluation-sheet.pdf"), format: "Letter", printBackground: true, preferCSSPageSize: true });
+await page.pdf({ path: path.join(root, "downloads/hockey-tryout-evaluation-sheet.pdf"), printBackground: true, preferCSSPageSize: true });
 await page.setContent(doc(skills(FILL) + game(FILLG)));
 await shoot(["filled", "filled-game"]);
 await browser.close();

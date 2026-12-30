@@ -8,7 +8,7 @@ const img = `data:image/png;base64,${fs.readFileSync(path.join(out, "filled.png"
 const html = `<!doctype html><meta charset="utf-8"><style>
 html,body{margin:0;width:1600px;height:840px;overflow:hidden;font-family:"Inter Variable",Inter,sans-serif;background:radial-gradient(ellipse 90% 90% at 75% 40%,#1a2b40,#0f1a28 48%,#0a1018)}
 svg{position:absolute;inset:0}
-.sheet{position:absolute;left:905px;top:-70px;width:760px;background:#fff;padding:26px;transform:rotate(5deg);box-shadow:0 40px 90px rgba(0,0,0,.65);filter:brightness(.88)}
+.sheet{position:absolute;left:890px;top:20px;width:1080px;background:#fff;padding:26px;transform:rotate(5deg);box-shadow:0 40px 90px rgba(0,0,0,.65);filter:brightness(.88)}
 .sheet img{width:100%;display:block}
 .shade{position:absolute;inset:0;background:linear-gradient(90deg,#0a1018 45%,rgba(10,16,24,.75) 56%,rgba(10,16,24,0) 72%)}
 .l{position:absolute;left:88px;top:158px;width:880px}

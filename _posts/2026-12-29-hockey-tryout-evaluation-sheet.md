@@ -8,10 +8,10 @@ last_modified_at: 2026-12-29
 categories: [coaching]
 tags: [hockey tryout evaluation sheet, hockey tryout evaluation form, hockey player evaluation form, hockey evaluation template, hockey tryout evaluation pdf, goalie evaluation, hockey tryouts, youth hockey tryouts, player development, hockey player report]
 author: "Coach Scott"
-excerpt: "One page scores the whole group: 24 skaters and 4 goalies. Plus a game sheet, a page for comparing notes, a filled-in example, and the research on where tryouts go wrong."
+excerpt: "One page scores the whole group: 20 skaters and 4 goalies. Plus a game sheet, a page for comparing notes, a filled-in example, and the research on where tryouts go wrong."
 image:
   path: /img/blog/hockey-tryout-evaluation-sheet.jpg
-  alt: "A hockey tryout evaluation sheet filled in by hand, with scores and short notes for a whole group of players by number"
+  alt: "A hockey tryout evaluation sheet filled in by hand, with names, current teams, scores and short notes for a whole group of players"
 permalink: /blog/hockey-tryout-evaluation-sheet/
 ---
 
@@ -25,7 +25,7 @@ permalink: /blog/hockey-tryout-evaluation-sheet/
       "name": "What should a hockey tryout evaluation sheet include?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Player number, jersey color and position, a few skill scores, an overall score, and room for a short note. Hockey Alberta's 2025 sample skills form scores skaters on skating, passing, puck skills, shooting and battle/compete, and goalies on skating, positioning, puck tracking, goaltender sense and battle/compete. Its game form uses one overall ranking plus comments."
+        "text": "Player name, number, jersey color and position, a few skill scores, an overall score, and room for a short note. Hockey Alberta's 2025 sample skills form scores skaters on skating, passing, puck skills, shooting and battle/compete, and goalies on skating, positioning, puck tracking, goaltender sense and battle/compete. Its game form uses one overall ranking plus comments."
       }
     },
     {
@@ -56,30 +56,30 @@ permalink: /blog/hockey-tryout-evaluation-sheet/
 }
 </script>
 
-This is a free tryout evaluation sheet that scores a whole group on one page: 24 skaters and 4 goalies, by number, with room for a quick note on each. It comes with a game sheet, a page for comparing scores with your other coaches, and a page your players can fill out later. Below the download you'll find a filled-in example, and what the research says about scoring a tryout fairly.
+This is a free tryout evaluation sheet that scores a whole group on one page: 20 skaters and 4 goalies, with room for each player's name, current team, scores and a quick note. It comes with a game sheet, a page for comparing scores with your other coaches, and a page your players can fill out later. Below the download you'll find a filled-in example, and what the research says about scoring a tryout fairly.
 
 <div style="margin: 1.75em 0; text-align: center;">
   <a href="/downloads/hockey-tryout-evaluation-sheet.pdf" class="btn btn-primary" style="font-size:1.15em;padding:0.7em 2em;" download>Download the free tryout sheet (PDF) &darr;</a>
-  <p style="margin:0.6em 0 0;color:var(--text-secondary);font-size:0.9em;">Four pages, US Letter, prints cleanly in black and white. No email needed.</p>
+  <p style="margin:0.6em 0 0;color:var(--text-secondary);font-size:0.9em;">Four pages, US Letter. The three scoring pages are landscape. No email needed.</p>
 </div>
 
 ## A Filled-In Example
 
-Here's one evaluator's sheet from a made-up 12U skills session.
+Here's one evaluator's sheet from a made-up 12U skills session. The players and teams are made up too.
 
-[![Hockey tryout evaluation sheet filled in for a 12U group: three goalies and 18 skaters by number, scored 1 to 5 on five skills plus an overall score, with short notes beside some players](/img/blog/hockey-tryout-evaluation-sheet-example.jpg){: style="max-width:680px; width:100%; display:block; margin:1.5em auto; border:1px solid var(--border-color); border-radius:6px;" }](/img/blog/hockey-tryout-evaluation-sheet-example.jpg){: target="_blank" rel="noopener" title="Open full size"}
+[![Hockey tryout evaluation sheet filled in for a 12U group: three goalies and 18 skaters with names and current teams, scored 1 to 5 on five skills plus an overall score, with short notes beside some players](/img/blog/hockey-tryout-evaluation-sheet-example.jpg){: style="max-width:900px; width:100%; display:block; margin:1.5em auto; border:1px solid var(--border-color); border-radius:6px;" }](/img/blog/hockey-tryout-evaluation-sheet-example.jpg){: target="_blank" rel="noopener" title="Open full size"}
 
 A few things to notice:
 
 - **The scores use the whole range.** Somebody is a 5 and somebody is a 1. A page full of 3s can't help you pick a team.
 - **Not everyone has a note.** You won't have time. Write one when a player surprises you or the call is close.
-- **The bottom box is the plan for next time.** This evaluator couldn't say one thing about 5, 13 or 27, so that's who to watch first in the scrimmage.
+- **"See again" is the plan for next time.** This evaluator had nothing to say about 5, 13 or 27, so they get watched first in the scrimmage. Number 19 is there because one skipped drill isn't enough to go on.
 
 It paid off. In the scrimmage, number 5 went from a 3 to a 4: "Simple first pass, all day. Never out of position."
 
 ### One Line of Notes, Turned Into Feedback
 
-The sheet picks the team. The notes column can do one more job: give a player something to work on. Take number 14, Riley Parker (also made up). After the skills session and a scrimmage, the notes say:
+The sheet picks the team. The notes column can do one more job: give a player something to work on. Take number 14, Riley Parker. After the skills session and a scrimmage, the notes say:
 
 - **Skills session:** Slow pivot L. 1st pass on tape.
 - **Game:** Wins corners, body position. Right side of puck. Beat wide x2.
@@ -97,7 +97,7 @@ We typed those notes into Scout Elite and asked for a player report. After one r
 
 ## What's on Each Page
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1em;margin:1.5em 0;">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1em;align-items:start;margin:1.5em 0;">
   <a href="/img/blog/hockey-tryout-evaluation-sheet-game.jpg" target="_blank" rel="noopener"><img src="/img/blog/hockey-tryout-evaluation-sheet-game.jpg" alt="Hockey tryout game sheet filled in with one overall score per player and notes on play with and away from the puck" loading="lazy" style="width:100%;height:auto;border:1px solid var(--border-color);border-radius:6px;" /></a>
   <a href="/img/blog/hockey-tryout-evaluation-sheet-compare.jpg" target="_blank" rel="noopener"><img src="/img/blog/hockey-tryout-evaluation-sheet-compare.jpg" alt="Compare and Decide page with columns for three coaches' scores, the biggest gap, the decision and a reason" loading="lazy" style="width:100%;height:auto;border:1px solid var(--border-color);border-radius:6px;" /></a>
   <a href="/img/blog/hockey-tryout-evaluation-sheet-player.jpg" target="_blank" rel="noopener"><img src="/img/blog/hockey-tryout-evaluation-sheet-player.jpg" alt="My Season So Far, a self-evaluation page for the player to fill out" loading="lazy" style="width:100%;height:auto;border:1px solid var(--border-color);border-radius:6px;" /></a>
@@ -108,7 +108,7 @@ We typed those notes into Scout Elite and asked for a player report. After one r
 3. **Compare and Decide.** Up to three coaches' scores side by side, with the biggest gap, the decision, and the reason in one line.
 4. **My Season So Far.** For the players on your team, before a feedback chat later in the season.
 
-Pages 1 and 2 follow the sample forms in Hockey Alberta's 2025 evaluation guide, which uses one group sheet with skill scores for skills sessions, and a simpler one with a ranking and comments for games.<sup><a href="#source-1">[1]</a></sup> We added the notes column on page 1 and the split between with and away from the puck on page 2. Page 3 is our own.
+Pages 1 and 2 follow the sample forms in Hockey Alberta's 2025 evaluation guide, which uses one group sheet with skill scores for skills sessions, and a simpler one with a ranking and comments for games.<sup><a href="#source-1">[1]</a></sup> We added the name and team columns, the notes and "See again" columns on page 1, and the split between with and away from the puck on page 2. Page 3 is our own.
 
 We didn't find a study testing one sheet layout against another. This one is built to be quick to fill in at the rink, and around the problems below.
 
@@ -128,7 +128,7 @@ So don't treat the total as the answer. Use the sheet to make sure everyone gets
 
 **1. Tell families what you're scoring.** Hockey Canada says to post the criteria so parents can see what players are judged on.<sup><a href="#source-7">[7]</a></sup>
 
-**2. Use numbers, not names.** Its guide has evaluators see only a pinnie number, and recommends keeping "elite team" jerseys and socks off the ice, because they "can often unknowingly sway evaluator's perception."<sup><a href="#source-7">[7]</a></sup>
+**2. Score the number, not the name.** You need names and current teams to run a tryout and make the calls afterward, so the sheet has room for both. While you're scoring, they can get in the way. Hockey Canada's guide has evaluators see only a pinnie number, and recommends keeping "elite team" jerseys and socks off the ice, because they "can often unknowingly sway evaluator's perception."<sup><a href="#source-7">[7]</a></sup> So names and teams sit left of a dashed line on pages 1 and 2. Fold that strip behind the page while you score, or fill it in afterward.
 
 **3. Use the whole 1 to 5 range.** Hockey Canada's instruction is that "within each session the top player in that session is a 5 and the bottom player is a 1" for any skill, whole numbers only.<sup><a href="#source-7">[7]</a></sup> Five choices is a reasonable number, too. When 149 people rated stores and restaurants in one study, scales with two, three or four choices performed relatively poorly, and results improved up to about seven.<sup><a href="#source-8">[8]</a></sup>
 
