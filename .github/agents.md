@@ -287,6 +287,7 @@ Ten hockey games behind one look and one set of shared parts. **Unlisted, not se
 ### Games shared with the app
 Five Hole, Rink Crossword, Spinorama, Zamboni and Bar Down are in the phone app too, offline. **Their source is `scout-elite-core/games/`, not this repo.** Here they are copies: the files listed in `_data/arcade_core.json` (their scripts, `arcade.js`, `kit.js`, `_includes/arcade/`, `styles/games-core.css`). **Never edit those here.**
 - **Any change goes to both, every time:** change core and tag it, `node "Reference Material/sync-games.mjs" vX.Y.Z` here, bump the app's pin, then `npm run arcade:in-step` in core must say "Same games." Steps: core's README, "The arcade".
+- **Links to these games open the app** when it's installed: `.well-known/apple-app-site-association` (iOS) and `assetlinks.json` (Android), published through `include:` in `_config.yml`. A game added to the app goes in the first one and in the app's `app.config.ts` `ARCADE_LINK_PATHS`.
 - `--check` instead of a version tells whether a copy was edited; GitHub runs it on every push (it reports, Pages still deploys).
 - A name change also goes in `_data/arcade.yml`, which stays the menu's list.
 - Prototypes live only here. Promoting one to `ready` means asking Scott whether it goes to the app: if so, move it to core.

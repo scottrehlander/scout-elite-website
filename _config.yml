@@ -19,6 +19,11 @@ plugins:
   - jekyll-sitemap
   - jekyll-redirect-from
 
+# Which game links open Scout Elite Live when it's installed (iPhone and Android). Jekyll skips dot folders by default.
+# The app's app.config.ts ARCADE_LINK_PATHS lists the same paths.
+include:
+  - .well-known
+
 # GitHub Pages renders extensionless-frontmatter .md too (jekyll-optional-front-matter),
 # so internal notes must be excluded or they get indexed by Google.
 exclude:

@@ -1,0 +1,27 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.scout_elite.live",
+      "sha256_cert_fingerprints": [
+        "25:41:99:F2:1C:80:43:DA:DE:B7:F8:66:17:63:91:EE:25:DA:DC:9D:AA:88:2C:D4:2A:AE:20:C7:F2:F8:F6:95",
+        "5B:35:8D:D4:B1:D4:75:0B:2C:3D:E1:D4:D5:00:A4:65:EB:52:0B:6D:0A:CE:81:B4:53:04:15:05:E9:F1:FC:39"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.scout_elite.live.dev",
+      "sha256_cert_fingerprints": [
+        "11:19:5F:64:92:F5:9C:5C:40:80:95:A0:CE:B8:40:FF:ED:36:53:1A:1B:B8:51:EC:52:1F:D8:CA:03:5F:AA:7A"
+      ]
+    }
+  }
+]

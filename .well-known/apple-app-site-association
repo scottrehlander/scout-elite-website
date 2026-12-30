@@ -1,0 +1,56 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "X4W46T8247.com.scout-elite.live",
+          "X4W46T8247.com.scout-elite.live.dev"
+        ],
+        "components": [
+          {
+            "/": "/five-hole"
+          },
+          {
+            "/": "/five-hole/"
+          },
+          {
+            "/": "/crossword"
+          },
+          {
+            "/": "/crossword/"
+          },
+          {
+            "/": "/arcade/five-hole"
+          },
+          {
+            "/": "/arcade/five-hole/"
+          },
+          {
+            "/": "/arcade/crossword"
+          },
+          {
+            "/": "/arcade/crossword/"
+          },
+          {
+            "/": "/arcade/breakaway"
+          },
+          {
+            "/": "/arcade/breakaway/"
+          },
+          {
+            "/": "/arcade/zamboni"
+          },
+          {
+            "/": "/arcade/zamboni/"
+          },
+          {
+            "/": "/arcade/bar-down"
+          },
+          {
+            "/": "/arcade/bar-down/"
+          }
+        ]
+      }
+    ]
+  }
+}
