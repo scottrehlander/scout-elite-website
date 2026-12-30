@@ -36,23 +36,23 @@ const FILL = {
   ],
   skaters: [
     ["4", "W", "D", 4, 3, 3, 3, 4, 3, ""],
-    ["7", "W", "F", 5, 3, 5, 4, 3, 4, "Fastest here. Head down"],
-    ["9", "W", "F", 3, 4, 4, 3, 5, 4, "First on every loose puck"],
-    ["11", "W", "F", 2, 2, 2, 3, 3, 2, ""],
-    ["14", "W", "D", 3, 5, 3, 2, 4, 4, "Slow pivot L. 1st pass on tape"],
-    ["16", "W", "F", 3, 3, 3, 5, 2, 3, "Best release in the group"],
-    ["18", "W", "F", 4, 4, 3, 3, 4, 4, ""],
-    ["22", "W", "D", 1, 2, 1, 2, 4, 2, "Never quits. Stops one way"],
-    ["27", "W", "F", 3, 3, 2, 3, 3, 3, ""],
-    ["2", "B", "D", 5, 4, 4, 3, 4, 5, "Backward as fast as forward"],
-    ["5", "B", "D", 2, 3, 2, 3, 3, 3, ""],
-    ["8", "B", "F", 4, 4, 5, 4, 4, 5, "Beats people inside"],
-    ["10", "B", "F", 3, 1, 4, 3, 2, 2, "Doesn't look up to pass"],
+    ["7", "W", "F", 5, 5, 4, 3, 3, 4, "Fastest here. Head down"],
+    ["9", "W", "F", 3, 4, 3, 4, 5, 4, "First on every loose puck"],
+    ["11", "W", "F", 2, 2, 3, 2, 3, 2, ""],
+    ["14", "W", "D", 3, 3, 2, 5, 4, 4, "Slow pivot L. 1st pass on tape"],
+    ["16", "W", "F", 3, 3, 5, 3, 2, 3, "Best release in the group"],
+    ["18", "W", "F", 4, 3, 3, 4, 4, 4, ""],
+    ["22", "W", "D", 1, 1, 2, 2, 4, 2, "Never quits. Stops one way"],
+    ["27", "W", "F", 3, 2, 3, 3, 3, 3, ""],
+    ["2", "B", "D", 5, 4, 3, 4, 4, 5, "Backward as fast as forward"],
+    ["5", "B", "D", 2, 2, 3, 3, 3, 3, ""],
+    ["8", "B", "F", 4, 5, 4, 4, 4, 5, "Beats people inside"],
+    ["10", "B", "F", 3, 4, 3, 1, 2, 2, "Doesn't look up to pass"],
     ["13", "B", "F", 3, 3, 3, 3, 3, 3, "Couldn't tell you one thing"],
-    ["17", "B", "F", 2, 3, 3, 1, 5, 3, ""],
-    ["19", "B", "D", 4, 3, 3, 4, 1, 3, "Skips the battle drill"],
-    ["21", "B", "F", 3, 4, 3, 2, 4, 3, ""],
-    ["24", "B", "F", 4, 2, 3, 3, 3, 3, ""],
+    ["17", "B", "F", 2, 3, 1, 3, 5, 3, ""],
+    ["19", "B", "D", 4, 3, 4, 3, 1, 3, "Skips the battle drill"],
+    ["21", "B", "F", 3, 3, 2, 4, 4, 3, ""],
+    ["24", "B", "F", 4, 3, 3, 2, 3, 3, ""],
   ],
   again: ["13", "5", "27", "19"],
 };
@@ -104,7 +104,7 @@ ${scale}
 <p class="hint"><b>Compare players within this session, and use the whole range.</b> Leave a box blank if you didn't see it. Check <b>See again</b> for close calls. ${FOLD}</p>
 <table class="grp">${th(["Goalie name", "Current team", "No.", "Color", "", "Skate", "Position", "Track", "Sense", "Compete", "Overall", "What I saw", "See again"])}
 ${rows(who(f?.goalies, f?.again), GOALIES, 13)}
-${th(["Skater name", "Current team", "No.", "Color", "Pos", "Skate", "Pass", "Puck", "Shoot", "Compete", "Overall", "What I saw", "See again"])}
+${th(["Skater name", "Current team", "No.", "Color", "Pos", "Skate", "Stk Hnd", "Shoot", "Pass", "Compete", "Overall", "What I saw", "See again"])}
 ${rows(who(f?.skaters, f?.again), SKATERS, 13)}</table>
 ${foot(1, HA)}</section>`;
 
