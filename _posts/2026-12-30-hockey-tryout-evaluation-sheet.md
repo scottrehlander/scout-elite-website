@@ -3,8 +3,8 @@ layout: post
 display_title: "Free Hockey Tryout Evaluation Sheet (Printable PDF), and How to Score a Tryout Fairly"
 title: "Free Hockey Tryout Evaluation Sheet (PDF) + How to Use It"
 description: "A free printable hockey tryout evaluation sheet that scores the whole group on one page, a filled-in example, and what research says about scoring fairly."
-date: 2026-12-29
-last_modified_at: 2026-12-29
+date: 2026-12-30
+last_modified_at: 2026-12-30
 categories: [coaching]
 tags: [hockey tryout evaluation sheet, hockey tryout evaluation form, hockey player evaluation form, hockey evaluation template, hockey tryout evaluation pdf, goalie evaluation, hockey tryouts, youth hockey tryouts, player development, hockey player report]
 author: "Coach Scott"
@@ -56,7 +56,7 @@ permalink: /blog/hockey-tryout-evaluation-sheet/
 }
 </script>
 
-This is a free tryout evaluation sheet that scores a whole group on one page: 20 skaters and 4 goalies, with room for each player's name, current team, scores and a quick note. It comes with a game sheet, a page for comparing scores with your other coaches, and a page your players can fill out later. Below the download you'll find a filled-in example, and what the research says about scoring a tryout fairly.
+This is a free tryout evaluation sheet that scores a whole group on one page: 20 skaters and 4 goalies, with room for each player's name, current team, scores and a quick note. It comes with a game sheet, a page for comparing scores with your other coaches, and a page your players can fill out later. Use it as a ready-made evaluation form, or as a template for your own. Below the download you'll find a filled-in example, and what the research says about scoring a tryout fairly.
 
 <div style="margin: 1.75em 0; text-align: center;">
   <a href="/downloads/hockey-tryout-evaluation-sheet.pdf" class="btn btn-primary" style="font-size:1.15em;padding:0.7em 2em;" download>Download the free tryout sheet (PDF) &darr;</a>

@@ -84,7 +84,7 @@ const FILLG = {
   ],
 };
 
-const head = (t, s) => `<header><h1>${t}</h1><div class="brand">${s}<br><b>scout-elite.com</b></div></header>`;
+const head = (t, s) => `<header><h1>${t}</h1><div class="brand">${s}<br><a href="https://scout-elite.com/blog/hockey-tryout-evaluation-sheet/"><b>scout-elite.com</b></a></div></header>`;
 const field = (l, v = "") => `<div class="field"><label>${l}</label><i class="ink">${v}</i></div>`;
 const meta = (ls, v) => `<div class="meta">${ls.map((l, i) => field(l, v?.[i])).join("")}</div>`;
 const foot = (n, credit) => `<footer><span>Free to print and copy for your team. ${credit || ""}</span><span>${n} of 4</span></footer>`;
@@ -147,7 +147,7 @@ body{font-family:Inter,"Inter Variable",Arial,sans-serif;color:#111;margin:0;fon
 .land{page:land;width:10.2in;height:7.78in}.land header{margin-bottom:4px;padding-bottom:2px}.land .meta{margin-bottom:4px}.land .field{height:28px}.land .scale{margin:1px 0 3px;padding:0 10px}.land .hint{margin:0 0 4px}
 header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid #111;padding-bottom:4px;margin-bottom:6px}
 h1{font-size:18pt;font-weight:900;font-style:italic;margin:0;text-transform:uppercase;letter-spacing:-.01em}
-.brand{font-size:8pt;color:#555;text-align:right;line-height:1.3}.brand b{color:#007acc}
+.brand{font-size:8pt;color:#555;text-align:right;line-height:1.3}.brand b{color:#007acc}.brand a{text-decoration:none}
 .meta{display:grid;grid-template-columns:1.8fr 1fr 1fr 1.4fr;gap:6px 10px;margin-bottom:6px}.m5{grid-template-columns:2.4fr 1fr 1.2fr}
 .field{border-bottom:1px solid #888;height:32px;position:relative}
 label{font-size:6.8pt;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#444;display:block}
