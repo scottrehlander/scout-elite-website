@@ -1,5 +1,5 @@
 // Renders the post's hero at 2x (OUT_DIR/hero@2x.png) from OUT_DIR/filled.png, which
-// make-template.mjs writes. Downscale to img/blog/hockey-player-evaluation-form.jpg (1600x840).
+// make-template.mjs writes. Downscale to img/blog/hockey-tryout-evaluation-sheet.jpg (1600x840).
 import { chromium } from "file:///home/n8n/workp/scout-elite/node_modules/playwright/index.mjs";
 import path from "node:path";
 import fs from "node:fs";
@@ -18,7 +18,7 @@ h1 span{display:block;color:#0a1018;-webkit-text-stroke:6px #3b93f0;paint-order:
 p{margin:40px 0 0;color:#a2a8b0;font-size:31px;line-height:1.35}p b{color:#fff}
 </style><svg viewBox="0 0 1600 840" fill="none" stroke-width="5" opacity=".2"><circle cx="330" cy="720" r="230" stroke="#c8102e"/><circle cx="330" cy="720" r="10" fill="#c8102e"/><path d="M0 90H1600" stroke="#2f7fe0" stroke-width="16"/></svg>
 <div class="sheet"><img src="${img}"></div><div class="shade"></div>
-<div class="l"><div class="k">Free printable PDF</div><h1>Player<br>Evaluation<span>Form</span></h1><p><b>Skaters, goalies, tryouts</b><br>and a page the player fills out</p></div>`;
+<div class="l"><div class="k">Free printable PDF</div><h1>Tryout<br>Evaluation<span>Sheet</span></h1><p><b>Score the whole group on one page</b><br>Skills, games, and comparing notes</p></div>`;
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1600, height: 840 }, deviceScaleFactor: 2 });
 await p.setContent(html); await p.waitForTimeout(400);
