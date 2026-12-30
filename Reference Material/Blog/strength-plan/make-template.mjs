@@ -68,7 +68,7 @@ const MENU = [
 ];
 const cell = (a) => a.map((x) => { const [n, c] = x.split("|"); return `<div><b>${n}</b> ${c}</div>`; }).join("");
 const menu = `<section class="page">
-${head("Pick Your Exercises", "Mix any you like. &#9733; = good at the rink, no weights")}
+${head("Example Exercises", "Mix any you like. &#9733; = good at the rink, no weights")}
 <table class="menu"><colgroup><col style="width:2.1in"><col><col><col></colgroup>
 <tr><th>Move</th><th>1. Start here</th><th>2. Next</th><th>3. Harder</th></tr>
 ${MENU.map(([n, why, ...l]) => `<tr><td><strong>${n}</strong>${why}</td>${l.map((c) => `<td>${cell(c)}</td>`).join("")}</tr>`).join("")}</table>

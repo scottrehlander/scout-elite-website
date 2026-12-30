@@ -74,7 +74,7 @@ Here's the front, three weeks in, for a made-up 12-year-old.
 - **It starts small.** One or two sets for the first two weeks, then a third set on some exercises.
 - **Misses get written down too.** 8, 8, 7 is a good log. It shows what to beat next week.
 
-## Pick Your Exercises (With Videos)
+## Example Exercises (With Videos)
 {: #exercises}
 
 Mix any you like, and start with the first column. A star (★) means it works at the rink with nothing but sticks, a bench, a partner or a hockey bag. The rest need a couch, a backpack, a towel or a bar.
