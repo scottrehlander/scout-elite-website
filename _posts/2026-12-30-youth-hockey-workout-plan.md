@@ -56,7 +56,7 @@ permalink: /blog/youth-hockey-workout-plan/
 }
 </script>
 
-This is a free workout plan that players 12U and up fill out themselves. On the front they plan their week, write in their exercises and log eight weeks of work. On the back is a menu of exercises, easy to hard. It's mostly bodyweight: two days at home, and one at the rink with no weights. Below are videos of the exercises, a way to run rink day with a whole team, and the research behind it.
+This is a free workout plan that players 12U and up fill out themselves. On the front they plan their week, write in their exercises and goals, and log eight weeks of work. On the back is a menu of exercises, easy to hard. It's mostly bodyweight: two days at home, and one at the rink with no weights. Below are videos of the exercises, a way to run rink day with a whole team, and the research behind it.
 
 <div style="margin: 1.75em 0; text-align: center;">
   <a href="/downloads/youth-hockey-workout-plan.pdf" class="btn btn-primary" style="font-size:1.15em;padding:0.7em 2em;" download>Download the free workout plan (PDF) &darr;</a>
@@ -91,7 +91,9 @@ Choose one from each row, and start in the first column. A star (★) means it w
 
 Most of these come from two places: USA Hockey's Training @ Home plans<sup><a href="#source-1">[1]</a></sup> and the ice hockey warm-up built by the University of Calgary with Université Laval and Hockey Alberta.<sup><a href="#source-2">[2]</a></sup> The YouTube links are the videos USA Hockey's plans point to, except pogo hops, which is a short tutorial from Runna, a running coaching app. The Calgary pages also list common mistakes and what to say to fix them. We sorted the exercises into easy, next and harder.
 
-**When to move up:** hit the top number on every set, with good form, two weeks in a row, then move one box to the right. That's our rule of thumb, not a published one. If an exercise falls apart, move left.
+**Reps or time?** Players write their own goal on the front, whichever suits the exercise. Holds like planks work best timed, and squats and push-ups can go either way. If they're not sure, start with 8 reps or 20 seconds, and 5 for jumps. Keep partner lowers to just a few.
+
+**When to move up:** hit your goal on every set, with good form, two weeks in a row. Then add a little, or move one box to the right. The starting numbers and this rule are our rules of thumb, not published ones. If an exercise falls apart, move left.
 
 ## Which Exercises Should Your Player Pick?
 

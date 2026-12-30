@@ -19,10 +19,10 @@ const FILL = {
   meta: ["Riley Parker", "12", "Jan 4", "Dad"],
   week: ["Home 1", "Practice", "Rink day + practice", "Off", "Home 2", "Game", "Game"],
   days: [
-    [["Skater jumps", "3 x 5", "5,5", "5,5", "5,5,5"], ["Split squat", "3 x 8", "8,8", "8,8", "8,8,7"], ["Glute bridge", "3 x 10", "10,10", "10,10", "10,10,10"],
+    [["Skater jumps", "3 x 5", "5,5", "5,5", "5,5,5"], ["Split squat", "3 x 8", "8,8", "8,8", "8,8,7"], ["Glute bridge", "3 x 30s", "30,25", "30,30", "30,30,30"],
      ["Side lunge", "2 x 8", "6,6", "8,8", "8,8"], ["Incline push-up", "3 x 10", "8,7", "9,8", "10,9,8"], ["IYTW raises", "2 x 4", "4,4", "4,4", "4,4"], ["Side plank", "2 x 20s", "15,12", "20,15", "20,20"]],
     [["Pogo hops", "3 x 10", "10,10", "10,10", ""], ["Walking lunge", "3 x 10", "10,10", "10,10", ""], ["Airplane balance", "2 x 6", "6,5", "6,6", ""],
-     ["Copenhagen, knee", "2 x 15s", "10,10", "12,10", ""], ["Incline push-up", "3 x 10", "8,8", "9,9", ""], ["Towel row hold", "3 x 20s", "20,20", "20,20", ""], ["Bird dog", "2 x 8", "8,8", "8,8", ""]],
+     ["Copenhagen, knee", "2 x 15s", "10,10", "12,10", ""], ["Incline push-up", "3 x 10", "8,8", "9,9", ""], ["Towel row hold", "3 x 20s", "20,20", "20,20", ""], ["Bird dog", "2 x 30s", "25,20", "30,30", ""]],
     [["Skater jumps", "3 x 5", "5,5", "5,5", ""], ["Split squat", "2 x 8", "8,8", "8,8", ""], ["Copenhagen, partner", "2 x 15s", "10,8", "12,10", ""], ["Push-up", "3 x 6", "5,4", "6,5", ""], ["Stick wrestle", "3 x 20s", "20,20", "20,20", ""]],
   ],
   cardio: ["Bike", "1 x wk", "&#10003;", "&#10003;", ""],
@@ -37,9 +37,9 @@ const plan = (f) => `<section class="page">
 ${head("My Hockey Strength Plan", "Pick your exercises from the back")}
 <div class="meta">${["My name", "Age", "Start date", "Adult who checks my form"].map((l, i) => field(l, f?.meta[i])).join("")}</div>
 <div class="wk"><b>My week</b>${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d, i) => `<div><label>${d}</label>${ink(f?.week[i])}</div>`).join("")}</div>
-<p class="hint">Put Home 1, Home 2 and Rink Day on days that <b>aren't back to back</b>. Add skates and games. Keep <b>one day completely off</b>. In each week's box, write your reps for each set, like 8, 8, 7.</p>
+<p class="hint">Put Home 1, Home 2 and Rink Day on days that <b>aren't back to back</b>. Add skates and games. Keep <b>one day completely off</b>. <b>My goal</b> is sets x reps or time, like 2 x 8 or 2 x 20s. Each week, write what you did.</p>
 <table class="log"><colgroup><col style="width:.95in"><col style="width:1.95in"><col style="width:.82in">${"<col>".repeat(WEEKS)}</colgroup>
-<tr class="cols"><th>Move</th><th>My exercise</th><th>Sets x reps</th><th colspan="${WEEKS}">What I did</th></tr>
+<tr class="cols"><th>Move</th><th>My exercise</th><th>My goal</th><th colspan="${WEEKS}">What I did</th></tr>
 ${block("Home Day 1", "about 30 min", HOME, f?.days[0])}
 ${block("Home Day 2", "about 30 min", HOME, f?.days[1])}
 ${block("Rink Day", "15 to 20 min, no weights. Pick &#9733; exercises", RINK, f?.days[2])}
@@ -48,30 +48,30 @@ ${block("Rink Day", "15 to 20 min, no weights. Pick &#9733; exercises", RINK, f?
 
 const S = "<em>&#9733;</em> ";
 const MENU = [
-  ["Jump", "Quick, strong pushes. Do these first, while you're fresh.", "2-3 x 5 each side<br><small>pogo hops: 10</small>",
+  ["Jump", "Quick, strong pushes. Do these first, while you're fresh.",
     [S + "Pogo hops|Small, springy, stiff ankles"], [S + "Skater jumps|Side to side. Land softly, hold it"], [S + "Single-leg hops|Knee over toes, quiet landing", S + "Squat jump to broad jump|Stick the landing"]],
-  ["Legs", "Pushing power for your stride.", "2-3 x 8-12<br><small>each leg</small>",
+  ["Legs", "Pushing power for your stride.",
     [S + "Squat, hold on|Hold a rail or door frame", S + "Split squat|Straight down, front foot flat"], [S + "Walking lunge|Tall chest, turn over front leg", S + "Reverse lunge|Step back, push through heel"], ["Split squat, back foot up|On a couch or bench", "Backpack squat|Add a few books"]],
-  ["Back of legs", "Hips and hamstrings, for stride and stops.", "2-3 x 8-12<br><small>partner lowers: 3-6</small>",
-    [S + "Glute bridge|Both feet down, squeeze at top", S + "Airplane balance|One leg, flat back, 3-6 each"], [S + "Single-leg bridge|Hips stay level", "Towel leg curl|On your back, slide heels in"], [S + "Partner lowers (Nordics)|Partner holds legs, lower slowly"]],
-  ["Groin", "The muscles skaters strain a lot.", "2 x 6-8 each side<br><small>or hold 10-30 sec</small>",
+  ["Back of legs", "Hips and hamstrings, for stride and stops.",
+    [S + "Glute bridge|Both feet down, squeeze at top", S + "Airplane balance|One leg, flat back, reach long"], [S + "Single-leg bridge|Hips stay level", "Towel leg curl|On your back, slide heels in"], [S + "Partner lowers (Nordics)|Partner holds legs. Lower slowly, just a few"]],
+  ["Groin", "The muscles skaters strain a lot.",
     [S + "Side lunge|Sit back, other leg straight"], [S + "Copenhagen, knee|Top knee on bench or partner, lift hips"], [S + "Copenhagen, foot|Same, with foot on the bench"]],
-  ["Push", "Chest, shoulders, arms.", "2-3 x 6-12",
+  ["Push", "Chest, shoulders, arms.",
     [S + "Incline push-up|Hands on a bench or bleacher"], [S + "Push-up|Body straight as a stick"], [S + "Close-grip push-up|Hands under shoulders", S + "Push-up to pike|Push up, then hips high"]],
-  ["Pull", "Back and grip. Balances the pushing.", "2-3 sets<br><small>4-6 each letter,<br>or 20 sec pulls</small>",
-    [S + "IYTW raises|Lean over, thumbs up, 4 shapes"], [S + "Towel row hold|Stand on towel, pull hard 20 sec"], ["Pull-up or chin-up|Can't do one yet? Step up, lower slowly"]],
-  ["Core", "Stay strong on your feet and in battles.", "2-3 x 20-30 sec<br><small>or 6-10 slow each side</small>",
+  ["Pull", "Back and grip. Balances the pushing.",
+    [S + "IYTW raises|Lean over, thumbs up, 4 shapes"], [S + "Towel row hold|Stand on towel, pull up hard, hold"], ["Pull-up or chin-up|Can't do one yet? Step up, lower slowly"]],
+  ["Core", "Stay strong on your feet and in battles.",
     [S + "Front plank|Flat back, squeeze glutes", S + "Bird dog|Opposite arm and leg, slow"], [S + "Side plank|Knees down first, then feet"], [S + "Plank shoulder taps|Hips don't rock", S + "Stick wrestle|One stick, two players, stay low"]],
 ];
 const cell = (a) => a.map((x) => { const [n, c] = x.split("|"); return `<div><b>${n}</b> ${c}</div>`; }).join("");
 const menu = `<section class="page">
 ${head("Pick Your Exercises", "One from each row. &#9733; = good at the rink, no weights")}
-<table class="menu"><colgroup><col style="width:1.75in"><col style="width:1.3in"><col><col><col></colgroup>
-<tr><th>Move</th><th>How many</th><th>1. Start here</th><th>2. Next</th><th>3. Harder</th></tr>
-${MENU.map(([n, why, dose, ...l]) => `<tr><td><strong>${n}</strong>${why}</td><td class="dose">${dose}</td>${l.map((c) => `<td>${cell(c)}</td>`).join("")}</tr>`).join("")}</table>
+<table class="menu"><colgroup><col style="width:2.1in"><col><col><col></colgroup>
+<tr><th>Move</th><th>1. Start here</th><th>2. Next</th><th>3. Harder</th></tr>
+${MENU.map(([n, why, ...l]) => `<tr><td><strong>${n}</strong>${why}</td>${l.map((c) => `<td>${cell(c)}</td>`).join("")}</tr>`).join("")}</table>
 <div class="cards">
-<div class="c"><h2>Doing it right</h2><ul><li><b>Warm up 5 min:</b> jog, high knees, leg swings, lunges.</li><li><b>Weeks 1 and 2:</b> 1 or 2 sets of everything.</li><li><b>After that:</b> 2 or 3 sets. Rest about a minute.</li><li><b>Stop the set</b> when your form slips, not when you collapse.</li></ul></div>
-<div class="c"><h2>When to move up</h2><p>Hit the top number on every set, with good form, <b>two weeks in a row</b>? Move one box to the right. Too hard to do well? Move one box left. That's smart, not weak.</p><p>Stick with your picks for a few weeks so you can see yourself improve.</p></div>
+<div class="c"><h2>Doing it right</h2><ul><li><b>Warm up 5 min:</b> jog, high knees, leg swings, lunges.</li><li><b>Reps or time? You pick.</b> Write your goal on the front. Not sure? Try 8 reps or 20 seconds, and 5 for jumps.</li><li><b>Sets:</b> 1 or 2 for the first two weeks, then 2 or 3.</li><li><b>Stop the set</b> when your form slips, not when you collapse.</li></ul></div>
+<div class="c"><h2>When to move up</h2><p>Hit your goal on every set, with good form, <b>two weeks in a row</b>? Add a little, or move one box to the right. Too hard to do well? Move one box left. That's smart, not weak.</p><p>Stick with your picks for a few weeks so you can see yourself improve.</p></div>
 <div class="c"><h2>Do I need cardio?</h2><p>Aim for <b>3 days a week</b> that leave you breathing hard. Hard practices, games and other sports count. If you're short, add one:</p><ul><li><b>Bursts:</b> 15 sec fast, 45 sec easy, 10 times. Run, bike or stairs.</li><li><b>Steady:</b> 20 to 30 min bike, swim or run.</li></ul></div>
 <div class="c"><h2>Stop and tell an adult</h2><p>If you feel <b>sharp pain, joint pain, dizziness or chest pain</b>. Sore muscles the next day are normal.</p><p><b>Adults:</b> watch the first sessions and check form. If your player has a health condition or injury, ask their doctor first.</p></div>
 <div class="q"><a href="https://scout-elite.com/blog/youth-hockey-workout-plan/#exercises">${qr}</a><b>Scan for videos</b>of every exercise</div></div>
@@ -95,7 +95,7 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}td{border:1px solid
 .day th{background:#111;color:#fff;font-size:7pt;padding:2px 4px;border:1px solid #111}.day th:first-child{text-align:left;font-size:9pt;font-weight:900;font-style:italic;text-transform:uppercase}.day span{font-size:7.2pt;font-weight:500;font-style:normal;text-transform:none;margin-left:5px}
 .menu th{font-size:7.4pt;text-transform:uppercase;letter-spacing:.03em;color:#fff;background:#111;padding:4px 6px;border:1px solid #111;text-align:left}
 .menu td{padding:4px 6px;font-size:7.9pt;line-height:1.32;vertical-align:middle;height:.62in}.menu td:first-child{background:#f3f5f7;color:#333}.menu strong{display:block;font-size:11.5pt;font-weight:900;font-style:italic;text-transform:uppercase;color:#111}
-.menu td div+div{margin-top:4px}.menu td div{color:#444}.menu td b{font-size:9pt;color:#111;display:block}.menu em{font-style:normal;color:#007acc}.dose{font-weight:700;font-size:8.6pt!important}.dose small{font-weight:500;font-size:7.4pt;color:#444}
+.menu td div+div{margin-top:4px}.menu td div{color:#444}.menu td b{font-size:9pt;color:#111;display:block}.menu em{font-style:normal;color:#007acc}
 .cards{display:grid;grid-template-columns:1fr 1fr 1.08fr 1fr .95in;gap:7px;margin-top:7px;flex:1}.c{border:1px solid #999;border-radius:4px;padding:6px 8px;font-size:8.1pt;line-height:1.36}.c h2{font-size:9pt;font-weight:900;font-style:italic;text-transform:uppercase;margin:0 0 2px}.c p{margin:0 0 4px}.c ul{margin:0;padding-left:12px}
 .q{text-align:center;font-size:7.4pt;line-height:1.3}.q svg{width:.95in;height:.95in;display:block}.q b{display:block;margin-top:3px;font-size:8pt}
 footer{margin-top:auto;font-size:6.8pt;color:#666;display:flex;justify-content:space-between;padding-top:4px}
