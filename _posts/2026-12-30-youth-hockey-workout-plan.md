@@ -77,7 +77,7 @@ Here's the front, three weeks in, for a made-up 12-year-old.
 ## Example Exercises (With Videos)
 {: #exercises}
 
-Mix any you like, and start with the first column. A star (★) means it works at the rink with nothing but sticks, a bench, a partner or a hockey bag. The rest need a couch, a backpack, a towel or a bar.
+**Tap a name to watch the video.** Mix any you like, and begin with the "Start here" ones. A star (★) means it works at the rink with nothing but sticks, a bench, a partner or a hockey bag. The rest need a couch, a backpack, a towel or a bar.
 
 There are only a few rules. Over the week, hit legs, push, pull and core, and try to fit in groin. Do jumps first. Rest a day before working the same muscles again.
 
@@ -91,6 +91,23 @@ There are only a few rules. Over the week, hit legs, push, pull and core, and tr
 | **Pull** | ★ [IYTW raises](https://ucalgary.ca/shred-injuries/all-sports/ice-hockey/iytw)<br>★ [Superman pull](https://www.youtube.com/watch?v=0rVIf0RpZcA) | ★ [Partner stick row](https://www.youtube.com/watch?v=u8ibeRaphoY)<br>[Towel row hold](https://www.youtube.com/watch?v=-jxto0EJnps) | ★ [Hockey bag row](https://www.youtube.com/watch?v=TbcCeguuv_4) (or a backpack)<br>[Pull-up](https://www.youtube.com/watch?v=JohE5vaABxg) or [chin-up](https://www.youtube.com/watch?v=hrfrGMICNwU) |
 | **Core** | ★ [Front plank](https://ucalgary.ca/shred-injuries/all-sports/ice-hockey/front-plank)<br>★ [Bird dog](https://www.youtube.com/watch?v=PRHe4e8pCts) | ★ [Side plank](https://www.youtube.com/watch?v=KCMHXrVNjAk) | ★ [Plank shoulder taps](https://www.youtube.com/watch?v=LhxQUx7GuNo)<br>★ [Stick wrestle](https://ucalgary.ca/shred-injuries/all-sports/ice-hockey/partner-stick-wrestle-2-legs) |
 {: .workout-menu}
+
+<style>
+#exercises { scroll-margin-top: 120px; }
+@media (max-width: 700px) {
+  .blog-post-content table.workout-menu, .workout-menu tbody, .workout-menu tr, .workout-menu td { display: block; width: 100%; box-sizing: border-box; }
+  .blog-post-content table.workout-menu { border: 0; overflow: visible; }
+  .workout-menu thead { display: none; }
+  .workout-menu tr { border: 1px solid var(--border-color); border-radius: 8px; margin: 0 0 1em; overflow: hidden; }
+  .blog-post-content .workout-menu td { border: 0; padding: 0.5em 1em; }
+  .blog-post-content .workout-menu td:first-child { background: #1a2332; font-size: 1.2em; }
+  .workout-menu td:nth-child(n+2)::before { display: block; font-size: 0.8em; font-weight: 700; color: var(--text-secondary); }
+  .workout-menu td:nth-child(2)::before { content: "1. Start here"; }
+  .workout-menu td:nth-child(3)::before { content: "2. Next"; }
+  .workout-menu td:nth-child(4)::before { content: "3. Harder"; }
+  .workout-menu a { display: inline-block; padding: 0.55em 0; font-size: 1.05em; }
+}
+</style>
 
 Most of these come from two places: USA Hockey's Training @ Home plans<sup><a href="#source-1">[1]</a></sup> and the ice hockey warm-up built by the University of Calgary with Université Laval and Hockey Alberta.<sup><a href="#source-2">[2]</a></sup> Most of the YouTube links are USA Hockey's own videos or ones its plans point to. The other three are pogo hops (Runna), the superman pull (Live Lean TV) and the bag row (Deep Well Athletics). The Calgary pages also list common mistakes and what to say to fix them. We sorted the exercises into easy, next and harder.
 
